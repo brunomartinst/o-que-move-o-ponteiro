@@ -4,6 +4,9 @@
   "name": "ponteiro",
   "main": "servidor/worker.js",
   "compatibility_date": "2026-11-01",
+  // endereço público em ponteiro.<conta>.workers.dev; sem URLs de prévia por versão
+  "workers_dev": true,
+  "preview_urls": false,
   "vars": {
     // páginas que podem usar o assistente ("null" = arquivo aberto direto do disco)
     "ORIGENS": "https://brunomartinst.github.io,null,http://localhost:8765",
