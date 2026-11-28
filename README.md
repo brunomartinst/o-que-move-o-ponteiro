@@ -109,6 +109,8 @@ A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o ass
 
 Os 15 cenários do assistente estão em `src/cenarios.js` e cobrem caminho feliz, exceções, perguntas fora do escopo e segurança. Os valores esperados são calculados da própria base.
 
+A execução registrada no artefato foi feita em 28/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 34 verificações, em 24 chamadas à API. As respostas completas estão na etapa 4 e em `src/resultados.js`.
+
 Para registrar uma execução com a API de verdade:
 
 1. Abra a etapa 4 e clique em "Rodar os cenários agora".
