@@ -1,0 +1,18 @@
+{
+  // Configuração do servidor do assistente (Cloudflare Workers).
+  // A chave da API NÃO fica aqui: é um "secret" chamado ANTHROPIC_API_KEY, cadastrado no painel.
+  "name": "ponteiro",
+  "main": "servidor/worker.js",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    // páginas que podem usar o assistente ("null" = arquivo aberto direto do disco)
+    "ORIGENS": "https://brunomartinst.github.io,null,http://localhost:8765",
+    "MODELO": "claude-opus-5-5",
+    "MAX_TOKENS": "8000"
+  },
+  // limite de uso aproximado por minuto: por endereço IP e no total
+  "ratelimits": [
+    { "name": "LIMITE_IP", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "LIMITE_GLOBAL", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+  ]
+}
