@@ -3,6 +3,7 @@
 Case prático para a vaga de Especialista em Excelência Operacional e IA. Parti de uma planilha de atendimento com oito abas, fiz o diagnóstico, redesenhei uma jornada e montei um assistente que responde usando a API da Anthropic. A entrega é um único arquivo HTML.
 
 - Página publicada: https://brunomartinst.github.io/o-que-move-o-ponteiro/
+- Kanban do projeto: https://github.com/users/brunomartinst/projects/2
 - Arquivo do artefato: [index.html](index.html)
 
 A base de dados é sintética e veio com o case. Os números mostram o método e não descrevem uma operação real.
