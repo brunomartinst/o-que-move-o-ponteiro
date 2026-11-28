@@ -1,0 +1,435 @@
+{
+ "linhas_brutas": 549,
+ "linhas_tratadas": 546,
+ "motivos_distintos": 265,
+ "total": {
+  "v": 818430,
+  "fcr": 0.8322525759075302,
+  "csat": 0.5101117882972895
+ },
+ "total_sem_anomalia": {
+  "v": 505673,
+  "fcr": 0.7285013748015021,
+  "csat": 0.8286137959509575
+ },
+ "abas": {
+  "BU Conta Digital": {
+   "v": 109894,
+   "fcr": 0.6708216262944292,
+   "csat": 0.7841461435565181,
+   "meta_fcr": 0.742125,
+   "meta_csat": 0.85085
+  },
+  "BU Consignado": {
+   "v": 168619,
+   "fcr": 0.8775868454919078,
+   "csat": 0.3600716793481162,
+   "meta_fcr": 0.7586999999999999,
+   "meta_csat": 0.8687499999999999
+  },
+  "BU Crédito Pessoal": {
+   "v": 190760,
+   "fcr": 0.8817491827427133,
+   "csat": 0.4469024381421682,
+   "meta_fcr": 0.8148500000000001,
+   "meta_csat": 0.9041250000000001
+  },
+  "BU Crédito Folha": {
+   "v": 229714,
+   "fcr": 0.8967592057950321,
+   "csat": 0.4120884299607338,
+   "meta_fcr": 0.8138,
+   "meta_csat": 0.8647
+  },
+  "BU Investimentos": {
+   "v": 148,
+   "fcr": 0.6338668918918919,
+   "csat": 0.7434439189189188,
+   "meta_fcr": 0.7751,
+   "meta_csat": 0.8692249999999999
+  },
+  "APP Cartões": {
+   "v": 62604,
+   "fcr": 0.6932957047473005,
+   "csat": 0.8236031531531531,
+   "meta_fcr": 0.750475,
+   "meta_csat": 0.86485
+  },
+  "BU Seguros": {
+   "v": 26933,
+   "fcr": 0.7376724315894998,
+   "csat": 0.8851048639215833,
+   "meta_fcr": 0.78155,
+   "meta_csat": 0.8401750000000001
+  },
+  "Cartões Múltiplos": {
+   "v": 29758,
+   "fcr": 0.7352019994623294,
+   "csat": null,
+   "meta_fcr": 0.7774500000000001,
+   "meta_csat": null
+  }
+ },
+ "ganho_fcr_total": 34597.226975000005,
+ "ganho_csat_total": 26969.688650000004,
+ "ranking": [
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "copia de contrato",
+   "v": 20423,
+   "gf": 2029.025050000001,
+   "gs": 2547.258675000002,
+   "io": 7.654799453259059
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "conta bloqueada",
+   "v": 7900,
+   "gf": 1346.3575000000003,
+   "gs": 1900.3450000000003,
+   "io": 5.468871870700557
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "erro app",
+   "v": 10212,
+   "gf": 921.3777,
+   "gs": 1587.4553999999998,
+   "io": 4.274613584329126
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "pix",
+   "v": 15574,
+   "gf": 2596.57515,
+   "gs": 0.0,
+   "io": 3.7525769794733668
+  },
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "valores debitados",
+   "v": 5645,
+   "gf": 1125.8952500000007,
+   "gs": 638.0261250000002,
+   "io": 2.8100044529156425
+  },
+  {
+   "aba": "APP Cartões",
+   "key": "contestacao de compras",
+   "v": 3443,
+   "gf": 1083.4260250000002,
+   "gs": 412.64355000000006,
+   "io": 2.330783592826572
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "extrato",
+   "v": 16554,
+   "gf": 0.0,
+   "gs": 1154.6414999999997,
+   "io": 2.140628160347709
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "encerramento de conta",
+   "v": 4348,
+   "gf": 796.2275,
+   "gs": 497.6285999999997,
+   "io": 2.073280159487202
+  },
+  {
+   "aba": "APP Cartões",
+   "key": "como solicitar um cartao",
+   "v": 6306,
+   "gf": 544.0501499999999,
+   "gs": 674.4267,
+   "io": 2.0366046744714184
+  },
+  {
+   "aba": "APP Cartões",
+   "key": "acordo",
+   "v": 3645,
+   "gf": 643.9803750000001,
+   "gs": 560.4187500000002,
+   "io": 1.969660970021385
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "valores debitados",
+   "v": 5714,
+   "gf": 636.5395999999997,
+   "gs": 547.9725999999999,
+   "io": 1.93583321300485
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "copia de contrato",
+   "v": 6832,
+   "gf": 418.11839999999944,
+   "gs": 676.3679999999998,
+   "io": 1.8582068310373039
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "baixa de pagamento",
+   "v": 6327,
+   "gf": 301.7978999999998,
+   "gs": 754.1783999999998,
+   "io": 1.8343554304513774
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "proposta em andamento",
+   "v": 8897,
+   "gf": 1044.5077999999996,
+   "gs": 170.82239999999996,
+   "io": 1.826218627693325
+  },
+  {
+   "aba": "BU Consignado",
+   "key": "proposta em andamento",
+   "v": 10678,
+   "gf": 33.101799999998725,
+   "gs": 861.1806999999989,
+   "io": 1.6444102583399036
+  },
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "demonstrativo evolucao de divida",
+   "v": 6021,
+   "gf": 693.3181500000005,
+   "gs": 272.2997250000004,
+   "io": 1.5068106339669358
+  },
+  {
+   "aba": "BU Consignado",
+   "key": "acordo",
+   "v": 3442,
+   "gf": 651.9147999999997,
+   "gs": 166.42069999999964,
+   "io": 1.2506817727517376
+  },
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "contestacao de emprestimo",
+   "v": 1578,
+   "gf": 385.42650000000015,
+   "gs": 335.52225000000027,
+   "io": 1.1790551773375704
+  },
+  {
+   "aba": "BU Consignado",
+   "key": "valor a receber",
+   "v": 4812,
+   "gf": 260.8103999999996,
+   "gs": 422.2529999999994,
+   "io": 1.1597526872627455
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "duvidas do produto",
+   "v": 5163,
+   "gf": 320.1059999999997,
+   "gs": 360.89370000000036,
+   "io": 1.1316907977675057
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "saldo reservado",
+   "v": 3442,
+   "gf": 118.1466499999998,
+   "gs": 473.4470999999998,
+   "io": 1.0484851140295777
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "duvidas contratacao",
+   "v": 5903,
+   "gf": 168.82579999999976,
+   "gs": 422.65479999999997,
+   "io": 1.0275612208448939
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "bloqueio",
+   "v": 2079,
+   "gf": 346.2054750000001,
+   "gs": 271.2055499999999,
+   "io": 1.0031339901017744
+  },
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "antecipacao de parcelas",
+   "v": 16248,
+   "gf": 0.0,
+   "gs": 529.837300000002,
+   "io": 0.9822829378491951
+  },
+  {
+   "aba": "BU Seguros",
+   "key": "cancelamento de seguro",
+   "v": 19103,
+   "gf": 679.1116499999995,
+   "gs": 0.0,
+   "io": 0.9814538756107916
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "status conta",
+   "v": 5936,
+   "gf": 102.84120000000021,
+   "gs": 415.22319999999974,
+   "io": 0.9184224202550724
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "valor a receber",
+   "v": 3657,
+   "gf": 329.49569999999983,
+   "gs": 236.9735999999999,
+   "io": 0.9155212338688459
+  },
+  {
+   "aba": "BU Consignado",
+   "key": "copia de contrato",
+   "v": 5650,
+   "gf": 0.0,
+   "gs": 482.79250000000013,
+   "io": 0.8950650233034856
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "bloqueio de saldo",
+   "v": 7114,
+   "gf": 449.0712499999999,
+   "gs": 130.54189999999983,
+   "io": 0.8910148639113765
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "portabilidade de salario",
+   "v": 1942,
+   "gf": 414.27714999999995,
+   "gs": 152.54410000000001,
+   "io": 0.8815209506061366
+  },
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "parcelas pagas",
+   "v": 7143,
+   "gf": 251.0764500000017,
+   "gs": 220.18297500000074,
+   "io": 0.7710608388662943
+  },
+  {
+   "aba": "APP Cartões",
+   "key": "valores debitados",
+   "v": 1755,
+   "gf": 263.90812500000027,
+   "gs": 208.40624999999986,
+   "io": 0.7677719471083478
+  },
+  {
+   "aba": "APP Cartões",
+   "key": "desaverbar margem",
+   "v": 2382,
+   "gf": 323.17785,
+   "gs": 158.99849999999995,
+   "io": 0.7618300378103132
+  },
+  {
+   "aba": "BU Conta Digital",
+   "key": "transferencia de saldo (conta encerrada/bloqueada)",
+   "v": 2022,
+   "gf": 221.66175000000018,
+   "gs": 220.09470000000002,
+   "io": 0.7283869840196953
+  },
+  {
+   "aba": "BU Consignado",
+   "key": "pendencia na contratacao",
+   "v": 1840,
+   "gf": 306.5439999999999,
+   "gs": 143.6119999999999,
+   "io": 0.7092652131776452
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "cancelamento de contrato",
+   "v": 2698,
+   "gf": 138.13760000000005,
+   "gs": 264.6738000000002,
+   "io": 0.6903243425780923
+  },
+  {
+   "aba": "BU Crédito Pessoal",
+   "key": "acordo",
+   "v": 1959,
+   "gf": 412.07565000000005,
+   "gs": 42.755175000000186,
+   "io": 0.6747980089949873
+  },
+  {
+   "aba": "BU Crédito Folha",
+   "key": "contestacao de emprestimo",
+   "v": 910,
+   "gf": 379.652,
+   "gs": 66.79400000000003,
+   "io": 0.6725056426442494
+  },
+  {
+   "aba": "APP Cartões",
+   "key": "transacao nao autorizada",
+   "v": 1695,
+   "gf": 190.81462499999998,
+   "gs": 213.65474999999998,
+   "io": 0.6718674040574522
+  },
+  {
+   "aba": "BU Seguros",
+   "key": "duvidas do produto",
+   "v": 2083,
+   "gf": 45.930150000000026,
+   "gs": 309.8983250000002,
+   "io": 0.6409091488038352
+  }
+ ],
+ "estabilidade": {
+  "cenarios": 60,
+  "frequencia": {
+   "BU Crédito Pessoal|copia de contrato": 58,
+   "BU Conta Digital|conta bloqueada": 60,
+   "BU Conta Digital|erro app": 58,
+   "BU Crédito Folha|baixa de pagamento": 25,
+   "BU Crédito Folha|copia de contrato": 22,
+   "BU Seguros|duvidas do produto": 2,
+   "BU Crédito Folha|valores debitados": 16,
+   "APP Cartões|como solicitar um cartao": 44,
+   "BU Crédito Pessoal|valores debitados": 45,
+   "APP Cartões|acordo": 30,
+   "APP Cartões|contestacao de compras": 36,
+   "BU Conta Digital|pix": 43,
+   "BU Crédito Folha|proposta em andamento": 24,
+   "BU Consignado|acordo": 9,
+   "BU Conta Digital|encerramento de conta": 37,
+   "BU Crédito Pessoal|demonstrativo evolucao de divida": 3,
+   "BU Consignado|proposta em andamento": 24,
+   "BU Conta Digital|extrato": 38,
+   "BU Crédito Pessoal|antecipacao de parcelas": 5,
+   "BU Crédito Folha|antecipacao de parcelas": 2,
+   "BU Crédito Pessoal|cancelamento de optante": 1,
+   "BU Conta Digital|saldo reservado": 3,
+   "BU Crédito Pessoal|contestacao de emprestimo": 1,
+   "BU Crédito Folha|contestacao de emprestimo": 2,
+   "BU Seguros|cancelamento de seguro": 8,
+   "BU Conta Digital|bloqueio de saldo": 2,
+   "BU Conta Digital|portabilidade de salario": 2
+  }
+ },
+ "correlacao": {
+  "todas_simples": 0.6741864510780113,
+  "todas_ponderada": -0.7847673166829048,
+  "v100_sem_simples": 0.6319783986912993,
+  "v100_sem_ponderada": 0.5724528610798
+ }
+}
