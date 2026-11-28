@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GMzK75zVflGRPtX+jjy0v4ErnvScedi8bR+Q7T3rVO8='; style-src 'sha256-Q+nQgBQ0VUge7Lum5iC2KKcslC81ird6R8Ah30/65HM='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VUCTq755QC5qNQAKY7cD+Zs8J+0GKmdvHP68K7MqpLo='; style-src 'sha256-Q+nQgBQ0VUge7Lum5iC2KKcslC81ird6R8Ah30/65HM='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -914,7 +914,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Por que a base inteira vai no contexto</h3>
-            <p>A base tratada cabe inteira no contexto do modelo. São <b data-v="k.caracteres"></b> caracteres, perto de <b data-v="k.tokens"></b> tokens. Esse bloco é igual em todas as chamadas, então entra no cache da API e as leituras seguintes custam uma fração do preço.</p>
+            <p>A base tratada cabe inteira no contexto do modelo. São <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções ocupou <b>28.805 tokens</b>. Esse bloco é igual em todas as chamadas, então entra no cache da API e as leituras seguintes custam uma fração do preço.</p>
             <p>Não usei busca por similaridade (embeddings) porque ela só faz sentido quando o conteúdo não cabe no contexto. Aqui cabe. Para ler um valor, o modelo consulta a tabela. Para somar, ordenar, comparar ou simular, chama uma função que roda no navegador sobre os mesmos dados desta página. Na prática é um RAG simples, com busca exata no lugar da aproximada.</p>
           </div>
           <figure class="viz c6">
@@ -4084,7 +4084,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     'erroapp.v': F.int(erroApp.v), 'erroapp.fcr': F.pct(erroApp.fcr), 'erroapp.csat': F.pct(erroApp.csat),
     'vd.v': F.int(vd.v), 'vd.fcrMin': F.pct(vd.fcrMin), 'vd.fcrMax': F.pct(vd.fcrMax),
     'ex.v': F.int(ex.v), 'ex.fcr': F.pct(ex.fcr), 'ex.metaFcr': F.pct(ex.metaFcr), 'ex.indice': F.dec(ex.indice, 1) + '%',
-    'k.caracteres': F.int(K.estatisticas.caracteres), 'k.tokens': F.compacto(K.estatisticas.tokensEstimados),
+    'k.caracteres': F.int(K.estatisticas.caracteres),
     'cen.n': String(listaCenarios.length), 'cen.verif': String(A.soma(listaCenarios, function (c) { return c.verificacoes.length; }))
   };
   function preencher() {

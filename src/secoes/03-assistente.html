@@ -65,7 +65,7 @@
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Por que a base inteira vai no contexto</h3>
-            <p>A base tratada cabe inteira no contexto do modelo. São <b data-v="k.caracteres"></b> caracteres, perto de <b data-v="k.tokens"></b> tokens. Esse bloco é igual em todas as chamadas, então entra no cache da API e as leituras seguintes custam uma fração do preço.</p>
+            <p>A base tratada cabe inteira no contexto do modelo. São <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções ocupou <b>28.805 tokens</b>. Esse bloco é igual em todas as chamadas, então entra no cache da API e as leituras seguintes custam uma fração do preço.</p>
             <p>Não usei busca por similaridade (embeddings) porque ela só faz sentido quando o conteúdo não cabe no contexto. Aqui cabe. Para ler um valor, o modelo consulta a tabela. Para somar, ordenar, comparar ou simular, chama uma função que roda no navegador sobre os mesmos dados desta página. Na prática é um RAG simples, com busca exata no lugar da aproximada.</p>
           </div>
           <figure class="viz c6">

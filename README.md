@@ -50,7 +50,7 @@ O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fi
 
 ### Como a base vira conhecimento
 
-A base tratada tem cerca de 13 mil tokens e vai inteira no prompt de sistema, com cache. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. Não usei busca por similaridade porque a base cabe no contexto, e busca exata erra menos do que busca aproximada.
+A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 28.805 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. Não usei busca por similaridade porque a base cabe no contexto, e busca exata erra menos do que busca aproximada.
 
 ### Onde fica a chave da API
 

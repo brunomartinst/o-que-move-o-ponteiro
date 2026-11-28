@@ -61,7 +61,7 @@
     'erroapp.v': F.int(erroApp.v), 'erroapp.fcr': F.pct(erroApp.fcr), 'erroapp.csat': F.pct(erroApp.csat),
     'vd.v': F.int(vd.v), 'vd.fcrMin': F.pct(vd.fcrMin), 'vd.fcrMax': F.pct(vd.fcrMax),
     'ex.v': F.int(ex.v), 'ex.fcr': F.pct(ex.fcr), 'ex.metaFcr': F.pct(ex.metaFcr), 'ex.indice': F.dec(ex.indice, 1) + '%',
-    'k.caracteres': F.int(K.estatisticas.caracteres), 'k.tokens': F.compacto(K.estatisticas.tokensEstimados),
+    'k.caracteres': F.int(K.estatisticas.caracteres),
     'cen.n': String(listaCenarios.length), 'cen.verif': String(A.soma(listaCenarios, function (c) { return c.verificacoes.length; }))
   };
   function preencher() {
