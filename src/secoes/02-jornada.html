@@ -1,0 +1,131 @@
+  <section class="vista" id="etapa-2" hidden>
+    <header class="cabeca">
+      <div>
+        <div class="etapa-tag"><span class="num-etapa">2</span> Fluxos AS IS × TO BE</div>
+        <h2>Cópia de Contrato: da ligação com fila à entrega na conversa</h2>
+      </div>
+      <p class="resposta">Escolhi esta jornada pelo ranking da etapa 1. O fluxo de hoje é uma hipótese minha, que eu confirmaria em campo antes de mudar qualquer coisa. O fluxo proposto mostra onde a IA entra e quanto dá para ganhar.</p>
+    </header>
+
+    <div class="abas">
+      <div class="abas-lista" role="tablist" aria-label="Partes da jornada">
+        <button type="button" role="tab" data-aba="j-escolha">A escolha</button>
+        <button type="button" role="tab" data-aba="j-asis">Hoje (AS IS)</button>
+        <button type="button" role="tab" data-aba="j-tobe">Proposto (TO BE)</button>
+        <button type="button" role="tab" data-aba="j-ganho">Ganho e implantação</button>
+        <button type="button" role="tab" data-aba="j-proximas">Próximas jornadas</button>
+      </div>
+
+      <!-- a escolha -->
+      <div class="aba-painel" id="j-escolha" role="tabpanel">
+        <div class="grade esticar">
+          <div class="cartao c6">
+            <h3>Por que esta jornada</h3>
+            <ul>
+              <li>É a primeira linha do índice, com <span data-v="ex.indice"></span> de toda a oportunidade, e ficou entre as 10 primeiras em <span data-v="est.copia"></span> dos <span data-v="est.cenarios"></span> cenários.</li>
+              <li>Aparece em <span data-v="copia.abas"></span> abas, com <span data-v="copia.v"></span> contatos e resolução de <span data-v="copia.fcrMin"></span> a <span data-v="copia.fcrMax"></span>. Uma solução serve a várias BUs.</li>
+              <li>É pedido de documento. Não depende de mudar política nem de decisão de crédito, só de achar o arquivo e entregar.</li>
+              <li>O que for construído aqui serve para os outros pedidos de informação e documento, que somam <span data-v="nat.inf.v"></span> contatos.</li>
+            </ul>
+          </div>
+          <div class="cartao c6">
+            <h3>Por que não as outras, por enquanto</h3>
+            <ul>
+              <li>"Solicitação de Empréstimo" tem o maior volume, mas os indicadores não são confiáveis. Antes de redesenhar eu validaria a medição.</li>
+              <li>Conta Bloqueada é a maior dor por contato, mas a solução passa por regras de prevenção a fraude que a base não mostra. Fica para a segunda onda, com a área responsável.</li>
+              <li>Erro App e Pix precisam primeiro de diagnóstico, para saber qual erro e qual tipo de problema. Só depois dá para desenhar fluxo.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="aviso">O fluxo atual é uma hipótese. A base me dá o resultado (em Crédito Pessoal, <span data-v="ex.fcr"></span> dos pedidos se resolvem no primeiro contato), mas não o processo. Desenhei o AS IS como um pedido de documento costuma correr em um contact center. Antes de mudar qualquer coisa, eu acompanharia o atendimento por dois dias e ouviria 50 contatos.</p>
+      </div>
+
+      <!-- AS IS -->
+      <div class="aba-painel" id="j-asis" role="tabpanel" hidden>
+        <figure class="viz">
+          <div class="viz-titulo">AS IS: o pedido pelo canal de voz</div>
+          <div class="viz-sub">Notação BPMN simplificada. Os números em vermelho marcam os atritos da tabela abaixo. O desenho é uma hipótese de processo.</div>
+          <div class="bpmn-rolagem" id="bpmn-asis" tabindex="0" aria-label="Diagrama AS IS, rolável na horizontal"></div>
+          <div class="bpmn-legenda" id="legenda-asis"></div>
+        </figure>
+        <figure class="viz">
+          <div class="viz-titulo">Atritos do fluxo atual</div>
+          <div class="viz-sub">Quem sente cada atrito, que tipo de desperdício é na leitura Lean e como o fluxo proposto responde.</div>
+          <div class="rolagem"><div id="tabela-atritos"></div></div>
+        </figure>
+      </div>
+
+      <!-- TO BE -->
+      <div class="aba-painel" id="j-tobe" role="tabpanel" hidden>
+        <figure class="viz">
+          <div class="viz-titulo">TO BE: o pedido com o assistente de IA</div>
+          <div class="viz-sub">O cliente resolve no canal em que estiver. O atendente só entra nas exceções, já com o caso resumido.</div>
+          <div class="bpmn-rolagem" id="bpmn-tobe" tabindex="0" aria-label="Diagrama TO BE, rolável na horizontal"></div>
+          <div class="bpmn-legenda" id="legenda-tobe"></div>
+        </figure>
+        <div class="grade">
+          <figure class="viz c8">
+            <div class="viz-titulo">Onde a IA entra e até onde ela vai</div>
+            <div class="rolagem"><div id="tabela-ia"></div></div>
+          </figure>
+          <div class="cartao c4">
+            <h3>O que sai do fluxo</h3>
+            <ul id="lista-eliminadas"></ul>
+            <h3>O que não muda</h3>
+            <ul>
+              <li>O documento só é entregue depois de autenticação forte. Contrato é protegido por sigilo bancário e pela LGPD.</li>
+              <li>Sempre existe saída para uma pessoa.</li>
+              <li>O PDF oficial é a fonte. O resumo da IA acompanha, não substitui.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ganho e implantação -->
+      <div class="aba-painel" id="j-ganho" role="tabpanel" hidden>
+        <figure class="viz">
+          <div class="viz-titulo">Quanto dá para ganhar</div>
+          <div class="viz-sub">São três efeitos, cada um ligado a um indicador da planilha. Os dois primeiros saem da distância até a meta. O terceiro depende de quantos pedidos passam a ser resolvidos sem atendente, que é uma premissa minha e pode ser ajustada aqui.</div>
+          <div class="controles" id="controles-ganho">
+            <label class="controle">Quanto da distância até a meta é capturado <output id="saida-captura"></output>
+              <input type="range" id="ctl-captura" min="0" max="100" step="10" value="50">
+            </label>
+            <label class="controle">Pedidos resolvidos sem atendente <output id="saida-adocao"></output>
+              <input type="range" id="ctl-adocao" min="0" max="80" step="5" value="40">
+            </label>
+            <label class="controle">Custo por contato com atendente, em R$ (opcional)
+              <input class="campo" type="number" id="ctl-custo" min="0" step="0.5" inputmode="decimal" placeholder="premissa sua">
+            </label>
+          </div>
+          <div class="kpis" id="kpis-ganho"></div>
+          <div class="conta" id="conta-ganho"></div>
+          <div class="viz-rodape">Comecei com 50% e 40% por prudência. São premissas, e o piloto serve para trocá-las por medição.</div>
+        </figure>
+        <div class="grade esticar">
+          <div class="cartao c6">
+            <h3>Piloto antes de escalar</h3>
+            <ol>
+              <li>Começar por Crédito Pessoal, que tem o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
+              <li>Na primeira versão, só contratos já digitalizados. O resto segue o pedido automático com aviso.</li>
+              <li>Usar grupo de controle, com parte dos clientes no fluxo novo e parte no atual, no mesmo período.</li>
+              <li>Medir o que a base não mede hoje: quem voltou a ligar em 7 dias, CSAT ao fim da conversa e quantos resolveram sem atendente.</li>
+              <li>Combinar antes o critério para avançar. Levar às outras abas se a resolução chegar a <span data-v="ex.metaFcr"></span> sem queda de CSAT.</li>
+            </ol>
+          </div>
+          <div class="cartao c6">
+            <h3>Riscos e cuidados</h3>
+            <div id="tabela-riscos"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- próximas jornadas -->
+      <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
+        <figure class="viz">
+          <div class="viz-titulo">O que viria depois de Cópia de Contrato</div>
+          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. O tipo de demanda define a alavanca. Os ganhos são os da meta P75, por período da base.</div>
+          <div class="rolagem"><div id="tabela-proximas"></div></div>
+        </figure>
+      </div>
+    </div>
+  </section>

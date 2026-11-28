@@ -1,0 +1,66 @@
+  <section class="vista" id="resumo">
+    <div class="capa">
+      <div class="sobretitulo">Case técnico · Especialista em Excelência Operacional e IA</div>
+      <h1>O que move o ponteiro do atendimento</h1>
+      <p class="linha-fina">Analisei os <b data-v="tot.v"></b> contatos da base, redesenhei a jornada que mais rende e montei um assistente de IA que responde perguntas de priorização usando só essa planilha.</p>
+      <p class="capa-meta">Por <b data-v="autor"></b></p>
+    </div>
+
+    <div class="kpis" id="kpis-capa"></div>
+
+    <h2 class="titulo-bloco">O que eu encontrei</h2>
+    <div class="grade esticar">
+      <article class="cartao achado c4">
+        <div class="rotulo">Medição</div>
+        <h3>Um motivo distorce todos os indicadores</h3>
+        <div class="grande" data-v="anom.pct"></div>
+        <div class="legenda">dos contatos da base</div>
+        <p>"Solicitação de Empréstimo" tem <b data-v="anom.v"></b> contatos, resolução de 100% e CSAT quase zero nas três BUs de crédito. Isso tem cara de regra de registro, e não de resultado. Com esse motivo na conta, a base mostra <b data-v="tot.fcr"></b> de resolução e <b data-v="tot.csat"></b> de CSAT. Sem ele, <b data-v="sem.fcr"></b> e <b data-v="sem.csat"></b>.</p>
+      </article>
+      <article class="cartao achado c4">
+        <div class="rotulo">Prioridade</div>
+        <h3>O maior volume não é a maior oportunidade</h3>
+        <div class="grande" data-v="top10.pct"></div>
+        <div class="legenda">do ganho possível está em 10 linhas</div>
+        <p>Montei um índice que multiplica o volume pela distância até a meta que a própria BU já atinge. Das <span data-v="calc.n"></span> linhas da base, dez concentram <span data-v="top10.pct"></span> do ganho. A primeira é Cópia de Contrato, em Crédito Pessoal. A Conta Digital tem <span data-v="cd.pctSem"></span> do volume e <span data-v="cd.indice"></span> da oportunidade.</p>
+      </article>
+      <article class="cartao achado c4">
+        <div class="rotulo">Tipo de demanda</div>
+        <h3>Metade dos contatos é pedido simples</h3>
+        <div class="grande" data-v="nat.autoPct"></div>
+        <div class="legenda">do volume de serviço</div>
+        <p>São pedidos de informação, documento ou transação simples, que dá para resolver sem atendente. Os contatos por falha (bloqueio, erro, cobrança questionada) são <span data-v="nat.fal.pct"></span> do volume, mas <span data-v="nat.fal.indice"></span> da oportunidade. Nesses o caminho é corrigir a causa.</p>
+      </article>
+    </div>
+
+    <h2 class="titulo-bloco">O que eu faria</h2>
+    <div class="grade esticar">
+      <div class="cartao passo-plano c3">
+        <div class="quando">Em 2 semanas</div>
+        <p>Conferir como "Solicitação de Empréstimo" é registrada e medida. Custa pouco e muda a leitura de todos os indicadores de crédito.</p>
+      </div>
+      <div class="cartao passo-plano c3">
+        <div class="quando">Em 90 dias</div>
+        <p>Pilotar o autoatendimento com IA para Cópia de Contrato, que aparece em <span data-v="copia.abas"></span> abas. O desenho está na <a href="#etapa-2">etapa 2</a>.</p>
+      </div>
+      <div class="cartao passo-plano c3">
+        <div class="quando">Em paralelo</div>
+        <p>Ir atrás da causa de Conta Bloqueada, Erro App e Pix na Conta Digital, onde resolução e satisfação são as piores entre as BUs grandes.</p>
+      </div>
+      <div class="cartao passo-plano c3">
+        <div class="quando">No dia a dia</div>
+        <p>Usar o Ponteiro, o assistente deste case, para consultar a base antes de decidir. Ele está na <a href="#etapa-4">etapa 4</a>.</p>
+      </div>
+    </div>
+
+    <h2 class="titulo-bloco">Como este material está organizado</h2>
+    <div class="cinco">
+      <a class="cartao cartao-link" href="#etapa-1"><span class="n">1</span><b>Diagnóstico</b><span class="d">O que tratei na base, o critério de priorização e o ranking.</span></a>
+      <a class="cartao cartao-link" href="#etapa-2"><span class="n">2</span><b>AS IS × TO BE</b><span class="d">A jornada de Cópia de Contrato hoje e como ficaria com IA.</span></a>
+      <a class="cartao cartao-link" href="#etapa-3"><span class="n">3</span><b>Assistente</b><span class="d">Quem é o Ponteiro, o que ele sabe e como foi testado.</span></a>
+      <a class="cartao cartao-link" href="#etapa-4"><span class="n">4</span><b>API ao vivo</b><span class="d">Converse com o assistente, que usa a API da Anthropic.</span></a>
+      <a class="cartao cartao-link" href="#etapa-5"><span class="n">5</span><b>Entrega</b><span class="d">Como está publicado, o plano de 90 dias e o ganho estimado.</span></a>
+    </div>
+
+    <p class="aviso">A base de dados deste case é sintética. Os números servem para mostrar o método e não descrevem uma operação real.</p>
+  </section>

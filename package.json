@@ -1,0 +1,11 @@
+{
+  "name": "o-que-move-o-ponteiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Case técnico: diagnóstico de base de atendimento, jornada AS IS x TO BE e assistente com a API da Anthropic, em um único arquivo HTML.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test testes/analise.test.js testes/api.test.js testes/assistente.test.js testes/servidor.test.js"
+  }
+}
