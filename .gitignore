@@ -1,0 +1,12 @@
+# intermediários da leitura da planilha (regerados pelos scripts)
+saida/
+# a planilha original é material do case e não é republicada aqui
+dados/*.xlsx
+# configuração local de pré-visualização
+.claude/
+__pycache__/
+node_modules/
+*.log
+# nunca versionar segredos
+.env
+.env.*
