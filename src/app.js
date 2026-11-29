@@ -501,11 +501,9 @@
   // Leitura humana da execução registrada: o que as verificações automáticas não pegam. Vale só para a execução
   // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
   var LEITURA_HUMANA = {
-    '2026-11-29T13:51:10.564Z': {
-      C01: 'A distância de Erro App até a meta de CSAT saiu como 15,6 p.p. Pela base é 15,5.',
-      C04: 'Diz que o peso está "quase todo" em Crédito Pessoal. É exagero: a aba tem 59% dos contatos do motivo e 69% da oportunidade dele.',
-      C05: 'Na primeira resposta, as distâncias de Conta Bloqueada até a meta saíram como 16,9 e 24,0 p.p. Pela base são 17,0 e 24,1. Na segunda, o modelo usou a meta arredondada (74,2%) e chegou a 920 contatos. Com a meta exata são 921.',
-      C11: 'Diz que nas abas de cartões "a distância até a meta é pequena". Não é: em resolução, Bloqueio fica 9,6 p.p. abaixo da meta no App Cartões e 6,6 p.p. em Cartões Múltiplos. O índice é pequeno por causa do volume. Na Conta Digital, as distâncias saíram como 16,6 e 13,1 p.p. Pela base são 16,7 e 13,0.'
+    '2026-11-29T16:46:41.330Z': {
+      C01: 'Diz que as três linhas têm "o maior ganho de resolução e de satisfação". Em satisfação, sim. Em resolução, Pix ganha mais (2.597 contatos) e Erro App (921) nem fica entre os 5 maiores. O que as três têm é o maior índice, que junta os dois ganhos.',
+      C06: 'Começou com a aba errada e se corrigiu no meio da frase ("BU Crédito Pessoal... não, BU Crédito Folha"). Também anuncia "três linhas" fora da comparação, mas o último item trata das 5 linhas da própria lista. Os números conferem com a base.'
     }
   };
   function tabelaResultados(alvo, itens, leitura) {

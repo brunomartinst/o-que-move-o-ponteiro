@@ -52,7 +52,7 @@ O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fi
 
 ### Como a base vira conhecimento
 
-A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 28.829 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. Não usei busca por similaridade porque a base cabe no contexto, e busca exata erra menos do que busca aproximada.
+A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.046 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. Não usei busca por similaridade porque a base cabe no contexto, e busca exata erra menos do que busca aproximada.
 
 ### Onde fica a chave da API
 
@@ -77,7 +77,7 @@ npm run build
 npm test
 ```
 
-O primeiro comando gera o `index.html` a partir de `src/`. O segundo roda os 38 testes.
+O primeiro comando gera o `index.html` a partir de `src/`. O segundo roda os 40 testes.
 
 As linhas da planilha já estão em `src/dados.js`. O arquivo original é material do case e não está no repositório. Para refazer os dados, coloque a planilha em `dados/` e rode, com Python 3 e só a biblioteca padrão:
 
@@ -112,7 +112,9 @@ A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o ass
 
 Os 15 cenários do assistente estão em `src/cenarios.js` e cobrem caminho feliz, exceções, perguntas fora do escopo e segurança. Os valores esperados são calculados a partir da própria base.
 
-A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 35 verificações, em 24 chamadas à API. Também li as respostas uma a uma: 4 têm imprecisões pequenas, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
+A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 49 verificações, em 23 chamadas à API. Também li as respostas uma a uma: 2 têm imprecisões pequenas, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
+
+Antes dela, duas rodadas no mesmo dia mostraram um erro numa verificação automática e dois deslizes do modelo: chamar 69% de "quase toda" e listar só parte do que anunciava. Corrigi a verificação e o prompt antes de gravar esta.
 
 Para registrar uma execução com a API de verdade:
 
