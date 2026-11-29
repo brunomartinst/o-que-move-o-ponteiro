@@ -564,7 +564,8 @@
 
     if (root.RESULTADOS && root.RESULTADOS.itens) {
       var leitura = LEITURA_HUMANA[root.RESULTADOS.geradoEm];
-      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Minha leitura" aponta o que as verificações automáticas não pegam.' : '');
+      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Minha leitura" aponta o que as verificações automáticas não pegam.' : '') +
+        ' As distâncias até a meta usam os valores exatos e podem diferir em 0,1 p.p. da conta feita com os números arredondados.';
       tabelaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
     }
     else { $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
