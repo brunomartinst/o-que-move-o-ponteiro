@@ -47,7 +47,8 @@
     linhas.forEach(function (x) {
       [x.metaFcr - x.fcr, (x.csat === null || x.metaCsat === null) ? null : x.metaCsat - x.csat].forEach(function (d) {
         if (d === null) return;
-        var c = A.arredondar(Math.abs(100 * d), 1);
+        // como na BASE: arredonda com sinal e só depois tira o sinal (−2,55 vira 2,5, e não 2,6)
+        var c = Math.abs(A.arredondar(100 * d, 1));
         certos.push(c); vizinhos.push(A.arredondar(c - 0.1, 1), A.arredondar(c + 0.1, 1));
       });
     });

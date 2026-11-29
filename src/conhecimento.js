@@ -201,7 +201,7 @@
     ctx.calc.linhas.forEach(function (x) { porId[x.id] = x; });
     var L = ['## BASE', '',
       'Uma linha por motivo × aba. Colunas separadas por ";": motivo;atendidas;pct_da_aba;fcr_pct;csat_pct;dist_meta_fcr_pp;dist_meta_csat_pp;ganho_fcr;ganho_csat;indice;posicao;top10;tipo',
-      'Números com ponto decimal. Taxas e pct_da_aba em % (0 a 100). dist_meta_fcr_pp e dist_meta_csat_pp = meta da aba menos a taxa da linha, em p.p., calculadas com os valores exatos: positivo = abaixo da meta, negativo = acima. ganho_fcr e ganho_csat = contatos resolvidos e satisfeitos a mais com a linha na meta. top10 = em quantas das ' + ctx.estabilidade.cenarios + ' combinações de peso e de meta a linha fica entre as 10 primeiras. Campo vazio = sem medição ou fora do índice.'];
+      'Números com ponto decimal. Taxas e pct_da_aba em % (0 a 100). pct_da_aba é a parte da linha no total de contatos da aba. Nas 3 BUs de crédito, esse total inclui "Solicitação de Empréstimo", que é a maior linha da aba e fica fora do volume de serviço. Para a parte ou a posição de uma linha no volume de serviço da aba, use consultar_base. dist_meta_fcr_pp e dist_meta_csat_pp = meta da aba menos a taxa da linha, em p.p., calculadas com os valores exatos: positivo = abaixo da meta, negativo = acima. ganho_fcr e ganho_csat = contatos resolvidos e satisfeitos a mais com a linha na meta. top10 = em quantas das ' + ctx.estabilidade.cenarios + ' combinações de peso e de meta a linha fica entre as 10 primeiras. Campo vazio = sem medição ou fora do índice.'];
     ctx.porAba.forEach(function (a) {
       L.push('');
       L.push('### ' + a.aba + ' (' + int(a.v) + ' contatos' + (a.temAnomalia ? ', ' + int(a.vSem) + ' sem "Solicitação de Empréstimo"' : '') +

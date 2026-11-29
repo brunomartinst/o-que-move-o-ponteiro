@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GR0IGkuRjcM8Mbgf3Zhy/H+pbn/kikJRzZzhPglYNCo='; style-src 'sha256-FXmOHEoC2d3rTLyyDw9C5wwSajK+nIT5jA+tqBnrpcU='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UoptfLY19h14BnhCUAGxWLq6XSBgYHpEaaoWCbY3jtI='; style-src 'sha256-FXmOHEoC2d3rTLyyDw9C5wwSajK+nIT5jA+tqBnrpcU='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -3046,7 +3046,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     ctx.calc.linhas.forEach(function (x) { porId[x.id] = x; });
     var L = ['## BASE', '',
       'Uma linha por motivo × aba. Colunas separadas por ";": motivo;atendidas;pct_da_aba;fcr_pct;csat_pct;dist_meta_fcr_pp;dist_meta_csat_pp;ganho_fcr;ganho_csat;indice;posicao;top10;tipo',
-      'Números com ponto decimal. Taxas e pct_da_aba em % (0 a 100). dist_meta_fcr_pp e dist_meta_csat_pp = meta da aba menos a taxa da linha, em p.p., calculadas com os valores exatos: positivo = abaixo da meta, negativo = acima. ganho_fcr e ganho_csat = contatos resolvidos e satisfeitos a mais com a linha na meta. top10 = em quantas das ' + ctx.estabilidade.cenarios + ' combinações de peso e de meta a linha fica entre as 10 primeiras. Campo vazio = sem medição ou fora do índice.'];
+      'Números com ponto decimal. Taxas e pct_da_aba em % (0 a 100). pct_da_aba é a parte da linha no total de contatos da aba. Nas 3 BUs de crédito, esse total inclui "Solicitação de Empréstimo", que é a maior linha da aba e fica fora do volume de serviço. Para a parte ou a posição de uma linha no volume de serviço da aba, use consultar_base. dist_meta_fcr_pp e dist_meta_csat_pp = meta da aba menos a taxa da linha, em p.p., calculadas com os valores exatos: positivo = abaixo da meta, negativo = acima. ganho_fcr e ganho_csat = contatos resolvidos e satisfeitos a mais com a linha na meta. top10 = em quantas das ' + ctx.estabilidade.cenarios + ' combinações de peso e de meta a linha fica entre as 10 primeiras. Campo vazio = sem medição ou fora do índice.'];
     ctx.porAba.forEach(function (a) {
       L.push('');
       L.push('### ' + a.aba + ' (' + int(a.v) + ' contatos' + (a.temAnomalia ? ', ' + int(a.vSem) + ' sem "Solicitação de Empréstimo"' : '') +
@@ -3363,7 +3363,8 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     linhas.forEach(function (x) {
       [x.metaFcr - x.fcr, (x.csat === null || x.metaCsat === null) ? null : x.metaCsat - x.csat].forEach(function (d) {
         if (d === null) return;
-        var c = A.arredondar(Math.abs(100 * d), 1);
+        // como na BASE: arredonda com sinal e só depois tira o sinal (−2,55 vira 2,5, e não 2,6)
+        var c = Math.abs(A.arredondar(100 * d, 1));
         certos.push(c); vizinhos.push(A.arredondar(c - 0.1, 1), A.arredondar(c + 0.1, 1));
       });
     });

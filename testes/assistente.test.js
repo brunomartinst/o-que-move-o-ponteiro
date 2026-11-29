@@ -133,6 +133,10 @@ test('verificações separam resposta boa de resposta ruim', () => {
   // erros reais de 29/11 no C04, C05 e C11
   assert.ok(reprova('C04', { texto: 'Aparece em 5 BUs: Crédito Pessoal, Crédito Folha, Consignado, Seguros e APP Cartões, de 59,4% a 78,4%. O peso está quase todo na BU Crédito Pessoal.' }, 'Não qualifica sem número ("quase todo", "pequena"...)'));
   assert.ok(passa('C04', { texto: 'Aparece em 5 BUs: Crédito Pessoal, Crédito Folha, Consignado, Seguros e APP Cartões, de 59,4% a 78,4%. Crédito Pessoal tem 59% dos contatos do motivo.' }));
+  // falso negativo da verificação em 29/11: no Consignado a distância exata é −2,55 p.p. e a BASE mostra −2,5
+  const c04Consignado = 'Aparece em 5 BUs: Crédito Pessoal, Crédito Folha, Consignado, Seguros e APP Cartões, de 59,4% a 78,4%. No Consignado, a resolução já está acima da meta ';
+  assert.ok(passa('C04', { texto: c04Consignado + '(2,5 p.p.).' }));
+  assert.ok(reprova('C04', { texto: c04Consignado + '(2,6 p.p.).' }, 'Distâncias até a meta corretas (se citadas)'));
   const meta5 = { nome: 'simular_melhoria', erro: false, input: { alvos: [{ aba: 'BU Conta Digital', motivo: 'Erro App', indicadores: 'fcr' }] } };
   const turno1Ruim = 'Conta Bloqueada (16,9 p.p. em FCR e 24,0 p.p. em CSAT), Erro App e Pix. Juntas somam 13,49 pontos do índice.';
   const turno1Bom = 'Conta Bloqueada (17,0 p.p. em FCR e 24,1 p.p. em CSAT), Erro App e Pix. Juntas somam 13,50 pontos do índice, 47% dos 28,44 da aba.';
