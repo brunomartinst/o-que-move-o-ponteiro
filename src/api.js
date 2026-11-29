@@ -49,7 +49,7 @@
   /** Mensagem em português para quem está usando a página (nunca inclui a chave). */
   function mensagemAmigavel(e) {
     if (e && e.name === 'AbortError') return 'Resposta interrompida.';
-    if (!(e instanceof ErroApi)) return 'Não consegui falar com api.anthropic.com. Verifique a conexão; redes corporativas e extensões de navegador às vezes bloqueiam esse endereço.';
+    if (!(e instanceof ErroApi)) return 'Não consegui me conectar. Verifique a conexão. Redes corporativas e extensões de navegador às vezes bloqueiam esse acesso.';
     var m = e.message || '';
     if (e.tipo === 'limite_do_servidor') return 'Muitas perguntas em pouco tempo. Espere um minuto e tente de novo.';
     if (e.tipo === 'servidor_sem_chave' || e.tipo === 'servidor_indisponivel') return 'O assistente publicado está fora do ar agora. Tente mais tarde ou use a opção de informar a sua própria chave.';
@@ -60,9 +60,9 @@
     if (e.status === 404) return 'Modelo não encontrado para esta conta (404). Escolha outro modelo na lista.';
     if (e.status === 402 || /credit balance|billing/i.test(m)) return 'A conta desta chave está sem créditos. Adicione créditos no Console da Anthropic e tente de novo.';
     if (e.status === 429) return 'Limite de uso atingido (429). Aguarde um pouco e envie de novo.' + (/spend/i.test(m) ? ' Parece ser o limite de gasto mensal da conta.' : '');
-    if (e.status === 529 || e.status >= 500 || e.tipo === 'overloaded_error') return 'A API da Anthropic está sobrecarregada ou instável agora. Tente novamente em instantes.';
+    if (e.status === 529 || e.status >= 500 || e.tipo === 'overloaded_error') return 'A API da Anthropic está sobrecarregada ou instável agora. Tente de novo em instantes.';
     if (e.status === 413) return 'A requisição ficou grande demais. Comece uma nova conversa.';
-    if (e.status === 400) return 'A API recusou a requisição (400): ' + m;
+    if (e.status === 400) return 'A requisição foi recusada (400): ' + m;
     if (e.tipo === 'stream_incompleto') return 'A resposta foi cortada antes do fim (conexão interrompida). Envie de novo.';
     return 'Erro da API' + (e.status ? ' (' + e.status + ')' : '') + ': ' + m;
   }

@@ -1,6 +1,6 @@
 # O que move o ponteiro
 
-Case prático para a vaga de Especialista em Excelência Operacional e IA. Parti de uma planilha de atendimento com 8 abas, fiz o diagnóstico, redesenhei uma jornada e montei um assistente que responde usando a API da Anthropic. A entrega é um único arquivo HTML.
+Case técnico para a vaga de Especialista em Excelência Operacional e IA. Parti de uma planilha de atendimento com 8 abas e fiz o diagnóstico. Depois redesenhei uma jornada e montei um assistente que responde pela API da Anthropic. A entrega é um único arquivo HTML.
 
 - Página publicada: https://brunomartinst.github.io/o-que-move-o-ponteiro/
 - Kanban do projeto: https://github.com/users/brunomartinst/projects/2
@@ -10,13 +10,13 @@ A base de dados é sintética e veio com o case. Os números mostram o método e
 
 ## O que eu encontrei
 
-A planilha tem 818.430 contatos. São 549 linhas, que viram 546 depois de juntar três duplicadas.
+A planilha tem 818.430 contatos. São 549 linhas, que viram 546 depois de juntar as linhas repetidas de 3 motivos.
 
-1. Um motivo sozinho distorce os indicadores. "Solicitação de Empréstimo" tem 312.757 contatos (38% da base), resolução de 100% e CSAT entre 0% e 4,2% nas três BUs de crédito. Com ele, a base mostra 83,2% de resolução e 51,0% de CSAT. Sem ele, 72,9% e 82,9%. Parece efeito da regra de registro. No ranking, ele ficaria com os três primeiros lugares e 45% da oportunidade, só pelo CSAT quase zero. Por isso a primeira ação é conferir a medição, e o ranking usa os outros 505.673 contatos, que chamo de volume de serviço.
-2. Volume sozinho não serve para priorizar. Criei um índice que multiplica o volume pela distância até a meta, e a meta é o nível que a própria aba já atinge em um de cada quatro motivos (percentil 75). As 10 primeiras linhas concentram 34,5% da oportunidade. A primeira é Cópia de Contrato em Crédito Pessoal. A Conta Digital tem 22% do volume de serviço e 28% da oportunidade.
-3. O tipo de demanda indica o que fazer. Metade dos contatos de serviço é pedido de informação, de documento ou transação simples, onde o autoatendimento com IA pode entrar. As falhas (erro de aplicativo, bloqueio, Pix, débito indevido) são 19% do volume e 32% da oportunidade, e pedem correção da causa. Pix mistura dúvida e problema; sem ele, as falhas seriam 16% e 28%.
+1. Um motivo sozinho distorce os indicadores. "Solicitação de Empréstimo" tem 312.757 contatos (38% da base), resolução de 100% e CSAT (satisfação) entre 0% e 4,2% nas 3 BUs de crédito. Com ele, a base mostra 83,2% de resolução e 51,0% de CSAT. Sem ele, 72,9% e 82,9%. Parece efeito da regra de registro. No ranking, ele ficaria com os 3 primeiros lugares e 45% da oportunidade, só pelo CSAT perto de zero. A primeira ação é conferir a medição. O ranking usa os outros 505.673 contatos, que chamo de volume de serviço.
+2. Volume não basta para priorizar. Para cada linha, calculei o ganho até a meta: o volume vezes a distância até ela, em resolução e em satisfação. O índice é a parte de cada linha nesse ganho total, com peso igual para os dois. A meta é o nível que um em cada quatro motivos da própria aba já atinge (percentil 75). As 10 primeiras linhas concentram 34,5% da oportunidade. A primeira é Cópia de Contrato em Crédito Pessoal. A Conta Digital tem 22% do volume de serviço e 28% da oportunidade.
+3. O tipo de demanda indica o que fazer. Metade dos contatos de serviço é pedido de informação, de documento ou transação simples, casos em que o autoatendimento com IA pode entrar. As falhas (erro de aplicativo, bloqueio, Pix, débito indevido) são 19% do volume e 32% da oportunidade, e pedem correção da causa. Pix mistura dúvida e problema; sem ele, as falhas seriam 16% e 28%.
 
-Recalculei o ranking em 60 combinações, mudando os pesos, a meta e a forma de calcular a meta. Conta Bloqueada ficou entre as 10 primeiras nas 60, e Cópia de Contrato e Erro App, em 58. O 1º lugar muda: Cópia de Contrato é a 1ª em 31 combinações, Pix em 18 e Conta Bloqueada em 11. Com uma meta única para todas as abas, Conta Bloqueada passa à frente.
+Recalculei o ranking em 60 combinações, mudando os pesos, a meta e a forma de calcular a meta. Conta Bloqueada ficou entre as 10 primeiras nas 60, e Cópia de Contrato e Erro App, em 58. O 1º lugar muda: Cópia de Contrato é a 1ª em 31 combinações, Pix em 18 e Conta Bloqueada em 11. Com a meta P75 calculada sobre a base inteira, e não por aba, Conta Bloqueada passa à frente (índice 6,13 contra 5,17).
 
 ## Onde está cada etapa
 
@@ -25,16 +25,16 @@ O artefato abre em um resumo e tem uma tela para cada etapa do case.
 | Etapa | O que tem |
 |---|---|
 | 1. Diagnóstico | Tratamento da base, o motivo anômalo, o critério com a conta passo a passo, ranking com controles, visão por BU e entre abas, hipóteses de causa e como validar |
-| 2. AS IS × TO BE | Jornada de Cópia de Contrato em BPMN, atritos do cliente e do atendente, onde a IA entra e o ganho ligado aos indicadores da base |
-| 3. Desenho do assistente | Persona, limites, como a planilha vira conhecimento, o prompt de sistema, roteiros de conversa e 15 cenários de teste |
-| 4. Integração com a API | Conversa ao vivo com o assistente, execução dos cenários e as decisões de segurança |
+| 2. AS IS × TO BE | Jornada de Cópia de Contrato em diagrama de processo (BPMN), atritos do cliente e do atendente, onde a IA entra e o ganho ligado aos indicadores da base |
+| 3. Assistente | Persona, limites, como a planilha vira conhecimento, o prompt de sistema, roteiros de conversa e 15 cenários de teste |
+| 4. API ao vivo | Conversa ao vivo com o assistente, execução dos cenários e as decisões de segurança |
 | 5. Entrega | Organização do projeto, hospedagem, plano de 90 dias, estimativa de ganho e Kanban |
 
 ## Decisões que tomei
 
 ### Critério de priorização
 
-Ordenar por volume coloca no topo o que já funciona bem. Ordenar pela pior taxa coloca no topo motivos com um contato e 0% de resolução. O índice junta as duas coisas: quanto contato existe e quanto falta para chegar a uma meta possível.
+Se eu ordenasse por volume, o topo teria motivos que já funcionam bem. Pela pior taxa, subiriam motivos com um contato e 0% de resolução. O índice junta as duas coisas: quanto contato existe e quanto falta para chegar a uma meta possível.
 
 A meta é o percentil 75 da própria aba porque é um nível que a mesma operação já entrega em outros motivos. Motivos com menos de 100 contatos não entram no cálculo da meta. Resolução e satisfação pesam metade cada uma, e o artefato deixa mudar esses pesos.
 
@@ -42,9 +42,9 @@ A meta é o percentil 75 da própria aba porque é um nível que a mesma operaç
 
 Cópia de Contrato é a 1ª linha do índice na meta padrão, fica no top 3 em 51 das 60 combinações e aparece em 5 abas, com 34.548 contatos e resolução entre 59,4% e 78,4%. É pedido de documento, então a melhoria não depende de mudar política nem regra de crédito. Conta Bloqueada é ainda mais estável no ranking, mas depende de regras antifraude que a base não mostra.
 
-A planilha mostra o resultado, mas não mostra o processo. Por isso o fluxo atual é uma hipótese, e isso está escrito no artefato. Antes de mudar qualquer coisa eu acompanharia o atendimento e ouviria contatos.
+A planilha mostra o resultado, mas não mostra o processo. O fluxo atual é, então, uma hipótese, e o artefato diz isso. Antes de mudar qualquer coisa eu acompanharia o atendimento e ouviria contatos.
 
-O piloto começa em Crédito Pessoal, com os clientes sorteados pelo final do CPF entre o fluxo novo e o atual. Os dois grupos são medidos do mesmo jeito: quem volta a ligar pelo mesmo motivo em 7 dias. A ampliação só acontece com pelo menos 3 p.p. de ganho sobre o controle, com intervalo de confiança de 95% acima de zero, e sem queda de CSAT maior que 2 p.p.
+O piloto começa em Crédito Pessoal, com os clientes sorteados entre o fluxo novo e o atual. Os dois grupos são medidos do mesmo jeito: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. A ampliação só acontece se essa parte for pelo menos 3 pontos percentuais (p.p.) maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e sem queda de CSAT maior que 2 p.p.
 
 ### Assistente de priorização
 
@@ -58,9 +58,9 @@ A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o
 
 A página é estática e não tem como guardar segredo. A chave fica num servidor pequeno no Cloudflare Workers, cadastrada como variável secreta. Ela não está no repositório nem no HTML. Quem abre a página conversa com o assistente sem precisar de conta na Anthropic.
 
-O navegador manda só a conversa. O prompt, as funções, o modelo e o tamanho da resposta são fixados no servidor, e o navegador não consegue trocar o prompt. O servidor também valida o formato da conversa e limita as perguntas a 30 por minuto por IP e 120 por minuto no total. A origem `null` fica liberada para o arquivo aberto direto do disco também conversar com o assistente, então o filtro de origem ajuda pouco. O que segura o custo são os limites por minuto e o teto de gasto da conta na Anthropic.
+O navegador manda só a conversa. O prompt, as funções, o modelo e o tamanho da resposta são fixados no servidor, e o navegador não consegue trocar o prompt. O servidor também valida o formato da conversa e aceita cerca de 30 chamadas por minuto de um mesmo IP e 120 no total. Cada volta do modelo conta como uma chamada, e uma pergunta que consulta a base usa duas ou três. A origem `null` fica liberada para o arquivo aberto direto do computador também conversar com o assistente, então o filtro de origem ajuda pouco. O que segura o custo são os limites por minuto e o teto de gasto da conta na Anthropic.
 
-Quem preferir pode informar a própria chave no painel do chat. Nesse caso a chamada sai direto do navegador, e a chave fica só na memória da aba.
+Quem preferir pode informar a própria chave no painel do chat. Nesse caso a chamada sai direto do navegador, e a chave fica só na memória do navegador.
 
 ### Sem biblioteca de terceiros
 
@@ -93,11 +93,11 @@ python scripts/referencia.py saida/linhas.json testes/referencia.json
 
 A página pode ficar em qualquer hospedagem de arquivos estáticos. Aqui ela está no GitHub Pages, publicada a partir da raiz da branch `main`.
 
-O servidor do assistente é um Cloudflare Worker chamado `ponteiro`, descrito em `wrangler.jsonc`. Ele usa só APIs padrão da web, e o runtime do Workers (workerd) é de código aberto. Para publicar:
+O servidor do assistente é um Cloudflare Worker chamado `ponteiro`, descrito em `wrangler.jsonc`. Ele usa só APIs padrão da web, e o motor de execução do Workers (workerd) é de código aberto. Para publicar:
 
 1. No painel da Cloudflare, em Workers & Pages, crie uma aplicação a partir deste repositório do GitHub. O nome precisa ser `ponteiro`.
 2. Em Settings, Variables and Secrets, adicione um segredo chamado `ANTHROPIC_API_KEY` com a chave da API.
-3. Copie o endereço do Worker para o campo `servidor` do `config.json` e rode `npm run build`.
+3. Copie a URL do Worker para o campo `servidor` do `config.json` e rode `npm run build`.
 
 A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o assistente. A variável `MODELO` define o modelo.
 
@@ -112,7 +112,7 @@ A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o ass
 
 Os 15 cenários do assistente estão em `src/cenarios.js` e cobrem caminho feliz, exceções, perguntas fora do escopo e segurança. Os valores esperados são calculados a partir da própria base.
 
-A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 35 verificações, em 24 chamadas à API. Também li as respostas uma a uma: quatro têm imprecisões pequenas, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
+A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 35 verificações, em 24 chamadas à API. Também li as respostas uma a uma: 4 têm imprecisões pequenas, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
 
 Para registrar uma execução com a API de verdade:
 
@@ -127,7 +127,7 @@ Se esse arquivo estiver com `null`, o artefato avisa que não há execução reg
 ```
 index.html            o artefato, gerado por build.mjs
 build.mjs             junta tudo em um arquivo e calcula a política de segurança
-config.json           autor, endereço do servidor e links da entrega
+config.json           autor, URL do servidor e links da entrega
 wrangler.jsonc        configuração do Cloudflare Worker
 dados/                onde entra a planilha do case (o arquivo não é republicado)
 scripts/              leitura da planilha e análise exploratória
@@ -150,12 +150,12 @@ testes/               testes automatizados
 ## Limites
 
 - A base não informa período, tempo de atendimento nem custo. Os ganhos estão em contatos, no período da base. Para chegar a reais é preciso uma premissa de custo, que fica à mostra e pode ser alterada no artefato.
-- A resolução no primeiro contato é a que foi registrada na tabulação. Para medir a resolução real seria preciso acompanhar quem volta a ligar.
+- A resolução no 1º contato é a que foi registrada na tabulação. Para medir a resolução real seria preciso acompanhar quem volta a ligar.
 - A classificação dos motivos por tipo de demanda e o fluxo atual são hipóteses minhas.
 - As verificações automáticas dos cenários procuram termos e valores na resposta. Servem de triagem, e a leitura de uma pessoa continua valendo.
 
 ## Como usei IA
 
-Usei o Claude Code, da Anthropic, para ler a planilha, escrever os scripts de análise e os testes e montar o artefato. As escolhas são minhas: o critério de priorização, a leitura sobre "Solicitação de Empréstimo", a jornada e as premissas.
+Usei o Claude Code, da Anthropic, para ler a planilha, escrever os scripts de análise e os testes, e montar o artefato. As escolhas são minhas: o critério de priorização, a leitura sobre "Solicitação de Empréstimo", a jornada e as premissas.
 
 Para conferir o trabalho, a análise tem duas versões independentes, em Python e em JavaScript, e um teste compara as duas. Marquei o que é hipótese. Os resultados do assistente só entram no artefato quando vêm de uma execução real com a API.

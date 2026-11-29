@@ -52,7 +52,7 @@ export function validarMensagens(mensagens) {
     if (!m || typeof m !== 'object' || (m.role !== 'user' && m.role !== 'assistant')) throw new Error('Mensagem ' + i + ': papel inválido.');
     if (typeof m.content === 'string') {
       if (!m.content.trim()) throw new Error('Mensagem ' + i + ': texto vazio.');
-      if (m.role === 'user' && m.content.length > LIMITE.pergunta) throw new Error('Pergunta longa demais (máximo de ' + LIMITE.pergunta + ' caracteres).');
+      if (m.role === 'user' && m.content.length > LIMITE.pergunta) throw new Error('Pergunta longa demais (máximo de ' + LIMITE.pergunta.toLocaleString('pt-BR') + ' caracteres).');
       return { role: m.role, content: m.content };
     }
     if (!Array.isArray(m.content) || !m.content.length || m.content.length > LIMITE.blocos) throw new Error('Mensagem ' + i + ': conteúdo inválido.');
@@ -60,7 +60,7 @@ export function validarMensagens(mensagens) {
       if (!b || typeof b !== 'object' || !TIPOS_DE_BLOCO.includes(b.type)) throw new Error('Mensagem ' + i + ': tipo de bloco não aceito.');
       if (m.role === 'user' && b.type !== 'text' && b.type !== 'tool_result') throw new Error('Mensagem ' + i + ': bloco não aceito em mensagem do usuário.');
       if (b.type === 'text' && m.role === 'user' && String(b.text || '').length > LIMITE.pergunta) throw new Error('Pergunta longa demais.');
-      if (b.type === 'tool_result' && JSON.stringify(b.content === undefined ? '' : b.content).length > LIMITE.resultado) throw new Error('Resultado de ferramenta grande demais.');
+      if (b.type === 'tool_result' && JSON.stringify(b.content === undefined ? '' : b.content).length > LIMITE.resultado) throw new Error('Resultado de função grande demais.');
       const copia = Object.assign({}, b);
       delete copia.cache_control; // quem decide o que entra em cache é o servidor
       return copia;

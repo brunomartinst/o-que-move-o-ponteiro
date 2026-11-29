@@ -50,7 +50,7 @@
       estado.className = 'estado-chat' + (modoServidor() || chave ? ' ok' : '');
       estado.appendChild(el('span', { class: 'bola', 'aria-hidden': 'true' }));
       if (chave) {
-        estado.appendChild(el('span', { text: 'Usando a chave informada (termina em …' + chave.slice(-4) + '). Ela fica só na memória desta aba.' }));
+        estado.appendChild(el('span', { text: 'Usando a chave informada (termina em …' + chave.slice(-4) + '). Ela fica só na memória do navegador e some quando a página é recarregada ou fechada.' }));
         estado.appendChild(el('button', { class: 'botao texto', type: 'button', text: servidor ? 'Voltar para a chave do servidor' : 'Esquecer a chave', on: { click: esquecerChave } }));
       } else if (servidor) {
         estado.appendChild(el('span', { text: 'Pronto para conversar.' }));
@@ -165,9 +165,9 @@
             if (!bolha) return;
             if (ev.tipo === 'texto') bolha.texto(ev.delta);
             else if (ev.tipo === 'ferramenta_fim') bolha.ferramenta(ev);
-            else if (ev.tipo === 'aguardando') bolha.aviso('A API está ocupada (' + ev.status + '). Nova tentativa em ' + ev.segundos + ' s.');
+            else if (ev.tipo === 'aguardando') bolha.aviso('O serviço está ocupado (' + ev.status + '). Nova tentativa em ' + ev.segundos + ' s.');
             else if (ev.tipo === 'modo_compativel') bolha.aviso('A API recusou um recurso opcional. Refiz a chamada no formato básico.');
-            else if (ev.tipo === 'fallback') bolha.aviso('O modelo principal recusou esta resposta e a API usou o modelo substituto' + (ev.para ? ' (' + ev.para + ')' : '') + '.');
+            else if (ev.tipo === 'fallback') bolha.aviso('O modelo principal recusou esta resposta, e a API usou o modelo substituto' + (ev.para ? ' (' + ev.para + ')' : '') + '.');
           }
         });
         if (!r.turnoGravado) historico.length = marco;
@@ -193,9 +193,10 @@
       try {
         var r = await perguntar(texto, mensagens, bolha);
         somar(r.uso);
-        var meta = (r.modelo || modeloDaConta()) + ', ' + F.dec(r.ms / 1000, 1) + ' s, ' + F.int(r.uso.entrada + r.uso.cacheEscrita + r.uso.cacheLeitura) + ' tokens de entrada e ' + F.int(r.uso.saida) + ' de saída' + (r.chamadas.length ? ', ' + r.chamadas.length + (r.chamadas.length > 1 ? ' consultas' : ' consulta') + ' à base' : '');
+        var idModelo = r.modelo || modeloDaConta(), infoModelo = root.ClienteAnthropic.MODELOS.filter(function (m) { return m.id === idModelo; })[0];
+        var meta = (infoModelo ? infoModelo.nome : idModelo) + ', ' + F.dec(r.ms / 1000, 1) + ' s, ' + F.int(r.uso.entrada + r.uso.cacheEscrita + r.uso.cacheLeitura) + ' tokens de entrada e ' + F.int(r.uso.saida) + ' de saída' + (r.chamadas.length ? ', ' + r.chamadas.length + (r.chamadas.length > 1 ? ' consultas' : ' consulta') + ' à base' : '');
         if (r.parada === 'refusal') { bolha.fim(); if (bolha.vazia()) bolha.remover(); travada = true; nota('erro', 'O modelo se recusou a responder a esta mensagem. Comece uma nova conversa para continuar.'); }
-        else if (r.parada === 'limite_de_iteracoes') { bolha.fim(meta); nota('erro', 'O assistente fez muitas consultas seguidas e parei por segurança. Tente uma pergunta mais direta.'); }
+        else if (r.parada === 'limite_de_iteracoes') { bolha.fim(meta); nota('erro', 'O assistente fez muitas consultas seguidas, e a conversa parou por segurança. Tente uma pergunta mais direta.'); }
         else { bolha.fim(meta + (r.parada === 'max_tokens' ? ', resposta cortada pelo limite de tamanho' : '')); }
       } catch (e) {
         bolha.fim(); if (bolha.vazia()) bolha.remover();
@@ -258,7 +259,7 @@
       ui.fim(ultimaExecucao, cancelado);
     }
     function montarItem(c, respostas, chamadas, erro, uso, ultimo) {
-      var resp = { texto: respostas[respostas.length - 1] || '', chamadas: chamadas };
+      var resp = { texto: respostas[respostas.length - 1] || '', textos: respostas, chamadas: chamadas };
       return {
         id: c.id, grupo: c.grupo, titulo: c.titulo, perguntas: c.perguntas, esperado: c.esperado, respostas: respostas,
         chamadas: chamadas.map(function (x) { return { nome: x.nome, input: x.input, erro: x.erro }; }),

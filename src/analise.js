@@ -63,7 +63,7 @@
     INF: { nome: 'Informação / documento', alavanca: 'Autoatendimento com IA, com a resposta ou o documento na hora' },
     TRN: { nome: 'Transação simples', alavanca: 'Automatizar o pedido de ponta a ponta' },
     FAL: { nome: 'Falha / incidente', alavanca: 'Corrigir a causa e avisar o cliente antes que ele ligue' },
-    FRD: { nome: 'Fraude / contestação', alavanca: 'Triagem com IA e tratativa por especialista' },
+    FRD: { nome: 'Fraude / contestação', alavanca: 'Triagem com IA e análise por especialista' },
     VEN: { nome: 'Venda / contratação', alavanca: 'Contratação digital com aviso de andamento' },
     RET: { nome: 'Cancelamento / retenção', alavanca: 'Entender por que o cliente sai e tentar reter' },
     NEG: { nome: 'Negociação / cobrança', alavanca: 'Canal digital de negociação' },
@@ -314,9 +314,9 @@
       return { corte: nome, n: s.length, simples: pearson(s, false), ponderada: pearson(s, true) };
     }
     return [
-      corte('Todas as linhas', function () { return true; }),
-      corte('Todas, sem a anomalia', function (l) { return !l.anomalia; }),
-      corte('Só motivos com 100+ contatos', function (l) { return l.v >= VOLUME_MINIMO; }),
+      corte('Todas as linhas com CSAT', function () { return true; }),
+      corte('Todas com CSAT, sem a anomalia', function (l) { return !l.anomalia; }),
+      corte('Só linhas com 100+ contatos', function (l) { return l.v >= VOLUME_MINIMO; }),
       corte('100+ contatos, sem a anomalia', function (l) { return l.v >= VOLUME_MINIMO && !l.anomalia; }),
       corte('1.000+ contatos, sem a anomalia', function (l) { return l.v >= 1000 && !l.anomalia; })
     ];
@@ -360,28 +360,37 @@
     var abasFiltro = (f.abas || []).map(normalizar);
     var busca = f.busca ? normalizar(f.busca) : '';
     var termos = busca ? busca.split(' ').filter(Boolean) : [];
-    var sel = linhas.filter(function (l) {
-      if (l.anomalia && !f.incluir_solicitacao_emprestimo && !(busca && l.chave.indexOf(busca) >= 0)) return false;
+    function passa(l) {
       if (abasFiltro.length && abasFiltro.indexOf(normalizar(l.aba)) < 0) return false;
       if (f.natureza && l.natureza !== f.natureza) return false;
       if (f.volume_minimo && l.v < f.volume_minimo) return false;
       if (termos.length && !termos.every(function (t) { return l.chave.indexOf(t) >= 0; })) return false;
       return true;
-    }).map(function (l) {
+    }
+    function anomaliaEntra(l) { return Boolean(f.incluir_solicitacao_emprestimo || (busca && l.chave.indexOf(busca) >= 0)); }
+    var excluidas = linhas.filter(function (l) { return l.anomalia && !anomaliaEntra(l) && passa(l); });
+    var sel = linhas.filter(function (l) { return passa(l) && (!l.anomalia || anomaliaEntra(l)); }).map(function (l) {
       var c = porId[l.id];
       return Object.assign({}, l, c ? { metaFcr: c.metaFcr, metaCsat: c.metaCsat, ganhoFcr: c.ganhoFcr, ganhoCsat: c.ganhoCsat, indice: c.indice, posicao: c.posicao }
         : { metaFcr: calc.metas[l.aba].fcr, metaCsat: calc.metas[l.aba].csat, ganhoFcr: null, ganhoCsat: null, indice: null, posicao: null });
     });
+    // distância até a meta com os valores EXATOS (subtrair taxas e metas já arredondadas erra 0,1 p.p.)
+    function distFcr(l) { return l.anomalia ? null : l.metaFcr - l.fcr; }
+    function distCsat(l) { return (l.anomalia || l.csat === null || l.metaCsat === null) ? null : l.metaCsat - l.csat; }
     var campo = { volume: 'v', fcr: 'fcr', csat: 'csat', ganho_fcr: 'ganhoFcr', ganho_csat: 'ganhoCsat', indice: 'indice' }[f.ordenar_por || 'indice'] || 'indice';
     var sinal = (f.ordem === 'asc') ? 1 : -1;
     var agrupar = f.agrupar_por || 'nenhum';
-    var a = agregados(sel);
-    var resumo = {
-      linhas_encontradas: sel.length, volume: a.v, fcr_ponderado: a.fcr, csat_ponderado: a.csat,
-      ganho_fcr: soma(sel, function (x) { return x.ganhoFcr || 0; }), ganho_csat: soma(sel, function (x) { return x.ganhoCsat || 0; }),
-      indice: soma(sel, function (x) { return x.indice || 0; })
-    };
-    if (sel.some(function (l) { return l.anomalia; })) avisos.push('Inclui "Solicitação de Empréstimo" (resolução 100% e CSAT ~0): indicadores não confiáveis, tratados à parte na análise.');
+    function totais(lst) {
+      var a = agregados(lst);
+      return {
+        volume: a.v, fcr_ponderado: a.fcr, csat_ponderado: a.csat,
+        ganho_fcr: soma(lst, function (x) { return x.ganhoFcr || 0; }), ganho_csat: soma(lst, function (x) { return x.ganhoCsat || 0; }),
+        indice: soma(lst, function (x) { return x.indice || 0; })
+      };
+    }
+    var resumo = Object.assign({ linhas_encontradas: sel.length }, totais(sel));
+    if (excluidas.length) avisos.push('"Solicitação de Empréstimo" ficou de fora, como no índice (' + soma(excluidas, function (l) { return l.v; }) + ' contatos): volumes e taxas são do volume de serviço. Para incluir, use incluir_solicitacao_emprestimo.');
+    if (sel.some(function (l) { return l.anomalia; })) avisos.push('Inclui "Solicitação de Empréstimo" (resolução 100% e CSAT perto de zero): indicadores não confiáveis, tratados à parte na análise.');
     if (sel.some(function (l) { return l.csat === null; })) avisos.push('A aba "Cartões Múltiplos" não tem coluna de CSAT: ausência de medição, não é CSAT zero.');
     if (!sel.length) avisos.push('Nenhuma linha encontrada com esses filtros. Não invente dados: informe que não consta na base.');
     var limite = Math.max(1, Math.min(50, f.limite || 10));
@@ -393,48 +402,78 @@
         return sinal * (vx - vy) || (y.v - x.v);
       });
     }
-    var itens;
+    var itens, devolvidas;
     if (agrupar === 'nenhum') {
-      itens = ordena(sel, campo).slice(0, limite).map(function (l) {
+      devolvidas = ordena(sel, campo).slice(0, limite);
+      itens = devolvidas.map(function (l) {
         if (l.v < VOLUME_MINIMO && avisos.indexOf('baixo') < 0) { avisos.push('baixo'); }
         return {
           aba: l.aba, motivo: l.motivo, atendidas: l.v, fcr: l.fcr, csat: l.csat, meta_fcr: l.metaFcr, meta_csat: l.metaCsat,
+          dist_meta_fcr: distFcr(l), dist_meta_csat: distCsat(l),
           ganho_fcr: l.ganhoFcr, ganho_csat: l.ganhoCsat, indice: l.indice, posicao_no_ranking: l.posicao,
-          natureza: NATUREZAS[l.natureza].nome, baixo_volume: l.v < VOLUME_MINIMO
+          tipo_demanda: NATUREZAS[l.natureza].nome, baixo_volume: l.v < VOLUME_MINIMO
         };
       });
     } else {
       var chaveDe = { aba: function (l) { return l.aba; }, motivo: function (l) { return l.motivo; }, natureza: function (l) { return NATUREZAS[l.natureza].nome; } }[agrupar];
       var grupos = {};
       sel.forEach(function (l) { var k = agrupar === 'motivo' ? l.chave : chaveDe(l); (grupos[k] = grupos[k] || []).push(l); });
-      itens = Object.keys(grupos).map(function (k) {
+      var lista = Object.keys(grupos).map(function (k) {
         var lst = grupos[k], ag = agregados(lst);
         var item = {
-          grupo: chaveDe(lst[0]), linhas: lst.length, v: ag.v, fcr: ag.fcr, csat: ag.csat,
+          grupo: chaveDe(lst[0]), lst: lst, linhas: lst.length, v: ag.v, fcr: ag.fcr, csat: ag.csat,
           ganhoFcr: soma(lst, function (x) { return x.ganhoFcr || 0; }), ganhoCsat: soma(lst, function (x) { return x.ganhoCsat || 0; }),
           indice: soma(lst, function (x) { return x.indice || 0; })
         };
-        if (agrupar === 'motivo') item.por_aba = lst.slice().sort(function (x, y) { return y.v - x.v; }).map(function (l) { return { aba: l.aba, atendidas: l.v, fcr: l.fcr, csat: l.csat }; });
+        if (agrupar === 'motivo') {
+          item.por_aba = lst.slice().sort(function (x, y) { return y.v - x.v; }).map(function (l) {
+            return {
+              aba: l.aba, atendidas: l.v, parte_do_volume_do_motivo: ag.v ? l.v / ag.v : null,
+              fcr: l.fcr, csat: l.csat, meta_fcr: l.metaFcr, meta_csat: l.metaCsat,
+              dist_meta_fcr: distFcr(l), dist_meta_csat: distCsat(l), ganho_fcr: l.ganhoFcr, ganho_csat: l.ganhoCsat,
+              indice: l.indice, parte_do_indice_do_motivo: item.indice ? (l.indice || 0) / item.indice : null,
+              posicao_no_ranking: l.posicao, baixo_volume: l.v < VOLUME_MINIMO
+            };
+          });
+        }
+        if (agrupar === 'aba') { var m = calc.metas[lst[0].aba]; item.meta_fcr = m.fcr; item.meta_csat = m.csat; item.meta_global = m.origem !== 'aba'; }
         return item;
       });
-      itens = ordena(itens, campo).slice(0, limite).map(function (g) {
+      var gruposDevolvidos = ordena(lista, campo).slice(0, limite);
+      devolvidas = [].concat.apply([], gruposDevolvidos.map(function (g) { return g.lst; }));
+      itens = gruposDevolvidos.map(function (g) {
         var o = { grupo: g.grupo, linhas: g.linhas, atendidas: g.v, fcr_ponderado: g.fcr, csat_ponderado: g.csat, ganho_fcr: g.ganhoFcr, ganho_csat: g.ganhoCsat, indice: g.indice };
+        if (agrupar === 'aba') { o.meta_fcr = g.meta_fcr; o.meta_csat = g.meta_csat; }
         if (g.por_aba) o.por_aba = g.por_aba;
+        if (g.v < VOLUME_MINIMO || g.meta_global) o.baixo_volume = true;
         return o;
       });
+      var fracos = gruposDevolvidos.filter(function (g) { return g.v < VOLUME_MINIMO || g.meta_global; }).map(function (g) { return g.grupo + ' (' + g.v + ' contatos)'; });
+      if (fracos.length) avisos.push('Volume baixo demais para comparar taxas: ' + fracos.slice(0, 5).join(', ') + (fracos.length > 5 ? ' e mais ' + (fracos.length - 5) : '') + '. Deixe fora das comparações e diga isso.');
     }
     var iBaixo = avisos.indexOf('baixo');
     if (iBaixo >= 0) avisos[iBaixo] = 'Há linhas com menos de ' + VOLUME_MINIMO + ' contatos: a taxa delas é instável (poucos casos) e não deve sustentar conclusões.';
-    return { filtros: f, resumo: resumo, itens: itens, avisos: avisos };
+    var somaItens = Object.assign({ itens: itens.length, linhas: devolvidas.length }, totais(devolvidas));
+    somaItens.parte_do_volume_do_filtro = resumo.volume ? somaItens.volume / resumo.volume : null;
+    somaItens.parte_do_indice_do_filtro = resumo.indice ? somaItens.indice / resumo.indice : null;
+    return { filtros: f, resumo: resumo, soma_dos_itens: somaItens, itens: itens, avisos: avisos };
   }
 
-  /** Simulação "e se" (ferramenta `simular_melhoria`). Alvos em fração (0-1). */
+  /**
+   * Simulação "e se" (ferramenta `simular_melhoria`). Alvos em fração (0-1).
+   * Por alvo: indicadores = 'fcr' | 'csat' | 'ambos' diz o que muda; o que não muda fica no valor atual.
+   * Padrão: muda o indicador que tem alvo informado; sem alvo informado, muda os dois.
+   * Sem alvo, vai até a meta P75 EXATA da aba, ou fecha só `fracao_da_distancia` (0-1) da distância até ela.
+   * "Solicitação de Empréstimo" não é simulada: o CSAT perto de zero levaria a contas sem sentido (CSAT acima de 100%).
+   */
   function simular(linhas, calc, alvos, opcoes) {
     opcoes = opcoes || {};
     var taxaRecontato = opcoes.recontatosPorNaoResolvido === undefined ? 1 : opcoes.recontatosPorNaoResolvido;
     var sem = linhas.filter(function (l) { return !l.anomalia; });
     var totalSem = agregados(sem), totalCom = agregados(linhas);
-    var itens = [], erros = [];
+    var itens = [], erros = [], vistos = {};
+    function informado(x) { return x !== null && x !== undefined; }
+    function pctTexto(x) { return String(arredondar(100 * x, 1)).replace('.', ','); }
     (alvos || []).forEach(function (alvo) {
       var achadas = localizar(linhas, alvo.aba, alvo.motivo);
       if (!achadas.length) { erros.push('Não encontrei "' + alvo.motivo + '"' + (alvo.aba ? ' na aba "' + alvo.aba + '"' : '') + ' na base.'); return; }
@@ -442,16 +481,36 @@
         var exatas = achadas.filter(function (l) { return l.chave === normalizar(alvo.motivo); });
         if (exatas.length) achadas = exatas;
       }
+      if (achadas.some(function (l) { return l.anomalia; })) {
+        erros.push('"Solicitação de Empréstimo" não é simulada: resolução de 100% e CSAT perto de zero parecem erro de medição. Para o efeito desse motivo nos indicadores, use os números com e sem ele no RESUMO.');
+        achadas = achadas.filter(function (l) { return !l.anomalia; });
+      }
+      var temF = informado(alvo.fcr_alvo), temS = informado(alvo.csat_alvo);
+      var ind = alvo.indicadores || (temF && !temS ? 'fcr' : (temS && !temF ? 'csat' : 'ambos'));
+      var mudaF = temF || ind !== 'csat', mudaS = temS || ind !== 'fcr';   // alvo informado sempre muda o indicador
+      var fr = informado(alvo.fracao_da_distancia) ? alvo.fracao_da_distancia : 1;
       achadas.forEach(function (l) {
+        if (vistos[l.id]) { erros.push('"' + l.motivo + '" (' + l.aba + ') apareceu mais de uma vez; simulei uma vez só.'); return; }
+        vistos[l.id] = true;
         var meta = calc.metas[l.aba];
-        var fAlvo = (alvo.fcr_alvo === null || alvo.fcr_alvo === undefined) ? Math.max(l.fcr, meta.fcr) : alvo.fcr_alvo;
-        var sAlvo = l.csat === null ? null : ((alvo.csat_alvo === null || alvo.csat_alvo === undefined) ? (meta.csat === null ? l.csat : Math.max(l.csat, meta.csat)) : alvo.csat_alvo);
+        var nomeMeta = meta.origem === 'aba' ? 'meta P75 da aba' : 'meta P75 de toda a base (aba sem motivo com 100 contatos)';
+        function alvoDe(atual, metaX, tem, valor, muda) {
+          if (atual === null) return { alvo: null, origem: 'aba sem CSAT' };
+          if (!muda) return { alvo: atual, origem: 'mantido no valor atual' };
+          if (tem) return { alvo: valor, origem: 'informado' };
+          if (metaX === null || atual >= metaX) return { alvo: atual, origem: 'já está na meta ou acima: mantido' };
+          if (fr >= 1) return { alvo: metaX, origem: nomeMeta };
+          return { alvo: atual + fr * (metaX - atual), origem: 'fecha ' + pctTexto(fr) + '% da distância até a ' + nomeMeta };
+        }
+        var aF = alvoDe(l.fcr, meta.fcr, temF, alvo.fcr_alvo, mudaF), aS = alvoDe(l.csat, meta.csat, temS, alvo.csat_alvo, mudaS);
         var doAba = agregados(sem.filter(function (x) { return x.aba === l.aba; }));
-        var dF = (fAlvo - l.fcr) * l.v, dS = sAlvo === null ? null : (sAlvo - l.csat) * l.v;
+        var dF = (aF.alvo - l.fcr) * l.v, dS = aS.alvo === null ? null : (aS.alvo - l.csat) * l.v;
         itens.push({
-          aba: l.aba, motivo: l.motivo, atendidas: l.v, anomalia: l.anomalia, baixo_volume: l.v < VOLUME_MINIMO,
-          fcr_atual: l.fcr, fcr_alvo: fAlvo, fcr_alvo_origem: (alvo.fcr_alvo === null || alvo.fcr_alvo === undefined) ? 'meta P75 da aba' : 'informado',
-          csat_atual: l.csat, csat_alvo: sAlvo, csat_alvo_origem: l.csat === null ? 'aba sem CSAT' : ((alvo.csat_alvo === null || alvo.csat_alvo === undefined) ? 'meta P75 da aba' : 'informado'),
+          aba: l.aba, motivo: l.motivo, atendidas: l.v, anomalia: false, baixo_volume: l.v < VOLUME_MINIMO,
+          meta_fcr: meta.fcr, meta_csat: meta.csat,
+          dist_meta_fcr: meta.fcr - l.fcr, dist_meta_csat: (l.csat === null || meta.csat === null) ? null : meta.csat - l.csat,
+          fcr_atual: l.fcr, fcr_alvo: aF.alvo, fcr_alvo_origem: aF.origem,
+          csat_atual: l.csat, csat_alvo: aS.alvo, csat_alvo_origem: aS.origem,
           contatos_a_mais_resolvidos: dF, clientes_a_mais_satisfeitos: dS,
           recontatos_evitados_estimados: dF * taxaRecontato,
           impacto_fcr_da_aba_pp: doAba.v ? 100 * dF / doAba.v : null,
@@ -461,20 +520,32 @@
         });
       });
     });
+    // efeito combinado por aba: evita que o modelo some impactos arredondados de cada motivo
+    var nomesAbas = [];
+    itens.forEach(function (i) { if (nomesAbas.indexOf(i.aba) < 0) nomesAbas.push(i.aba); });
+    var porAbaSim = nomesAbas.map(function (aba) {
+      var doAba = agregados(sem.filter(function (x) { return x.aba === aba; }));
+      var its = itens.filter(function (i) { return i.aba === aba; });
+      var dF = soma(its, function (i) { return i.contatos_a_mais_resolvidos; }), dS = soma(its, function (i) { return i.clientes_a_mais_satisfeitos || 0; });
+      return {
+        aba: aba, motivos: its.length, fcr_antes: doAba.fcr, fcr_depois: doAba.fcr + dF / doAba.v,
+        csat_antes: doAba.csat, csat_depois: doAba.csat === null ? null : doAba.csat + dS / doAba.vCsat
+      };
+    });
     var tF = soma(itens, function (i) { return i.contatos_a_mais_resolvidos; });
     var tS = soma(itens, function (i) { return i.clientes_a_mais_satisfeitos || 0; });
     return {
-      itens: itens, erros: erros,
+      itens: itens, erros: erros, por_aba: porAbaSim,
       total: {
         contatos_a_mais_resolvidos: tF, clientes_a_mais_satisfeitos: tS, recontatos_evitados_estimados: tF * taxaRecontato,
         fcr_agregado_antes: totalSem.fcr, fcr_agregado_depois: totalSem.fcr + tF / totalSem.v,
         csat_agregado_antes: totalSem.csat, csat_agregado_depois: totalSem.csat + tS / totalSem.vCsat
       },
       premissas: [
-        'Agregados calculados SEM "Solicitação de Empréstimo" (indicadores não confiáveis).',
+        'Antes e depois calculados no volume de serviço, sem "Solicitação de Empréstimo".',
         'Volumes do período da base (a planilha não informa o período).',
-        'Recontatos evitados: premissa de ' + taxaRecontato + ' recontato por contato não resolvido. Isso não é dado da base.',
-        'Sem alvo informado, usa a meta P75 da própria aba.'
+        'Sem alvo informado, o indicador vai até a meta P75 exata da aba (na BU Investimentos, a meta de toda a base). O indicador que não muda fica no valor atual.',
+        'Recontatos evitados: premissa de ' + taxaRecontato + ' recontato por contato não resolvido. Isso não é dado da base.'
       ],
       referencia: { volume_total_com_anomalia: totalCom.v, volume_total_sem_anomalia: totalSem.v }
     };

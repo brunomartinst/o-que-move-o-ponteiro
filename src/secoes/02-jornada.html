@@ -2,9 +2,9 @@
     <header class="cabeca">
       <div>
         <div class="etapa-tag"><span class="num-etapa">2</span> Fluxos AS IS × TO BE</div>
-        <h2>Cópia de Contrato: da ligação com fila à entrega na conversa</h2>
+        <h2>Cópia de Contrato, hoje e com IA</h2>
       </div>
-      <p class="resposta">Escolhi esta jornada pelo ranking. Hoje o pedido passa por URA, fila e envio manual. No proposto, o contrato chega na conversa, e o atendente só entra nas exceções.</p>
+      <p class="resposta">Escolhi esta jornada pelo ranking. Hoje o pedido passa pela URA (o menu eletrônico do telefone), pela fila e por envio manual. No fluxo proposto, o contrato é entregue na própria conversa, e o atendente só entra nas exceções.</p>
     </header>
 
     <div class="abas">
@@ -33,24 +33,24 @@
             <ul>
               <li><b>Solicitação de Empréstimo:</b> a medição precisa ser conferida antes.</li>
               <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas depende de regras antifraude que a base não mostra. Fica para a segunda onda.</li>
-              <li><b>Erro App e Pix:</b> antes é preciso saber qual erro e qual problema.</li>
+              <li><b>Erro App e Pix:</b> antes é preciso saber qual erro aparece no app e o que está por trás dos contatos de Pix.</li>
             </ul>
           </div>
         </div>
-        <p class="aviso">O fluxo atual é hipótese. A base mostra o resultado (<span data-v="ex.fcr"></span> resolvem no 1º contato em Crédito Pessoal), mas não mostra o processo. Eu confirmaria em campo antes de mudar.</p>
+        <p class="aviso">O fluxo atual é hipótese, porque a base mostra o resultado (<span data-v="ex.fcr"></span> resolvem no 1º contato em Crédito Pessoal), mas não o processo. Eu confirmaria em campo antes de mudar.</p>
       </div>
 
       <!-- AS IS -->
       <div class="aba-painel" id="j-asis" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">AS IS: o pedido pelo canal de voz</div>
-          <div class="viz-sub">Diagrama de processo (BPMN) simplificado. Os números em vermelho são os atritos da tabela abaixo. A base diz que <span data-v="ex.fcr"></span> resolvem no 1º contato, mas não quanto passa por cada caminho.</div>
+          <div class="viz-sub">Diagrama de processo (BPMN) simplificado. Os números em vermelho são os atritos da tabela abaixo. O desenho não tem percentuais porque a base não diz quanto passa por cada caminho.</div>
           <div class="bpmn-rolagem" id="bpmn-asis" tabindex="0" aria-label="Diagrama AS IS, rolável na horizontal"></div>
           <div class="bpmn-legenda" id="legenda-asis"></div>
         </figure>
         <figure class="viz">
           <div class="viz-titulo">Atritos do fluxo atual</div>
-          <div class="viz-sub">Atritos do cliente e do atendente, com o desperdício na leitura Lean e a resposta do fluxo proposto.</div>
+          <div class="viz-sub">Atritos do cliente e do atendente, com o tipo de desperdício segundo o Lean e a resposta do fluxo proposto.</div>
           <div class="rolagem"><div id="tabela-atritos"></div></div>
         </figure>
       </div>
@@ -59,7 +59,7 @@
       <div class="aba-painel" id="j-tobe" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">TO BE: o pedido com o assistente de IA</div>
-          <div class="viz-sub">O cliente resolve no canal em que estiver.</div>
+          <div class="viz-sub">O cliente pede e recebe o contrato pelo app, pelo WhatsApp ou por telefone.</div>
           <div class="bpmn-rolagem" id="bpmn-tobe" tabindex="0" aria-label="Diagrama TO BE, rolável na horizontal"></div>
           <div class="bpmn-legenda" id="legenda-tobe"></div>
         </figure>
@@ -84,7 +84,7 @@
       <div class="aba-painel" id="j-ganho" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">Quanto dá para ganhar</div>
-          <div class="viz-sub">Os dois primeiros números vêm da distância até a meta. Os outros dependem de premissas minhas, que dá para ajustar nos controles.</div>
+          <div class="viz-sub">Os dois primeiros números são a parte da distância até a meta que o projeto fecha. O terceiro depende de quantos pedidos saem sem atendente, e o quarto supõe um recontato para cada contato não resolvido. Todas são premissas minhas, que dá para ajustar nos controles.</div>
           <div class="controles" id="controles-ganho">
             <label class="controle">Parte da distância até a meta que o projeto fecha <output id="saida-captura"></output>
               <input type="range" id="ctl-captura" min="0" max="100" step="10" value="50">
@@ -106,9 +106,9 @@
             <ol>
               <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
               <li>Só contratos já digitalizados. O resto vai para o pedido automático.</li>
-              <li>Clientes sorteados pelo final do CPF: metade no fluxo novo, metade no atual.</li>
-              <li>A mesma medida nos dois grupos: quem volta a ligar pelo mesmo motivo em 7 dias. E quantos resolvem sem atendente.</li>
-              <li>Critério para ampliar, combinado antes: pelo menos 3 p.p. a mais que o grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo.</li>
+              <li>Clientes sorteados: metade no fluxo novo, metade no atual.</li>
+              <li>A mesma medida nos dois grupos: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Também conto quantos resolvem sem atendente.</li>
+              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Se 30 dias não bastarem, o piloto continua até juntar esse número.</li>
             </ol>
           </div>
           <div class="cartao c6">
@@ -122,7 +122,7 @@
       <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">O que viria depois de Cópia de Contrato</div>
-          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. O tipo de demanda indica o que fazer.</div>
+          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking.</div>
           <div class="rolagem"><div id="tabela-proximas"></div></div>
         </figure>
       </div>
