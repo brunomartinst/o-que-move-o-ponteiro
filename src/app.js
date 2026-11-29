@@ -480,14 +480,24 @@
   }
 
   // ------------------------------------------------------------------ etapa 4
-  function tabelaResultados(alvo, itens) {
+  // Leitura humana da execução registrada: o que as verificações automáticas não pegam. Vale só para a execução
+  // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
+  var LEITURA_HUMANA = {
+    '2026-11-29T13:51:10.564Z': {
+      C04: 'Diz que o peso está "quase todo" em Crédito Pessoal. É exagero: a aba tem 59% dos contatos do motivo e 69% da oportunidade dele.',
+      C05: 'Na primeira resposta, as distâncias de Conta Bloqueada até a meta saíram como 16,9 e 24,0 p.p. Pela base são 17,0 e 24,1. Na segunda, o modelo usou a meta arredondada (74,2%) e chegou a 920 contatos. Com a meta exata são 921.'
+    }
+  };
+  function tabelaResultados(alvo, itens, leitura) {
+    var colunaLeitura = leitura ? [['Leitura humana', function (it) { return leitura[it.id] || 'Sem ressalva.'; }]] : [];
     limpar(alvo).appendChild(texto([
       ['Cenário', function (it) { return titulo(it.id + ' ' + it.titulo, it.grupo); }, 'forte'],
       ['Verificações', function (it) {
         return [it.erro ? el('p', null, [el('span', { class: 'etiqueta falha', text: 'erro' }), ' ' + it.erro]) : null].concat(it.verificacoes.map(function (v) {
           return el('p', null, [el('span', { class: 'etiqueta ' + (v.passou ? 'ok' : 'falha'), text: v.passou ? 'passou' : 'falhou' }), ' ' + v.nome]);
         }));
-      }],
+      }]
+    ].concat(colunaLeitura).concat([
       ['Conversa', function (it) {
         var d = el('details', { class: 'resultado-cenario' }, [el('summary', { text: 'Ver pergunta e resposta' })]), tr = el('div', { class: 'transcricao' });
         it.perguntas.forEach(function (p, i) {
@@ -497,7 +507,7 @@
         if (it.chamadas && it.chamadas.length) tr.appendChild(el('div', { class: 'pequeno mudo', text: 'Funções usadas: ' + it.chamadas.map(function (c) { return c.nome + ' ' + JSON.stringify(c.input); }).join(' · ') }));
         d.appendChild(tr); return d;
       }]
-    ], itens));
+    ]), itens));
   }
   function resumoExecucao(e) {
     var r = e.resumo, data = String(e.geradoEm).slice(0, 10).split('-').reverse().join('/');
@@ -531,7 +541,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json()).then(ok, falha); else falha();
     });
 
-    if (root.RESULTADOS && root.RESULTADOS.itens) { $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS); tabelaResultados($('resultados-gravados'), root.RESULTADOS.itens); }
+    if (root.RESULTADOS && root.RESULTADOS.itens) {
+      var leitura = LEITURA_HUMANA[root.RESULTADOS.geradoEm];
+      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Leitura humana" aponta o que as verificações automáticas não pegam.' : '');
+      tabelaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
+    }
     else { $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
 
     var passos = temServidor ? [
