@@ -38,8 +38,8 @@
       </figure>
       <div class="cartao c5">
         <h3>Por que a chave fica no servidor</h3>
-        <p>O case sugere guardar a chave numa função de servidor ou pedir a chave na tela. Escolhi a função, para quem avalia poder testar sem ter conta na Anthropic.</p>
-        <p>A página é estática e não guarda segredo. A chave fica numa função pequena, que só repassa a conversa. O prompt, o modelo e o tamanho da resposta são fixados lá, então o endereço só serve para falar com o Ponteiro.</p>
+        <p>O case sugere guardar a chave num servidor ou pedir a chave na tela. Escolhi o servidor, para quem avalia poder testar sem ter conta na Anthropic.</p>
+        <p>A página é estática e não guarda segredo. A chave fica num servidor pequeno, que só repassa a conversa.</p>
         <p>Quem preferir pode usar a própria chave no painel do chat. Ela fica só na memória da aba.</p>
       </div>
     </div>
@@ -55,7 +55,7 @@
             <tr><td class="forte">Funções</td><td>O modelo pede <code>consultar_base</code> ou <code>simular_melhoria</code>. O navegador confere a entrada, executa e devolve o resultado na mesma conversa.</td></tr>
             <tr><td class="forte">Histórico</td><td>Os turnos anteriores voltam para a API como vieram, inclusive os blocos de raciocínio. Se uma chamada falha, o turno inteiro é desfeito.</td></tr>
             <tr><td class="forte">Recusa do modelo</td><td>A chamada pede o modelo substituto da própria API caso o filtro de segurança recuse. Se ainda assim houver recusa, a conversa avisa.</td></tr>
-            <tr><td class="forte">Erros</td><td>Falta de crédito, limite de uso e sobrecarga têm mensagem própria. Limite e sobrecarga são tentados de novo, com espera.</td></tr>
+            <tr><td class="forte">Erros</td><td>Falta de crédito, limite de uso e sobrecarga têm mensagem própria. Em caso de limite ou sobrecarga, a página espera e tenta de novo.</td></tr>
             <tr><td class="forte">Sem SDK</td><td>A página e o servidor chamam a API por HTTP direto. Não há nenhum código de terceiros carregado na página.</td></tr>
           </tbody>
         </table>

@@ -4,15 +4,15 @@
         <div class="etapa-tag"><span class="num-etapa">1</span> Diagnóstico quantitativo</div>
         <h2>Onde uma melhoria rende mais</h2>
       </div>
-      <p class="resposta">O retorno está concentrado: 10 linhas somam <b data-v="top10.pct"></b> de tudo o que dá para ganhar, e <b data-v="top10.cd"></b> delas são da Conta Digital. Antes, é preciso conferir a medição de um motivo com <b data-v="anom.pct"></b> dos contatos.</p>
+      <p class="resposta">As 10 primeiras linhas do ranking somam <b data-v="top10.pct"></b> da oportunidade, e <b data-v="top10.cd"></b> delas são da Conta Digital. Antes, é preciso conferir a medição de um motivo com <b data-v="anom.pct"></b> dos contatos.</p>
     </header>
 
     <div class="trajeto metodo" aria-label="Como cheguei à resposta">
-      <div class="passo"><b>Limpei a base</b><span>Juntei duplicados. CSAT ausente ficou ausente, e não zero.</span></div>
-      <div class="passo"><b>Separei o que distorce</b><span>Um motivo com <span data-v="anom.pct"></span> dos contatos tem número de registro.</span></div>
-      <div class="passo"><b>Medi o que falta</b><span>Contatos a mais resolvidos e satisfeitos se cada linha chegar à meta da BU.</span></div>
-      <div class="passo"><b>Ordenei e testei</b><span>O topo se mantém em <span data-v="est.cenarios"></span> combinações de peso e de meta.</span></div>
-      <div class="passo"><b>Busquei as causas</b><span>Para o topo, hipóteses e como validar.</span></div>
+      <div class="passo"><b>Limpei a base</b><span>Juntei as linhas duplicadas. Onde não há CSAT, deixei em branco em vez de pôr zero.</span></div>
+      <div class="passo"><b>Separei o que distorce</b><span>Tirei do ranking um motivo com <span data-v="anom.pct"></span> dos contatos, cujos números parecem erro de registro.</span></div>
+      <div class="passo"><b>Medi o que falta</b><span>Contatos a mais resolvidos e satisfeitos se cada linha chegar à meta da aba.</span></div>
+      <div class="passo"><b>Ordenei e testei</b><span>Refiz o ranking em <span data-v="est.cenarios"></span> combinações de peso e de meta. As três primeiras ficam no top 10 em quase todas, mas o 1º lugar muda.</span></div>
+      <div class="passo"><b>Levantei hipóteses</b><span>Para as primeiras linhas, causas possíveis e como validar.</span></div>
     </div>
 
     <div class="abas">
@@ -33,19 +33,19 @@
               <div class="numero" data-v="anom.pct"></div>
               <div class="legenda-heroi">dos contatos estão em um único motivo</div>
             </div>
-            <p>"Solicitação de Empréstimo": <b data-v="anom.v"></b> contatos nas três BUs de crédito, com resolução de exatamente 100% e CSAT <span data-v="anom.csatFaixa"></span>.</p>
+            <p>"Solicitação de Empréstimo" tem <b data-v="anom.v"></b> contatos nas três BUs de crédito, com resolução de exatamente 100% e CSAT <span data-v="anom.csatFaixa"></span>.</p>
             <h3>Por que desconfiei</h3>
             <ul>
-              <li>Nenhum outro motivo grande junta resolução alta com CSAT perto de zero. Fora ele, o menor CSAT entre os motivos com mais de mil contatos é <span data-v="ref.csatMin"></span>.</li>
-              <li>Parece regra de registro: quem vai para a venda pode sair como resolvido, e a pesquisa pode nem ser aplicada.</li>
-              <li>É pedido de venda, e não de serviço.</li>
+              <li>Nenhum outro motivo grande junta resolução alta com CSAT perto de zero. Fora ele, o menor CSAT entre os motivos com 1.000 contatos ou mais é <span data-v="ref.csatMin"></span>.</li>
+              <li>Parece regra de registro: quem é passado para a venda pode sair como resolvido, e a pesquisa pode nem ser aplicada.</li>
+              <li>É um pedido de venda. Nele o que importa é a conversão, que a base não mede.</li>
             </ul>
           </div>
           <div class="cartao destaque c7">
             <h3>Por que ele ficou fora do ranking</h3>
-            <p>Se entrasse, ele ocuparia os três primeiros lugares, com <b data-v="anomRank.pct"></b> de toda a oportunidade, só por causa do CSAT perto de zero. Mas esse CSAT provavelmente está errado. Priorizar por ele seria consertar a régua achando que é o atendimento.</p>
+            <p>Se entrasse, ele ocuparia os três primeiros lugares, com <b data-v="anomRank.pct"></b> de toda a oportunidade, só por causa do CSAT perto de zero. Mas esse CSAT provavelmente está errado. Priorizar por ele levaria a mexer no atendimento quando o problema parece estar na medição.</p>
             <ol>
-              <li>Ele virou a primeira ação do plano: conferir a medição em duas semanas.</li>
+              <li>Ele virou a primeira ação do plano: conferir a medição em 2 semanas.</li>
               <li>O ranking usa os outros <b data-v="sem.v"></b> contatos, que chamo de volume de serviço.</li>
               <li>Uma opção no ranking põe o motivo de volta, para ver o efeito.</li>
             </ol>
@@ -59,7 +59,7 @@
             <h3>Duas hipóteses</h3>
             <p><span class="etiqueta hip">mais provável</span> Erro de medição: <span data-v="anom.pct"></span> dos contatos sem medida real de qualidade.</p>
             <p><span class="etiqueta hip">menos provável</span> O número é real: <span data-v="anom.naoSat"></span> contatos dados como resolvidos terminaram sem cliente satisfeito.</p>
-            <h3>Como tirar a dúvida em duas semanas</h3>
+            <h3>Como tirar a dúvida em 2 semanas</h3>
             <ol>
               <li>Ler a regra que marca o contato como resolvido.</li>
               <li>Contar as pesquisas enviadas e respondidas.</li>
@@ -69,7 +69,7 @@
             </ol>
           </div>
           <figure class="viz c12" id="fig-dispersao">
-            <div class="viz-titulo">Resolução e satisfação, motivo a motivo</div>
+            <div class="viz-titulo">Resolução e satisfação, linha a linha</div>
             <div class="viz-sub">Cada bolha é um motivo em uma aba, com 100 contatos ou mais. Passe o mouse ou toque para ver o nome.</div>
             <div class="corpo"></div>
           </figure>
@@ -81,22 +81,22 @@
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Como priorizei</h3>
-            <p>Para cada linha, perguntei: quantos contatos a mais seriam resolvidos e satisfeitos se ela chegasse a uma meta possível? O índice é a parte da linha nesse total.</p>
+            <p>Para cada linha, calculei quantos contatos a mais seriam resolvidos e satisfeitos se ela chegasse a uma meta possível. O índice de oportunidade é a parte da linha no ganho total da base.</p>
             <div class="conta">resolvidos a mais  = contatos × (meta de FCR − FCR)
 satisfeitos a mais = contatos × (meta de CSAT − CSAT)
 índice = 100 × (½ × resolvidos a mais ÷ total de resolvidos a mais
               + ½ × satisfeitos a mais ÷ total de satisfeitos a mais)</div>
-            <p class="pequeno mudo">Só conta quem está abaixo da meta. Os índices somam 100.</p>
+            <p class="pequeno mudo">Linha acima da meta não soma ganho. Somados, os índices dão 100.</p>
             <h3>Por que não só volume</h3>
-            <p>Parcelas Pagas, em Crédito Folha, tem <span data-v="pp.v"></span> contatos, mas já resolve <span data-v="pp.fcr"></span>: índice zero. E a pior taxa sozinha premia ruído, como um motivo com um contato e 0%.</p>
+            <p>Parcelas Pagas, em Crédito Folha, tem <span data-v="pp.v"></span> contatos, mas já resolve <span data-v="pp.fcr"></span> e fica com índice zero. A pior taxa sozinha também engana, porque há motivo com um contato e 0% de resolução.</p>
           </div>
           <div class="cartao c6">
             <h3>As escolhas por trás do índice</h3>
             <ul>
-              <li><b>Meta:</b> o nível que um em cada quatro motivos da aba já atinge (P75).</li>
+              <li><b>Meta:</b> o nível que um em cada quatro motivos da aba já atinge (percentil 75, ou P75).</li>
               <li><b>Ruído:</b> só motivos com 100 contatos ou mais definem a meta.</li>
               <li><b>Pesos:</b> resolução e satisfação valem o mesmo. Dá para mudar abaixo.</li>
-              <li><b>Fora do índice:</b> custo e dificuldade, que entram na etapa 2.</li>
+              <li><b>Fora do índice:</b> custo e dificuldade, que entram na escolha da jornada (etapa 2).</li>
             </ul>
             <h3>A conta na primeira linha</h3>
             <div class="conta" id="conta-exemplo"></div>
@@ -121,7 +121,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="viz-titulo">As 15 maiores oportunidades</div>
           <div class="viz-sub" id="sub-ranking"></div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Estabilidade: em quantas das <span data-v="est.cenarios"></span> combinações de peso e de meta a linha ficou entre as 10 primeiras. As 10 primeiras somam <span data-v="top10.pct"></span> da oportunidade.</div>
+          <div class="viz-rodape">Estabilidade: em quantas das <span data-v="est.cenarios"></span> combinações de peso e de meta a linha ficou entre as 10 primeiras. Cópia de Contrato é a 1ª em <span data-v="est.copiaPrimeiro"></span> delas. Nas outras, o 1º lugar fica com <span data-v="est.outrosPrimeiros"></span>. As 10 primeiras somam <span data-v="top10.pct"></span> da oportunidade.</div>
         </figure>
         <details class="dobra">
           <summary>E se eu tivesse ordenado só por volume?</summary>
@@ -136,30 +136,30 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="d-visoes" role="tabpanel" hidden>
         <figure class="viz" id="fig-bus">
           <div class="viz-titulo">A Conta Digital tem <span data-v="cd.pctSem"></span> do volume de serviço e <span data-v="cd.indice"></span> da oportunidade</div>
-          <div class="viz-sub">A parte de cada aba no volume de serviço e na oportunidade. As três BUs de crédito: <span data-v="credito.pctSem"></span> do volume e <span data-v="credito.indice"></span> da oportunidade.</div>
+          <div class="viz-sub">A parte de cada aba no volume de serviço e na oportunidade. As três BUs de crédito somam <span data-v="credito.pctSem"></span> do volume e <span data-v="credito.indice"></span> da oportunidade.</div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Cartões Múltiplos não mede CSAT, então a oportunidade dela está subestimada. Investimentos (<span data-v="inv.v"></span> contatos) ficou fora das conclusões.</div>
+          <div class="viz-rodape">A aba Cartões Múltiplos não mede CSAT, então a oportunidade dela está subestimada. Investimentos (<span data-v="inv.v"></span> contatos) ficou fora das conclusões.</div>
         </figure>
         <figure class="viz" id="fig-transversal">
           <div class="viz-titulo">O mesmo motivo resolve diferente em cada aba</div>
-          <div class="viz-sub"><span data-v="transv.n"></span> motivos aparecem em mais de uma aba. Se uma resolve bem o que outra resolve mal, o jeito melhor já existe dentro de casa.</div>
+          <div class="viz-sub"><span data-v="transv.n"></span> motivos aparecem em mais de uma aba. Quando uma aba resolve bem o que outra resolve mal, dá para copiar o jeito de quem resolve melhor. Menor e maior FCR entre as abas com 100 contatos ou mais.</div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Cópia de Contrato lidera, com <span data-v="copia.v"></span> contatos em <span data-v="copia.abas"></span> abas. Acordo resolve pouco em todas. Minha hipótese: a causa está no processo, e não numa BU.</div>
+          <div class="viz-rodape">Cópia de Contrato tem a maior oportunidade, com <span data-v="copia.v"></span> contatos em <span data-v="copia.abas"></span> abas. Acordo resolve pouco em todas as abas com volume, por isso suspeito de uma causa no processo comum a elas.</div>
         </figure>
-        <p class="nota">Fora do índice: em Seguros, <span data-v="seg.cancPct"></span> dos contatos são cancelamento, e quem cancela sai satisfeito (CSAT de <span data-v="seg.csat"></span>). Em Crédito Pessoal, Cancelamento de Optante é o segundo maior motivo. Os dois pedem uma análise de retenção.</p>
+        <p class="nota">O índice não mede retenção. Em Seguros, <span data-v="seg.cancPct"></span> dos contatos são pedidos de cancelamento, e o CSAT de quem cancela é alto (<span data-v="seg.csat"></span>). Em Crédito Pessoal, Cancelamento de Optante é o segundo maior motivo. Os dois casos pedem uma análise de retenção, com dados de carteira.</p>
       </div>
 
       <!-- 4. tipo de demanda e causas -->
       <div class="aba-painel" id="d-causas" role="tabpanel" hidden>
         <figure class="viz" id="fig-natureza">
-          <div class="viz-titulo">O tipo de demanda mostra qual remédio usar</div>
-          <div class="viz-sub">Classifiquei cada motivo pelo tipo de pedido. <span class="etiqueta hip">hipótese</span> A base não tem essa coluna. Pix entrou como falha. Sem ele, as falhas seriam <span data-v="nat.falSemPix.pct"></span> do volume e <span data-v="nat.falSemPix.indice"></span> da oportunidade.</div>
+          <div class="viz-titulo">Cada tipo de demanda pede uma ação diferente</div>
+          <div class="viz-sub"><span class="etiqueta hip">hipótese</span> Classifiquei cada motivo pelo tipo de pedido, porque a base não tem essa coluna. Pix entrou como falha. Sem ele, as falhas cairiam para <span data-v="nat.falSemPix.pct"></span> do volume e <span data-v="nat.falSemPix.indice"></span> da oportunidade.</div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Pedidos simples são <span data-v="nat.autoPct"></span> do volume: ali o ganho é de esforço, com autoatendimento. Falhas são <span data-v="nat.fal.pct"></span> do volume e <span data-v="nat.fal.indice"></span> da oportunidade. Nelas, automatizar sem corrigir a causa só esconderia o problema.</div>
+          <div class="viz-rodape">Nos pedidos simples, que são <span data-v="nat.autoPct"></span> do volume, o autoatendimento poupa esforço do cliente e do atendente. Nas falhas, com <span data-v="nat.fal.pct"></span> do volume e <span data-v="nat.fal.indice"></span> da oportunidade, é preciso corrigir a causa antes de automatizar.</div>
         </figure>
         <figure class="viz">
           <div class="viz-titulo">Hipóteses de causa e como validar</div>
-          <div class="viz-sub">A base mostra o quê, mas não o porquê.</div>
+          <div class="viz-sub">A base não mostra causas. Abaixo estão as minhas hipóteses e como eu testaria cada uma.</div>
           <div class="rolagem">
             <table class="dados texto">
               <thead><tr><th>Motivo</th><th>O que a base mostra <span class="etiqueta fato">fato</span></th><th>O que pode estar por trás <span class="etiqueta hip">hipótese</span></th><th>Como eu validaria</th></tr></thead>
@@ -167,12 +167,12 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
                 <tr>
                   <td class="forte">Cópia de Contrato<span class="sub">Crédito Pessoal e mais <span data-v="copia.outrasAbas"></span> abas</span></td>
                   <td><span data-v="ex.fcr"></span> de resolução, para uma meta de <span data-v="ex.metaFcr"></span>. Entre as abas, de <span data-v="copia.fcrMin"></span> a <span data-v="copia.fcrMax"></span>.</td>
-                  <td>O atendente não tem o PDF à mão. O e-mail do cadastro está velho. O pedido esconde uma dúvida de cobrança.</td>
+                  <td>O atendente não tem o PDF à mão. O e-mail do cadastro está desatualizado. O pedido esconde uma dúvida de cobrança.</td>
                   <td>Ouvir 50 contatos não resolvidos. Comparar com a aba que mais resolve.</td>
                 </tr>
                 <tr>
                   <td class="forte">Conta Bloqueada<span class="sub">Conta Digital</span></td>
-                  <td><span data-v="bloq.fcr"></span> de resolução e <span data-v="bloq.csat"></span> de CSAT, o menor CSAT entre os motivos com mais de mil contatos.</td>
+                  <td><span data-v="bloq.fcr"></span> de resolução e <span data-v="bloq.csat"></span> de CSAT, o menor CSAT entre os motivos com 1.000 contatos ou mais.</td>
                   <td>O atendente não pode dizer o motivo do bloqueio. O desbloqueio depende de outra área.</td>
                   <td>Separar por tipo de bloqueio. Testar um aviso na hora do bloqueio.</td>
                 </tr>
@@ -208,21 +208,21 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
             <p>As duas andam juntas, mas a base não prova causa.</p>
             <div class="rolagem"><div id="tabela-correlacao"></div></div>
             <ul>
-              <li>Com "Solicitação de Empréstimo", pesando por volume, a correlação fica negativa (<span data-v="cor.todasPond"></span>). É efeito de um motivo só.</li>
-              <li>Sem ele, fica em <span data-v="cor.semSimples"></span>: a resolução acompanha cerca de <span data-v="cor.r2"></span> da variação do CSAT.</li>
+              <li>Com "Solicitação de Empréstimo" e ponderando por volume, a correlação fica negativa (<span data-v="cor.todasPond"></span>), por efeito de um motivo só.</li>
+              <li>Sem ele, nos motivos com 100 contatos ou mais, a correlação é <span data-v="cor.semPond"></span> ponderada e <span data-v="cor.semSimples"></span> simples. A resolução acompanha de <span data-v="cor.r2pond"></span> a <span data-v="cor.r2"></span> da variação do CSAT.</li>
               <li>Há exceções. Pix resolve <span data-v="pix.fcr"></span> e tem <span data-v="pix.csat"></span> de CSAT.</li>
             </ul>
             <p>Para falar em causa, eu precisaria do CSAT por contato ou de um piloto com grupo de controle.</p>
           </div>
           <div class="cartao c7">
             <h3>Quanto o indicador geral se move</h3>
-            <p>As dez primeiras linhas, com metade do ganho, movem o agregado em <span data-v="cen10.fcr"></span> de resolução e <span data-v="cen10.csat"></span> de CSAT. Já a anomalia move <span data-v="anom.fcrDelta"></span> de resolução e <span data-v="anom.csatDelta"></span> de CSAT. Por isso eu mediria cada projeto em contatos resolvidos, e não em pontos do indicador geral.</p>
+            <p>Se fecharem metade da distância até a meta, as 10 primeiras linhas movem o indicador geral em <span data-v="cen10.fcr"></span> de resolução e <span data-v="cen10.csat"></span> de CSAT. A anomalia sozinha move <span data-v="anom.fcrDelta"></span> de resolução e <span data-v="anom.csatDelta"></span> de CSAT. Por isso eu mediria cada projeto em contatos resolvidos a mais, porque no indicador geral o efeito quase não aparece.</p>
             <div class="rolagem"><div id="tabela-cenarios"></div></div>
             <h3>Limites desta análise</h3>
             <ul>
-              <li>Sem período, tempo de atendimento ou custo. Os ganhos estão em contatos por período da base.</li>
-              <li>Sem o número de pesquisas respondidas. Trato o CSAT como proporção dos atendidos.</li>
-              <li>A resolução é a registrada. A real pede medir quem voltou a ligar.</li>
+              <li>A base não traz período, tempo de atendimento nem custo. Por isso os ganhos estão em contatos, no período da base.</li>
+              <li>A base não diz quantas pesquisas foram respondidas. Trato o CSAT como proporção dos atendidos.</li>
+              <li>A resolução é a que foi registrada. Para saber a resolução de verdade, é preciso medir quem voltou a ligar.</li>
               <li>O tipo de demanda e o fluxo atual da etapa 2 são hipóteses minhas.</li>
             </ul>
           </div>
@@ -233,7 +233,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="d-base" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">O que encontrei na planilha e como tratei</div>
-          <div class="viz-sub"><span data-v="linhas.brutas"></span> linhas em <span data-v="abas.n"></span> abas, uma por motivo: volume (Atendidas), resolução no primeiro contato (Resolut., que chamo de FCR) e satisfação (Receptivo_CSAT).</div>
+          <div class="viz-sub"><span data-v="linhas.brutas"></span> linhas em <span data-v="abas.n"></span> abas, uma por motivo, com volume (Atendidas), resolução no 1º contato (Resolut., que chamo de FCR) e satisfação (Receptivo_CSAT).</div>
           <div class="rolagem"><div id="tabela-qualidade"></div></div>
         </figure>
         <figure class="viz">

@@ -98,7 +98,7 @@
         perguntas: ['Quais são as 3 maiores oportunidades na Conta Digital?', 'E se a segunda delas chegasse à meta de resolução, quanto muda o FCR da BU?'],
         esperado: 'No segundo turno entende que "a segunda" é ' + topCD[1].motivo + ', simula a meta e informa cerca de ' + A.arredondar(ppSegunda, 2).toFixed(2).replace('.', ',') + ' p.p. no FCR da Conta Digital.',
         verificacoes: [
-          { nome: 'Entendeu a quem "a segunda" se refere', ok: function (r) { return tem(r, topCD[1].motivo); } },
+          { nome: 'Entendeu a que "a segunda" se refere', ok: function (r) { return tem(r, topCD[1].motivo); } },
           { nome: 'Usou a função de simulação', ok: function (r) { return usou(r, 'simular_melhoria'); } },
           { nome: 'O efeito em p.p. confere', ok: function (r) { return temNumero(r, ppSegunda, 2) || temNumero(r, ppSegunda, 1); } }
         ]

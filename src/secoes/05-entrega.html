@@ -26,14 +26,14 @@
         <h3>O repositório</h3>
         <ul>
           <li><code>src/</code>: os módulos do artefato.</li>
-          <li><code>servidor/</code>: a função que guarda a chave da API.</li>
+          <li><code>servidor/</code>: o código do servidor que guarda a chave da API.</li>
           <li><code>testes/</code>: os testes automatizados.</li>
           <li><code>scripts/</code>: leitura da planilha e análise exploratória.</li>
           <li><code>dados/</code>: onde entra a planilha do case, que não é republicada.</li>
         </ul>
       </div>
     </div>
-    <p class="nota">A página é HTML, CSS e JavaScript padrão, versionada com Git. Roda em qualquer servidor estático, como GitHub Pages, Codeberg Pages, nginx ou Caddy, ou direto do disco. Só a função que guarda a chave roda fora dela. Ela usa APIs padrão da web e está no Cloudflare Workers, cujo runtime (workerd) é de código aberto.</p>
+    <p class="nota">A página é HTML, CSS e JavaScript padrão e roda em qualquer servidor estático, como GitHub Pages, Codeberg Pages, nginx ou Caddy, ou direto do disco. Só o servidor que guarda a chave fica de fora. Ele está no Cloudflare Workers, cujo runtime (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
     <div class="grade esticar">
@@ -69,19 +69,19 @@
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 76 a 90</div>
-        <h3>Decidir e escalar</h3>
+        <h3>Decidir e ampliar</h3>
         <ul>
           <li>Levar às outras abas que têm o motivo.</li>
           <li>Relatório à diretoria com o ganho medido.</li>
           <li>Abrir a próxima jornada, Conta Bloqueada.</li>
         </ul>
-        <div class="marco">Marco: decisão de escala e backlog da segunda onda.</div>
+        <div class="marco">Marco: decisão de ampliar e backlog da segunda onda.</div>
       </div>
     </div>
 
     <h2 class="titulo-bloco">Estimativa de ganho da jornada</h2>
     <figure class="viz">
-      <div class="viz-sub">Cópia de Contrato nas <span data-v="copia.abas"></span> abas, por período da base, e na última linha só o piloto, que roda em Crédito Pessoal. As premissas estão em cada linha, e os controles da etapa 2 testam outras.</div>
+      <div class="viz-sub">Ganho de Cópia de Contrato nas <span data-v="copia.abas"></span> abas, no período da base. A última linha mostra só Crédito Pessoal, com o fluxo novo para todos os clientes da aba. O piloto mede uma parte disso, porque metade dos clientes fica no grupo de controle. Para testar outras premissas, use os controles da etapa 2.</div>
       <div class="rolagem"><div id="tabela-estimativa"></div></div>
     </figure>
 
@@ -95,7 +95,7 @@
             <tr><td class="forte">Case</td><td>Tratar a base · Definir o critério · Testar o ranking · Desenhar AS IS e TO BE · Desenhar o assistente · Integrar a API · Rodar os cenários · Publicar</td><td>Etapa visível no artefato, com teste automatizado quando há cálculo.</td></tr>
             <tr><td class="forte">Validar, dias 1 a 15</td><td>Conferência da medição · Acompanhamento em campo · Linha de base de recontato</td><td>Hipótese confirmada ou descartada, por escrito.</td></tr>
             <tr><td class="forte">Piloto, dias 16 a 75</td><td>Integração de contratos · Fluxo do assistente · Apoio ao atendente · Revisão de segurança · Grupo de controle</td><td>Indicador medido contra o controle.</td></tr>
-            <tr><td class="forte">Escala, dias 76 a 90</td><td>Outras abas · Relatório à diretoria · Segunda onda, Conta Bloqueada</td><td>Decisão registrada.</td></tr>
+            <tr><td class="forte">Ampliação, dias 76 a 90</td><td>Outras abas · Relatório à diretoria · Segunda onda, Conta Bloqueada</td><td>Decisão registrada.</td></tr>
           </tbody>
         </table>
       </div>
@@ -109,7 +109,7 @@
       <div class="cartao c4">
         <h3>Como usei IA neste case</h3>
         <p>Usei o Claude Code, da Anthropic, para ler a planilha, escrever os scripts de análise e os testes e montar este artefato. As escolhas são minhas: o critério de priorização, a leitura sobre "Solicitação de Empréstimo", a jornada e as premissas.</p>
-        <p>Tomei três cuidados. A análise tem duas implementações independentes, em Python e em JavaScript, comparadas por teste. O que é hipótese está marcado como hipótese. E os resultados dos testes do assistente só aparecem aqui quando vêm de uma execução real com a API.</p>
+        <p>Para conferir o trabalho, a análise tem duas versões independentes, em Python e em JavaScript, e um teste compara as duas. Marquei o que é hipótese. Os resultados do assistente só aparecem aqui quando vêm de uma execução real com a API.</p>
       </div>
     </div>
   </section>

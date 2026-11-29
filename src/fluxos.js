@@ -1,10 +1,10 @@
 /* fluxos.js: jornada "Cópia de Contrato": AS IS (hipótese de processo) e TO BE (proposta), como dados.
-   Os únicos números vindos da base são os percentuais de resolução; o desenho do AS IS é hipótese a validar
-   em campo (escuta de contatos e acompanhamento do atendimento), e isso está dito no artefato. */
+   O desenho não leva números: a base dá a resolução total do motivo, não quanto passa por cada caminho.
+   O AS IS é hipótese a validar em campo (escuta de contatos e acompanhamento do atendimento), e isso está dito no artefato. */
 (function (root) {
   'use strict';
 
-  function montar(numeros) {
+  function montar() {
     var asIs = {
       descricao: 'Fluxo atual (hipótese) do pedido de cópia de contrato: o cliente liga, passa por URA e fila, o atendente confirma a identidade, procura o contrato em sistemas diferentes e, se houver PDF, envia por e-mail; se não houver, abre chamado ao backoffice e o cliente volta a ligar.',
       colunas: 9,
@@ -17,10 +17,11 @@
         { id: 'busca', raia: 2, col: 4, rotulo: 'Procura o contrato em sistemas diferentes por produto', atrito: 4 },
         { id: 'gw', tipo: 'gw', raia: 2, col: 5, rotulo: 'PDF disponível?' },
         { id: 'envia', raia: 2, col: 6, rotulo: 'Envia ao e-mail do cadastro e tabula à mão', atrito: 5 },
-        { id: 'fimA', tipo: 'fim', raia: 0, col: 7, rotulo: 'Resolvido no 1º contato: ' + numeros.fcr },
+        // sem percentuais nos fins: a base dá a resolução total, não quanto passa por cada caminho
+        { id: 'fimA', tipo: 'fim', raia: 0, col: 7, rotulo: 'Resolvido no 1º contato' },
         { id: 'chamado', raia: 3, col: 5, rotulo: 'Abre chamado com prazo em dias úteis', atrito: 6 },
         { id: 'digit', raia: 3, col: 6, rotulo: 'Localiza ou digitaliza o contrato e envia' },
-        { id: 'fimB', tipo: 'fim', raia: 0, col: 8, rotulo: 'Sem notícia, liga de novo: ' + numeros.naoFcr + ' não resolvem', atrito: 7 }
+        { id: 'fimB', tipo: 'fim', raia: 0, col: 8, rotulo: 'Sem notícia, volta a ligar', atrito: 7 }
       ],
       fluxos: [
         { de: 'i', para: 'ura', meio: 0.96 }, { de: 'ura', para: 'fila' }, { de: 'fila', para: 'aut' }, { de: 'aut', para: 'busca' }, { de: 'busca', para: 'gw' },

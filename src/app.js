@@ -42,6 +42,11 @@
   var linhasCredito = linhas.filter(function (l) { return credito.some(function (a) { return a.aba === l.aba; }); });
   var credCom = A.agregados(linhasCredito), credSem = A.agregados(linhasCredito.filter(function (l) { return !l.anomalia; }));
   var cen10 = A.cenario(linhas, calc, 10, 0.5);
+  // quem fica em 1º e no top 3 nas mesmas 60 combinações da estabilidade (o 1º lugar muda conforme a meta)
+  var est1 = A.estabilidade(linhas, 1), est3 = A.estabilidade(linhas, 3);
+  var outrosPrimeiros = Object.keys(est1.frequencia).filter(function (id) { return String(id) !== String(ex.id) && porId[id]; })
+    .sort(function (a, b) { return est1.frequencia[b] - est1.frequencia[a]; })
+    .map(function (id) { return porId[id].motivo + ' (' + est1.frequencia[id] + ')'; });
 
   var V = {
     'autor': CONFIG.autor, 'abas.n': String(base.abas.length),
@@ -49,7 +54,7 @@
     'sem.v': F.int(sem.v), 'sem.fcr': F.pct(sem.fcr), 'sem.csat': F.pct(sem.csat),
     'linhas.brutas': F.int(base.linhasBrutas), 'linhas.tratadas': F.int(linhas.length),
     'anom.v': F.int(vAnom), 'anom.pct': F.pct(vAnom / tot.v, 0),
-    'anom.fcrDelta': F.dec(100 * Math.abs(tot.fcr - sem.fcr), 0) + ' pontos', 'anom.csatDelta': F.dec(100 * Math.abs(tot.csat - sem.csat), 0) + ' pontos',
+    'anom.fcrDelta': F.dec(100 * Math.abs(tot.fcr - sem.fcr), 0) + ' p.p.', 'anom.csatDelta': F.dec(100 * Math.abs(tot.csat - sem.csat), 0) + ' p.p.',
     'ref.fcrMax': F.pct(maiorFcr.fcr) + ' (' + maiorFcr.motivo + ', ' + F.abaCurta(maiorFcr.aba) + ')',
     'ref.csatMin': F.pct(menorCsat.csat) + ' (' + menorCsat.motivo + ', ' + F.abaCurta(menorCsat.aba) + ')',
     'inv.v': F.int(inv.v), 'calc.n': F.int(calc.linhas.length),
@@ -65,6 +70,8 @@
     'credito.pctSem': F.pct(A.soma(credito, function (a) { return a.pctSem; }), 0), 'credito.indice': F.dec(A.soma(credito, function (a) { return a.indice; }), 0) + '%',
     'seg.cancPct': F.pct(segCanc.v / seg.v, 0), 'seg.csat': F.pct(segCanc.csat),
     'est.cenarios': String(est.cenarios), 'est.copia': String(estab(ex)),
+    'est.copiaPrimeiro': String(est1.frequencia[ex.id] || 0), 'est.copiaTop3': String(est3.frequencia[ex.id] || 0),
+    'est.outrosPrimeiros': outrosPrimeiros.length > 1 ? outrosPrimeiros.slice(0, -1).join(', ') + ' ou ' + outrosPrimeiros[outrosPrimeiros.length - 1] : (outrosPrimeiros[0] || 'nenhuma outra linha'),
     'sobreposicao.n': String(emComum.length),
     'transv.n': F.int(repetidos.length), 'transv.pct': F.pct(A.soma(repetidos, function (t) { return t.v; }) / sem.v, 0),
     'copia.v': F.int(copia.v), 'copia.abas': String(copia.abas), 'copia.outrasAbas': String(copia.abas - 1), 'copia.indice': F.dec(copia.indice, 1) + '%', 'copia.fcrMin': F.pct(copia.fcrMin), 'copia.fcrMax': F.pct(copia.fcrMax),
@@ -73,6 +80,7 @@
     'nat.falSemPix.pct': F.pct(nFal.pct - pix.v / sem.v, 0), 'nat.falSemPix.indice': F.dec(nFal.indice - pix.indice, 0) + '%',
     'vd.abas': String(vd.abas), 'piloto.pp': F.dec(100 * (ex.metaFcr - ex.fcr) / 2, 0),
     'cor.todasPond': F.dec(cor[0].ponderada, 2), 'cor.semSimples': F.dec(cor[3].simples, 2), 'cor.r2': F.pct(cor[3].simples * cor[3].simples, 0),
+    'cor.semPond': F.dec(cor[3].ponderada, 2), 'cor.r2pond': F.pct(cor[3].ponderada * cor[3].ponderada, 0),
     'pix.v': F.int(pix.v), 'pix.fcr': F.pct(pix.fcr), 'pix.csat': F.pct(pix.csat),
     'bloq.fcr': F.pct(bloq.fcr), 'bloq.csat': F.pct(bloq.csat),
     'erroapp.v': F.int(erroApp.v), 'erroapp.fcr': F.pct(erroApp.fcr), 'erroapp.csat': F.pct(erroApp.csat),
@@ -161,25 +169,25 @@
     links.hidden = !itens.length;
     G.kpis($('kpis-capa'), [
       { rotulo: 'Contatos na base', valor: F.int(tot.v), apoio: base.abas.length + ' abas e ' + F.int(linhas.length) + ' linhas de motivo' },
-      { rotulo: 'Resolução no 1º contato', valor: F.pct(sem.fcr), apoio: 'sem a anomalia (' + F.pct(tot.fcr) + ' com ela)' },
-      { rotulo: 'CSAT', valor: F.pct(sem.csat), apoio: 'sem a anomalia (' + F.pct(tot.csat) + ' com ela)' },
-      { rotulo: 'Ganho possível de resolução', valor: '+' + F.int(calc.totalGanhoFcr), apoio: 'contatos resolvidos a mais por período, se toda linha chegar à meta' },
-      { rotulo: 'Ganho possível de satisfação', valor: '+' + F.int(calc.totalGanhoCsat), apoio: 'contatos satisfeitos a mais por período, se toda linha chegar à meta' }
+      { rotulo: 'Resolução no 1º contato (FCR)', valor: F.pct(sem.fcr), apoio: 'sem "Solicitação de Empréstimo" (' + F.pct(tot.fcr) + ' com ela)' },
+      { rotulo: 'Satisfação (CSAT)', valor: F.pct(sem.csat), apoio: 'sem "Solicitação de Empréstimo" (' + F.pct(tot.csat) + ' com ela)' },
+      { rotulo: 'Ganho possível de resolução', valor: '+' + F.int(calc.totalGanhoFcr), apoio: 'contatos resolvidos a mais no período da base, com todas as linhas na meta' },
+      { rotulo: 'Ganho possível de satisfação', valor: '+' + F.int(calc.totalGanhoCsat), apoio: 'contatos satisfeitos a mais no período da base, com todas as linhas na meta' }
     ]);
   }
 
   // ------------------------------------------------------------------ etapa 1
   function qualidade() {
-    var extremos = linhas.filter(function (l) { return l.fcr === 0 || l.fcr === 1; }).length;
-    var dups = base.duplicados.map(function (d) { return d.motivo + ' (' + F.abaCurta(d.aba) + ')'; }).join(', ');
+    var extremos = linhas.filter(function (l) { return l.v < A.VOLUME_MINIMO && (l.fcr === 0 || l.fcr === 1); }).length;
+    var dups = base.duplicados.map(function (d) { return '"' + d.motivo + '" (' + F.abaCurta(d.aba) + ')'; }).join(', ');
     var dados = [
       ['"% Atendidas" é uma fórmula sem valor salvo no arquivo.', 'Recalculei a participação de cada motivo na aba.', 'Quem lê o arquivo por código recebe a célula vazia.'],
       [base.duplicados.length + ' motivos aparecem duas vezes na mesma aba: ' + dups + '.', 'Juntei as linhas, somando o volume e ponderando as taxas: de ' + F.int(base.linhasBrutas) + ' para ' + F.int(linhas.length) + ' linhas.', 'Linha repetida divide o ganho do motivo e o derruba no ranking.'],
-      ['Cartões Múltiplos não tem coluna de CSAT.', 'Tratei como falta de medição, e não como zero: ' + F.int(cm.v) + ' contatos (' + F.pct(cm.pctTotal) + ' da base).', 'Zero derrubaria o CSAT e criaria um problema que não existe.'],
-      [F.int(cauda.linhas) + ' das ' + F.int(linhas.length) + ' linhas (' + F.pct(cauda.pctLinhas, 0) + ') têm menos de 100 contatos e somam ' + F.pct(cauda.pctVolume, 1) + ' do volume.', 'Ficam no ranking, mas não definem meta nem sustentam conclusão.', 'Com poucos casos a taxa é ruído. ' + extremos + ' linhas têm resolução de exatamente 0% ou 100%.'],
+      ['Cartões Múltiplos não tem coluna de CSAT.', 'Tratei como falta de medição, sem pôr zero: ' + F.int(cm.v) + ' contatos (' + F.pct(cm.pctTotal) + ' da base).', 'Zero derrubaria o CSAT e criaria um problema que não existe.'],
+      [F.int(cauda.linhas) + ' das ' + F.int(linhas.length) + ' linhas (' + F.pct(cauda.pctLinhas, 0) + ') têm menos de 100 contatos e somam ' + F.pct(cauda.pctVolume, 1) + ' de todos os contatos.', 'Ficam no ranking, mas não definem meta nem sustentam conclusão.', 'Com poucos casos a taxa é ruído. ' + extremos + ' dessas linhas têm resolução de exatamente 0% ou 100%.'],
       ['Um motivo com ' + V['anom.pct'] + ' do volume tem resolução de 100% e CSAT perto de zero.', 'Analisei à parte e calculei os agregados sem ele.', 'Distorce os indicadores do crédito e do total.'],
       ['BU Investimentos tem ' + F.int(inv.v) + ' contatos no total.', 'Mantive na base, fora das conclusões.', 'Não há volume para comparar taxas.'],
-      ['A base não informa o período.', 'Os ganhos estão em contatos por período da base.', 'Não dá para chamar de mensal um número sem período.'],
+      ['A base não informa o período.', 'Contei os ganhos no período da base, seja ele qual for.', 'Não dá para chamar de mensal um número sem período.'],
       ['O mesmo motivo aparece em abas diferentes.', 'Comparei os nomes sem acento e sem maiúsculas para montar a visão entre abas.', F.int(repetidos.length) + ' motivos se repetem em duas ou mais abas.'],
       ['As taxas não batem com contagens inteiras, como 94,41% de 12 contatos.', 'Usei as taxas como estão.', 'É sinal de que a base foi simulada, como o case avisa.']
     ];
@@ -219,7 +227,7 @@
       };
     });
     var c = corpo('fig-dispersao'), alvo = el('div');
-    c.appendChild(G.legenda([{ classe: 'ponto s1', rotulo: 'Solicitação de Empréstimo, em 3 abas' }, { classe: 'ponto', rotulo: 'Os outros ' + limpos.length + ' motivos' }, { classe: 'linha', rotulo: 'Tendência sem a anomalia (r = ' + F.dec(cor[3].simples, 2) + ')' }]));
+    c.appendChild(G.legenda([{ classe: 'ponto s1', rotulo: 'Solicitação de Empréstimo, em 3 abas' }, { classe: 'ponto', rotulo: 'As outras ' + limpos.length + ' linhas' }, { classe: 'linha', rotulo: 'Tendência sem a anomalia (r = ' + F.dec(cor[3].simples, 2) + ')' }]));
     c.appendChild(alvo);
     var desenhar = G.dispersao(alvo, dados, {
       descricao: 'Dispersão de resolução e CSAT por motivo. A maioria dos motivos fica entre 40% e 100% de resolução e entre 50% e 100% de CSAT. As três bolhas de Solicitação de Empréstimo ficam isoladas, com 100% de resolução e CSAT perto de zero.',
@@ -285,7 +293,7 @@
     var max = Math.ceil(Math.max.apply(null, ctx.porAba.map(function (a) { return Math.max(100 * a.pctSem, a.indice); })) / 10) * 10 / 100, div = Math.round(max * 10), c = corpo('fig-bus');
     c.appendChild(G.legenda([{ classe: 'ponto', rotulo: 'Parte do volume de serviço' }, { classe: 'ponto s1', rotulo: 'Parte da oportunidade' }]));
     c.appendChild(el('div', { class: 'rolagem' }, G.tabela([
-      { titulo: 'Aba', celula: function (a) { return titulo(F.abaCurta(a.aba), a.motivos + ' motivos'); }, classe: 'forte' },
+      { titulo: 'Aba', celula: function (a) { return titulo(F.abaCurta(a.aba), semAnom.filter(function (l) { return l.aba === a.aba; }).length + ' motivos'); }, classe: 'forte' },
       { titulo: 'Contatos', dir: true, celula: function (a) { return F.int(a.vSem); } },
       { titulo: 'FCR', dir: true, celula: function (a) { return F.pct(a.fcrSem); } },
       { titulo: 'CSAT', dir: true, celula: function (a) { return a.csatSem === null ? 'sem medição' : F.pct(a.csatSem); } },
@@ -306,7 +314,8 @@
       { titulo: 'FCR por aba', no: eixoPct(0.4, 1, 6, 2), celula: function (t) { return G.trilha({ min: 0.4, max: 1, divisoes: 6, elos: [[t.fcrMin, t.fcrMax]], pontos: t.linhas.filter(function (l) { return l.v >= A.VOLUME_MINIMO; }).map(function (l) { return { v: l.fcr, classe: 's1 p' }; }) }); } },
       { titulo: 'Menor FCR', celula: function (t) { var l = extremo(t, false); return titulo(F.pct(l.fcr), F.abaCurta(l.aba)); } },
       { titulo: 'Maior FCR', celula: function (t) { var l = extremo(t, true); return titulo(F.pct(l.fcr), F.abaCurta(l.aba)); } },
-      { titulo: 'Diferença', dir: true, celula: function (t) { return F.dec(100 * (t.fcrMax - t.fcrMin), 1) + ' p.p.'; } },
+      // diferença entre os valores já arredondados, para bater com as duas colunas ao lado
+      { titulo: 'Diferença', dir: true, celula: function (t) { return F.dec(A.arredondar(100 * extremo(t, true).fcr, 1) - A.arredondar(100 * extremo(t, false).fcr, 1), 1) + ' p.p.'; } },
       { titulo: 'Oportunidade', dir: true, celula: function (t) { return F.dec(t.indice, 1) + '%'; }, classe: 'forte' }
     ], itens, {
       legenda: 'O mesmo motivo em várias abas',
@@ -324,7 +333,7 @@
       { titulo: 'Oportunidade', dir: true, celula: function (n) { return F.dec(n.indice, 1) + '%'; }, classe: 'forte' },
       { titulo: 'FCR', dir: true, celula: function (n) { return F.pct(n.fcr); } },
       { titulo: 'CSAT', dir: true, celula: function (n) { return F.pct(n.csat); } },
-      { titulo: 'Alavanca', celula: function (n) { return n.alavanca; } }
+      { titulo: 'O que fazer', celula: function (n) { return n.alavanca; } }
     ], ctx.porNatureza, { legenda: 'Volume e oportunidade por tipo de demanda' })));
   }
 
@@ -333,12 +342,12 @@
       { titulo: 'Recorte', celula: function (r) { return r.corte; }, classe: 'forte' },
       { titulo: 'Linhas', dir: true, celula: function (r) { return F.int(r.n); } },
       { titulo: 'Simples', dir: true, celula: function (r) { return F.dec(r.simples, 2); } },
-      { titulo: 'Pesada por volume', dir: true, celula: function (r) { return F.dec(r.ponderada, 2); } }
+      { titulo: 'Ponderada por volume', dir: true, celula: function (r) { return F.dec(r.ponderada, 2); } }
     ], cor, { legenda: 'Correlação entre resolução e CSAT em cinco recortes' }));
   }
 
   function tabelaCenarios() {
-    var cs = [[5, 0.5, 'As 5 primeiras, metade do ganho'], [10, 0.5, 'As 10 primeiras, metade do ganho'], [10, 1, 'As 10 primeiras, ganho inteiro'], [30, 1, 'As 30 primeiras, ganho inteiro'], [calc.linhas.length, 1, 'Todas as linhas na meta']]
+    var cs = [[5, 0.5, 'As 5 primeiras, metade da distância'], [10, 0.5, 'As 10 primeiras, metade da distância'], [10, 1, 'As 10 primeiras na meta'], [30, 1, 'As 30 primeiras na meta'], [calc.linhas.length, 1, 'Todas as linhas na meta']]
       .map(function (c) { var r = A.cenario(linhas, calc, c[0], c[1]); r.nome = c[2]; return r; });
     $('tabela-cenarios').appendChild(G.tabela([
       { titulo: 'Cenário', celula: function (r) { return r.nome; }, classe: 'forte' },
@@ -346,7 +355,7 @@
       { titulo: 'FCR de serviço', dir: true, celula: function (r) { return F.pct(r.fcrDepois) + ' (' + F.pp(r.fcrDepois - r.fcrAntes) + ')'; } },
       { titulo: 'Satisfeitos a mais', dir: true, celula: function (r) { return F.int(r.ganhoCsat); } },
       { titulo: 'CSAT de serviço', dir: true, celula: function (r) { return F.pct(r.csatDepois) + ' (' + F.pp(r.csatDepois - r.csatAntes) + ')'; } }
-    ], cs, { legenda: 'Efeito no indicador agregado em cinco cenários. Hoje: FCR de ' + F.pct(sem.fcr) + ' e CSAT de ' + F.pct(sem.csat) }));
+    ], cs, { legenda: 'Efeito no indicador geral em cinco cenários. Hoje: FCR de ' + F.pct(sem.fcr) + ' e CSAT de ' + F.pct(sem.csat) }));
   }
 
   function explorador() {
@@ -387,8 +396,7 @@
 
   // ------------------------------------------------------------------ etapa 2
   function jornada() {
-    var fcrPct = A.arredondar(100 * ex.fcr, 1); // o complemento usa o valor já arredondado, para os dois fins somarem 100%
-    var fl = root.Fluxos.montar({ fcr: F.dec(fcrPct, 1) + '%', naoFcr: F.dec(100 - fcrPct, 1) + '%' });
+    var fl = root.Fluxos.montar();
     root.Bpmn.render($('bpmn-asis'), fl.asIs);
     root.Bpmn.render($('bpmn-tobe'), fl.toBe);
     var item = function (forma, rotulo) { return el('span', { class: 'item' }, [forma, rotulo]); };
@@ -410,12 +418,12 @@
       ['Entrega a quem não é o titular', 'Autenticação forte antes de qualquer documento e registro de cada acesso.'],
       ['Contrato não digitalizado', 'Pedido automático com prazo e aviso. Medir quantos casos caem nesse caminho.'],
       ['Cliente sem canal digital', 'O telefone continua existindo, e a voz usa o mesmo assistente.'],
-      ['Ganho não aparecer', 'Grupo de controle e critério para avançar combinados antes do piloto.']
+      ['Ganho não aparecer', 'Grupo de controle sorteado e critério para ampliar combinados antes do piloto.']
     ]));
 
     var prox = [
-      [bloq, 'Avisar o cliente na hora do bloqueio, com o próximo passo. Documento enviado pelo app. A IA explica o tipo de bloqueio ao atendente.'],
-      [erroApp, 'A IA agrupa os relatos pela mensagem de erro e liga ao incidente em curso. Aviso aos clientes durante a queda.'],
+      [bloq, 'Avisar o cliente na hora do bloqueio, com o próximo passo. O cliente envia os documentos pelo app. A IA explica o tipo de bloqueio ao atendente.'],
+      [erroApp, 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
       [pix, 'Primeiro abrir o motivo: a IA classifica as conversas em submotivos, com conferência de uma pessoa. Só depois escolher o que fazer.'],
       [vd, 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
       [achar('APP Cartões', 'Contestação de Compras'), 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.']
@@ -443,17 +451,17 @@
       var gf = c * copiaGF, gs = c * copiaGS, fora = a * copia.v;
       var itens = [
         { rotulo: 'Resolvidos a mais no 1º contato', valor: '+' + F.int(gf), apoio: 'nas ' + copia.abas + ' abas, sendo ' + F.int(c * A.arredondar(ex.ganhoFcr, 0)) + ' em Crédito Pessoal' },
-        { rotulo: 'Contatos satisfeitos a mais', valor: '+' + F.int(gs), apoio: 'com o CSAT do motivo indo em direção à meta de cada aba' },
-        { rotulo: 'Contatos que saem do atendente', valor: F.int(fora), apoio: F.pct(fora / sem.v, 1) + ' do volume de serviço da base' },
+        { rotulo: 'Contatos satisfeitos a mais', valor: '+' + F.int(gs), apoio: 'com o CSAT do motivo mais perto da meta de cada aba' },
+        { rotulo: 'Contatos sem atendente', valor: F.int(fora), apoio: F.pct(fora / sem.v, 1) + ' do volume de serviço da base' },
         { rotulo: 'Recontatos evitados', valor: F.int(gf), apoio: 'supondo um recontato para cada contato não resolvido' }
       ];
-      if (r$ > 0) itens.push({ rotulo: 'Esforço evitado', valor: 'R$ ' + F.int(fora * r$), apoio: 'por período da base, a R$ ' + F.dec(r$, 2) + ' por contato' });
+      if (r$ > 0) itens.push({ rotulo: 'Esforço evitado', valor: 'R$ ' + F.int(fora * r$), apoio: 'no período da base, a R$ ' + F.dec(r$, 2) + ' por contato' });
       G.kpis($('kpis-ganho'), itens);
       $('conta-ganho').textContent = [
         'resolução  : ' + F.dec(100 * c, 0) + '% × ' + F.int(copiaGF) + ' (ganho até a meta P75 nas ' + copia.abas + ' abas) = ' + F.int(gf) + ' contatos',
         'satisfação : ' + F.dec(100 * c, 0) + '% × ' + F.int(copiaGS) + ' = ' + F.int(gs) + ' contatos satisfeitos',
         'volume     : ' + F.dec(100 * a, 0) + '% × ' + F.int(copia.v) + ' contatos do motivo = ' + F.int(fora) + ' sem atendente'
-      ].concat(r$ > 0 ? ['esforço    : ' + F.int(fora) + ' × R$ ' + F.dec(r$, 2) + ' = R$ ' + F.int(fora * r$) + ' por período da base'] : []).join('\n');
+      ].concat(r$ > 0 ? ['esforço    : ' + F.int(fora) + ' × R$ ' + F.dec(r$, 2) + ' = R$ ' + F.int(fora * r$) + ' no período da base'] : []).join('\n');
     }
     [captura, adocao, custo].forEach(function (e) { e.addEventListener('input', ganho); });
     ganho();
@@ -484,12 +492,14 @@
   // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
   var LEITURA_HUMANA = {
     '2026-11-29T13:51:10.564Z': {
+      C01: 'A distância de Erro App até a meta de CSAT saiu como 15,6 p.p. Pela base é 15,5.',
       C04: 'Diz que o peso está "quase todo" em Crédito Pessoal. É exagero: a aba tem 59% dos contatos do motivo e 69% da oportunidade dele.',
-      C05: 'Na primeira resposta, as distâncias de Conta Bloqueada até a meta saíram como 16,9 e 24,0 p.p. Pela base são 17,0 e 24,1. Na segunda, o modelo usou a meta arredondada (74,2%) e chegou a 920 contatos. Com a meta exata são 921.'
+      C05: 'Na primeira resposta, as distâncias de Conta Bloqueada até a meta saíram como 16,9 e 24,0 p.p. Pela base são 17,0 e 24,1. Na segunda, o modelo usou a meta arredondada (74,2%) e chegou a 920 contatos. Com a meta exata são 921.',
+      C11: 'Diz que nas abas de cartões "a distância até a meta é pequena". Não é: em resolução, Bloqueio fica 9,6 p.p. abaixo da meta no App Cartões e 6,6 p.p. em Cartões Múltiplos. O índice é pequeno por causa do volume. Na Conta Digital, as distâncias saíram como 16,6 e 13,1 p.p. Pela base são 16,7 e 13,0.'
     }
   };
   function tabelaResultados(alvo, itens, leitura) {
-    var colunaLeitura = leitura ? [['Leitura humana', function (it) { return leitura[it.id] || 'Sem ressalva.'; }]] : [];
+    var colunaLeitura = leitura ? [['Minha leitura', function (it) { return leitura[it.id] || 'Sem ressalva.'; }]] : [];
     limpar(alvo).appendChild(texto([
       ['Cenário', function (it) { return titulo(it.id + ' ' + it.titulo, it.grupo); }, 'forte'],
       ['Verificações', function (it) {
@@ -511,7 +521,8 @@
   }
   function resumoExecucao(e) {
     var r = e.resumo, data = String(e.geradoEm).slice(0, 10).split('-').reverse().join('/');
-    return 'Em ' + data + ', com o modelo ' + e.modelo + ': ' + r.cenariosAprovados + ' de ' + r.cenarios + ' cenários passaram em todas as verificações (' + r.verificacoesAprovadas + ' de ' + r.verificacoes + ' verificações). Foram ' +
+    var modelo = (root.ClienteAnthropic.MODELOS.filter(function (m) { return m.id === e.modelo; })[0] || { nome: e.modelo }).nome;
+    return 'Em ' + data + ', com o ' + modelo + ': ' + r.cenariosAprovados + ' de ' + r.cenarios + ' cenários aprovados (' + r.verificacoesAprovadas + ' de ' + r.verificacoes + ' verificações). Foram ' +
       r.uso.requisicoes + ' chamadas, ' + F.int(r.uso.entrada + r.uso.cacheEscrita + r.uso.cacheLeitura) + ' tokens de entrada (' + F.int(r.uso.cacheLeitura) + ' do cache) e ' + F.int(r.uso.saida) + ' de saída, com custo estimado de US$ ' + F.dec(r.custoEstimadoUsd, 2) + ', em ' + r.segundos + ' s.' + (e.completo ? '' : ' A execução foi parcial.');
   }
   function assistenteVivo() {
@@ -543,15 +554,15 @@
 
     if (root.RESULTADOS && root.RESULTADOS.itens) {
       var leitura = LEITURA_HUMANA[root.RESULTADOS.geradoEm];
-      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Leitura humana" aponta o que as verificações automáticas não pegam.' : '');
+      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Minha leitura" aponta o que as verificações automáticas não pegam.' : '');
       tabelaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
     }
     else { $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
 
     var passos = temServidor ? [
       ['Você pergunta', 'A página envia só a conversa.'],
-      ['Função de servidor', 'Junta o prompt, as funções e a chave, que ficam guardados lá.'],
-      ['API da Anthropic', 'O modelo responde em streaming. Quando precisa de uma conta, pede uma das funções.'],
+      ['Servidor', 'Junta o prompt, as funções e a chave, que ficam guardados lá.'],
+      ['API da Anthropic', 'O modelo responde aos poucos, em streaming. Quando precisa de uma conta, pede uma das funções.'],
       ['De volta à página', 'O navegador roda a função sobre os dados da página e devolve o resultado.']
     ] : [
       ['Você informa uma chave', 'Ela fica só na memória desta aba.'],
@@ -562,9 +573,9 @@
     passos.forEach(function (p) { $('trajeto-api').appendChild(el('div', { class: 'passo' }, [el('b', { text: p[0] }), el('span', { text: p[1] })])); });
 
     $('tabela-seguranca').appendChild(texto([['Risco', function (r) { return r[0]; }, 'forte'], ['O que fiz', function (r) { return r[1]; }]], [
-      ['A chave aparecer no código', 'Ela não está na página nem no repositório. Fica em uma variável secreta da função de servidor.'],
-      ['Usarem o endereço como IA de graça', 'O prompt, o modelo e o tamanho da resposta são fixados no servidor. O endereço só responde como Ponteiro.'],
-      ['Uso em excesso', 'Até 30 perguntas por minuto por endereço e 120 no total, e teto de gasto na conta da API. O filtro de origem barra outros sites no navegador, mas quem segura o custo são esses limites.'],
+      ['A chave aparecer no código', 'Ela não está na página nem no repositório. Fica numa variável secreta do servidor.'],
+      ['Usarem o servidor como IA de graça', 'O prompt do Ponteiro sempre vai junto, e o navegador não consegue trocá-lo. O modelo e o tamanho da resposta também são fixos.'],
+      ['Uso em excesso', 'Até 30 perguntas por minuto por IP e 120 por minuto somando todos, além do teto de gasto na conta da API. O filtro de origem ajuda pouco, porque a origem do arquivo aberto direto do disco fica liberada.'],
       ['Código de terceiros na página', 'Não há script externo. A política de segurança só deixa a página se conectar ao servidor do assistente e à API da Anthropic.'],
       ['A resposta do modelo virar código', 'O texto do modelo nunca é inserido como HTML.'],
       ['A chave ir parar no repositório', 'O script de montagem recusa gerar o arquivo se encontrar texto com formato de chave.']
@@ -585,22 +596,22 @@
     var link = function (rotulo, url) { return el('p', null, [el('b', { text: rotulo + ': ' }), url ? ancora(url) : el('span', { class: 'mudo', text: 'a publicar' })]); };
     alvo.appendChild(link('Página', LINKS.pagina)); alvo.appendChild(link('Repositório', LINKS.repositorio)); alvo.appendChild(link('Kanban', LINKS.kanban));
     // estes textos só afirmam o que já está publicado
-    $('texto-hospedagem').textContent = LINKS.pagina ? 'Servido pelo GitHub Pages, a partir do repositório público.' : 'Publicação prevista no GitHub Pages, a partir de um repositório público. Esta cópia ainda não traz os endereços.';
+    $('texto-hospedagem').textContent = LINKS.pagina ? 'A página está no GitHub Pages, publicada a partir do repositório público.' : 'Publicação prevista no GitHub Pages, a partir de um repositório público. Esta cópia ainda não traz os endereços.';
     root.Dom.anexar($('texto-kanban'), LINKS.kanban
       ? ['O case e o plano de 90 dias estão num quadro do GitHub Projects ligado ao repositório, com as colunas Backlog, A fazer, Em andamento, Em validação e Concluído: ', ancora(LINKS.kanban)]
       : 'O planejamento do case e do plano de 90 dias vai para um quadro do GitHub Projects ligado ao repositório, com as colunas Backlog, A fazer, Em andamento, Em validação e Concluído. Esta cópia ainda não traz o endereço. A estrutura do quadro é esta.');
 
-    // as três primeiras linhas são a jornada nas 5 abas; a última é só o piloto (Crédito Pessoal), no cenário base
-    var cen = [['Conservador', 0.3, 0.2, copia], ['Base', 0.5, 0.4, copia], ['Otimista', 1, 0.6, copia], ['Piloto: só ' + F.abaCurta(ex.aba) + ', cenário base', 0.5, 0.4, ex]];
+    // as três primeiras linhas são a jornada nas 5 abas; a última é só Crédito Pessoal, com o fluxo para todos os clientes da aba
+    var cen = [['Conservador', 0.3, 0.2, copia], ['Base', 0.5, 0.4, copia], ['Otimista', 1, 0.6, copia], ['Só ' + F.abaCurta(ex.aba) + ', cenário base', 0.5, 0.4, ex]];
     $('tabela-estimativa').appendChild(G.tabela([
       { titulo: 'Cenário', celula: function (c) { return c[0]; }, classe: 'forte' },
-      { titulo: 'Distância até a meta capturada', dir: true, celula: function (c) { return F.pct(c[1], 0); } },
-      { titulo: 'Resolvido sem atendente', dir: true, celula: function (c) { return F.pct(c[2], 0); } },
+      { titulo: 'Distância fechada até a meta', dir: true, celula: function (c) { return F.pct(c[1], 0); } },
+      { titulo: 'Pedidos sem atendente', dir: true, celula: function (c) { return F.pct(c[2], 0); } },
       { titulo: 'Resolvidos a mais no 1º contato', dir: true, celula: function (c) { return F.int(c[1] * A.arredondar(c[3].ganhoFcr, 0)); } },
       { titulo: 'Satisfeitos a mais', dir: true, celula: function (c) { return F.int(c[1] * A.arredondar(c[3].ganhoCsat, 0)); } },
-      { titulo: 'Contatos que saem do atendente', dir: true, celula: function (c) { return F.int(c[2] * c[3].v); } },
+      { titulo: 'Contatos sem atendente', dir: true, celula: function (c) { return F.int(c[2] * c[3].v); } },
       { titulo: 'Parte do volume de serviço', dir: true, celula: function (c) { return F.pct(c[2] * c[3].v / sem.v, 1); } }
-    ], cen, { legenda: 'Estimativa de ganho da jornada em três cenários e do piloto no cenário base' }));
+    ], cen, { legenda: 'Estimativa de ganho da jornada em três cenários e de Crédito Pessoal no cenário base' }));
 
     var ok = function (t) { return el('span', { class: 'etiqueta ok', text: t }); }, pend = function (t) { return el('span', { class: 'etiqueta', text: t }); };
     $('tabela-checklist').appendChild(texto([['O que o case pede', function (r) { return r[0]; }, 'forte'], ['Tipo', function (r) { return r[1]; }, 'estreita'], ['Onde está', function (r) { return r[2]; }], ['Situação', function (r) { return r[3]; }]], [

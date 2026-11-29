@@ -61,7 +61,7 @@
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Por que a base inteira vai no contexto</h3>
-            <p>A base tratada cabe inteira no prompt: <b data-v="k.caracteres"></b> caracteres, ou <b>28.829 tokens</b> com as duas funções, medidos numa chamada real. O bloco é igual em toda chamada, então fica em cache e sai mais barato.</p>
+            <p>A base tratada cabe inteira no prompt: são <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções somou <b>28.829 tokens</b>, a unidade que a API cobra. Como esse bloco se repete igual em toda chamada, a API guarda uma cópia (cache) e cobra menos por ele.</p>
             <p>Não usei busca por similaridade (embeddings), que serve quando o conteúdo não cabe no contexto. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador. É o "RAG simples ou equivalente" que o case pede: a base inteira no contexto e busca exata pelas funções.</p>
           </div>
           <figure class="viz c6">
@@ -73,7 +73,7 @@
 
       <!-- prompt -->
       <div class="aba-painel" id="a-prompt" role="tabpanel" hidden>
-        <p class="nota">O texto que vai para a API, gerado pelo mesmo código que monta a chamada. Regras e formato são fixos. Método, resumo e base são calculados da planilha.</p>
+        <p class="nota">O texto que vai para a API, gerado pelo mesmo código que monta a chamada. Regras e formato são fixos. Método, resumo e base são calculados a partir da planilha.</p>
         <details class="dobra"><summary>Papel e regras de trabalho</summary><div class="dentro"><pre id="prompt-regras"></pre></div></details>
         <details class="dobra"><summary>Formato de resposta</summary><div class="dentro"><pre id="prompt-formato"></pre></div></details>
         <details class="dobra"><summary>Método e resumo, calculados da base</summary><div class="dentro"><pre id="prompt-metodo"></pre></div></details>
@@ -89,7 +89,7 @@
               <div class="fala p"><span class="quem">Pergunta</span>Onde está o maior retorno?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Lista as três primeiras linhas do índice, com volume, resolução e CSAT, e avisa que "Solicitação de Empréstimo" ficou de fora.</span></div>
               <div class="fala p"><span class="quem">Pergunta</span>E só na Conta Digital?</div>
-              <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Consulta a base filtrando a aba e devolve o ranking da BU.</span></div>
+              <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Consulta a base filtrando a aba e devolve o ranking dela.</span></div>
               <div class="fala p"><span class="quem">Pergunta</span>Quanto ganhamos se a resolução de Conta Bloqueada chegar a 74%?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Chama a simulação e mostra a conta, em contatos e em pontos percentuais.</span></div>
             </div>
@@ -98,7 +98,7 @@
             <h3>Roteiro 2: o analista investiga</h3>
             <div class="roteiro">
               <div class="fala p"><span class="quem">Pergunta</span>Compare Cópia de Contrato entre as BUs.</div>
-              <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Monta a tabela com as cinco abas e destaca a menor e a maior resolução.</span></div>
+              <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Monta a tabela com as 5 abas e destaca a menor e a maior resolução.</span></div>
               <div class="fala p"><span class="quem">Pergunta</span>Por que em Cartões é tão pior?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Diz que a base não mostra causa, dá duas ou três hipóteses e como validar cada uma.</span></div>
               <div class="fala p"><span class="quem">Pergunta</span>Então resolver mais aumenta o CSAT?</div>
@@ -119,7 +119,7 @@
         </div>
         <figure class="viz">
           <div class="viz-titulo">Cenários de teste</div>
-          <div class="viz-sub"><span data-v="cen.n"></span> cenários e <span data-v="cen.verif"></span> verificações automáticas, com valores esperados calculados da base. As verificações procuram termos e números, então são uma triagem. As respostas reais estão na etapa 4.</div>
+          <div class="viz-sub"><span data-v="cen.n"></span> cenários e <span data-v="cen.verif"></span> verificações automáticas, com valores esperados calculados a partir da base. As verificações procuram termos e números, então são uma triagem. As respostas reais estão na etapa 4.</div>
           <div class="rolagem"><div id="tabela-cenarios-desenho"></div></div>
         </figure>
       </div>
@@ -133,7 +133,7 @@
               <thead><tr><th>Risco</th><th>O que fiz</th><th>Como conferir</th></tr></thead>
               <tbody>
                 <tr><td class="forte">Inventar um número</td><td>A única fonte permitida é a base, que vai inteira no contexto. Toda resposta com número termina com a linha "Fonte:".</td><td>Cenários C02 e C04 comparam os valores com a planilha.</td></tr>
-                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções, com a entrada validada e testes contra uma segunda implementação em Python.</td><td>Cenários C03 e C05 exigem a função e o valor exato.</td></tr>
+                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções, com a entrada validada e testes comparados com uma segunda implementação em Python.</td><td>O C03 exige a função e o número exato de contatos. O C05 confere o efeito em pontos percentuais.</td></tr>
                 <tr><td class="forte">Concluir com poucos casos</td><td>A função avisa quando a linha tem menos de 100 contatos, e o assistente repassa o alerta.</td><td>Cenário C06.</td></tr>
                 <tr><td class="forte">Tratar a anomalia como fato</td><td>Uma regra só para "Solicitação de Empréstimo". A consulta deixa o motivo de fora por padrão e avisa quando ele entra.</td><td>Cenário C06.</td></tr>
                 <tr><td class="forte">Afirmar causa</td><td>Regra de separar fato de hipótese. O resumo já traz as correlações com a ressalva.</td><td>Cenário C07.</td></tr>

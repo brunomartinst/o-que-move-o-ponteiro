@@ -51,9 +51,9 @@
       estado.appendChild(el('span', { class: 'bola', 'aria-hidden': 'true' }));
       if (chave) {
         estado.appendChild(el('span', { text: 'Usando a chave informada (termina em …' + chave.slice(-4) + '). Ela fica só na memória desta aba.' }));
-        estado.appendChild(el('button', { class: 'botao texto', type: 'button', text: servidor ? 'Voltar para a chave do autor' : 'Esquecer a chave', on: { click: esquecerChave } }));
+        estado.appendChild(el('button', { class: 'botao texto', type: 'button', text: servidor ? 'Voltar para a chave do servidor' : 'Esquecer a chave', on: { click: esquecerChave } }));
       } else if (servidor) {
-        estado.appendChild(el('span', { text: 'Pronto para conversar. As respostas usam a chave do autor, que fica guardada no servidor.' }));
+        estado.appendChild(el('span', { text: 'Pronto para conversar.' }));
         estado.appendChild(el('button', { class: 'botao texto', type: 'button', text: painelChave.hidden ? 'Usar outra chave' : 'Fechar', on: { click: function () { painelChave.hidden = !painelChave.hidden; pintarEstado(); if (!painelChave.hidden) campoChave.focus(); } } }));
       } else {
         estado.appendChild(el('span', { text: 'Nesta cópia o servidor do assistente não está ligado. Informe uma chave da API para conversar.' }));
@@ -95,7 +95,7 @@
     function boasVindas() {
       limpar(lista);
       var b = el('div', { class: 'msg assistente' }, [el('div', { class: 'autor', text: conhecimento.nome })]);
-      b.appendChild(root.Markdown.renderizar('Oi, eu sou o **' + conhecimento.nome + '**. Ajudo a decidir onde melhorar o atendimento primeiro, usando só a base deste case (' + F.int(conhecimento.estatisticas.linhas) + ' linhas de motivo por aba). Quando faço uma conta, a consulta aparece aqui na conversa.\n\nEscolha uma das perguntas abaixo ou escreva a sua.'));
+      b.appendChild(root.Markdown.renderizar('Oi, eu sou o **' + conhecimento.nome + '**. Ajudo a decidir onde melhorar o atendimento primeiro, usando só a base deste case (' + F.int(conhecimento.estatisticas.linhas) + ' linhas, uma por motivo em cada aba). Quando faço uma conta, a consulta aparece aqui na conversa.\n\nEscolha uma das perguntas abaixo ou escreva a sua.'));
       lista.appendChild(b);
     }
     function novaBolhaAssistente() {

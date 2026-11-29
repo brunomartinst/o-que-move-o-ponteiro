@@ -236,7 +236,7 @@
    ],
    "verificacoes": [
     {
-     "nome": "Entendeu a quem \"a segunda\" se refere",
+     "nome": "Entendeu a que \"a segunda\" se refere",
      "passou": true
     },
     {
