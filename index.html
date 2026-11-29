@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tW2jjFRvpYs1QvKnJqQP95bvCJI1oNCMbLbA6YuypuA='; style-src 'sha256-cONVgtMvqxShxj+9PbS5Id7iXk0XidBRMPd3M2dNj2M='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tW2jjFRvpYs1QvKnJqQP95bvCJI1oNCMbLbA6YuypuA='; style-src 'sha256-FXmOHEoC2d3rTLyyDw9C5wwSajK+nIT5jA+tqBnrpcU='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -112,7 +112,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .capa-meta b { color: var(--tinta); }
 .capa-links { font-size: 0.9rem; margin-top: 4px; color: var(--tinta-3); }
 .capa-links a { font-weight: 600; }
-.trajeto.metodo { margin-bottom: 22px; }
+.trajeto.metodo { margin-bottom: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
 .cartao.destaque { border-left: 4px solid var(--serie-1); background: var(--lavagem); }
 .cartao.destaque ol { padding-left: 1.2rem; }
 .cabeca { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--fio); margin-bottom: 24px; }

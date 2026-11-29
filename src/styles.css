@@ -99,7 +99,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .capa-meta b { color: var(--tinta); }
 .capa-links { font-size: 0.9rem; margin-top: 4px; color: var(--tinta-3); }
 .capa-links a { font-weight: 600; }
-.trajeto.metodo { margin-bottom: 22px; }
+.trajeto.metodo { margin-bottom: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
 .cartao.destaque { border-left: 4px solid var(--serie-1); background: var(--lavagem); }
 .cartao.destaque ol { padding-left: 1.2rem; }
 .cabeca { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--fio); margin-bottom: 24px; }
