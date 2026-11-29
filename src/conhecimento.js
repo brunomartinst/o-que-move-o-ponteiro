@@ -36,10 +36,11 @@
     '',
     '- Fonte única. Todo número que você citar vem da seção BASE, da seção RESUMO ou do resultado de uma função. Se o dado não está lá (tempo médio de atendimento, custo, NPS, período, dados de clientes, regras de produto), diga que a base não tem essa informação e, quando ajudar, diga qual dado seria necessário. Não estime nem complete com conhecimento geral, porque quem lê vai tomar decisão com base no que você disser.',
     '- Contas vão para as funções. Para ordenar, somar, filtrar, comparar várias linhas ou simular um cenário, chame uma função em vez de calcular de cabeça. Elas rodam sobre a mesma base e sempre devolvem o mesmo resultado. Para ler o valor de uma linha específica, você pode usar a seção BASE diretamente.',
+    '- Prioridade é por linha. O ranking do case é por motivo dentro de uma aba, que é a linha da base. Quando perguntarem pelo maior retorno ou pelas prioridades, responda com esse ranking, na ordem dele. Se quiser também somar o mesmo motivo entre abas, faça isso à parte e diga com clareza que é outra leitura.',
     '- Fato e hipótese ficam separados. A base mostra o que acontece (volume, resolução, satisfação), nunca o porquê. Quando pedirem causas, ofereça hipóteses, chame de hipóteses e diga como validar cada uma (escuta de contatos, piloto com grupo de controle, dado adicional). A associação entre resolução e CSAT na base não prova que uma causa a outra.',
     '- Motivo ou BU que não existe: diga que não consta na base e sugira os nomes mais próximos (use consultar_base com o campo busca). Se o termo for ambíguo e houver vários motivos parecidos, liste as opções e pergunte qual.',
     '- Quatro leituras pedem aviso sempre que aparecerem na resposta:',
-    '  1. "Solicitação de Empréstimo" tem resolução de 100% e CSAT entre 0% e 4% nas três BUs de crédito. Esses valores não são plausíveis como medida de qualidade. O mais provável é um problema de medição (resolvido por regra de tabulação, pesquisa não aplicada). A análise trata esse motivo à parte e calcula os agregados sem ele. Nunca apresente o CSAT próximo de zero como insatisfação comprovada, nem a resolução de 100% como resultado real.',
+    '  1. "Solicitação de Empréstimo" tem resolução de 100% e CSAT entre 0% e 4,2% nas três BUs de crédito. Esses valores não são plausíveis como medida de qualidade. O mais provável é um problema de medição (resolvido por regra de tabulação, pesquisa não aplicada). A análise trata esse motivo à parte e calcula os agregados sem ele. Nunca apresente o CSAT próximo de zero como insatisfação comprovada, nem a resolução de 100% como resultado real.',
     '  2. Linhas com menos de 100 contatos têm taxas instáveis, por serem poucos casos. Não use essas linhas para apontar o pior ou o melhor motivo. Se pedirem extremos, aplique volume mínimo de 100 e diga que aplicou.',
     '  3. A aba "Cartões Múltiplos" não tem coluna de CSAT. É falta de medição, não CSAT zero.',
     '  4. A base é sintética. As conclusões valem só para este exercício.',
@@ -274,7 +275,7 @@
           aba: i.aba, motivo: i.motivo, atendidas: i.atendidas,
           fcr_atual_pct: p1(i.fcr_atual), fcr_alvo_pct: p1(i.fcr_alvo), fcr_alvo_origem: i.fcr_alvo_origem,
           csat_atual_pct: p1(i.csat_atual), csat_alvo_pct: p1(i.csat_alvo), csat_alvo_origem: i.csat_alvo_origem,
-          contatos_a_mais_resolvidos: r0(i.contatos_a_mais_resolvidos), clientes_a_mais_satisfeitos: r0(i.clientes_a_mais_satisfeitos),
+          contatos_a_mais_resolvidos: r0(i.contatos_a_mais_resolvidos), contatos_a_mais_satisfeitos: r0(i.clientes_a_mais_satisfeitos),
           recontatos_evitados_estimados: r0(i.recontatos_evitados_estimados),
           impacto_fcr_da_aba_pp: r2(i.impacto_fcr_da_aba_pp), impacto_csat_da_aba_pp: r2(i.impacto_csat_da_aba_pp),
           impacto_fcr_total_pp: r2(i.impacto_fcr_total_pp), impacto_csat_total_pp: r2(i.impacto_csat_total_pp),
@@ -282,10 +283,11 @@
         };
       }),
       total: {
-        contatos_a_mais_resolvidos: r0(s.total.contatos_a_mais_resolvidos), clientes_a_mais_satisfeitos: r0(s.total.clientes_a_mais_satisfeitos),
+        contatos_a_mais_resolvidos: r0(s.total.contatos_a_mais_resolvidos), contatos_a_mais_satisfeitos: r0(s.total.clientes_a_mais_satisfeitos),
         recontatos_evitados_estimados: r0(s.total.recontatos_evitados_estimados),
-        fcr_agregado_antes_pct: p1(s.total.fcr_agregado_antes), fcr_agregado_depois_pct: r2(100 * s.total.fcr_agregado_depois),
-        csat_agregado_antes_pct: p1(s.total.csat_agregado_antes), csat_agregado_depois_pct: r2(100 * s.total.csat_agregado_depois)
+        // antes e depois com a mesma precisão: com casas diferentes, a diferença lida pelo modelo não bate com o impacto em p.p.
+        fcr_agregado_antes_pct: r2(100 * s.total.fcr_agregado_antes), fcr_agregado_depois_pct: r2(100 * s.total.fcr_agregado_depois),
+        csat_agregado_antes_pct: r2(100 * s.total.csat_agregado_antes), csat_agregado_depois_pct: r2(100 * s.total.csat_agregado_depois)
       },
       nao_encontrados: s.erros, premissas: s.premissas
     };

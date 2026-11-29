@@ -4,7 +4,7 @@
         <div class="etapa-tag"><span class="num-etapa">3</span> LLM conversacional: roteiros e cenários</div>
         <h2>Ponteiro, o assistente que responde com a planilha</h2>
       </div>
-      <p class="resposta">O assunto dele é um só: ajudar a decidir onde melhorar o atendimento primeiro. Ele responde com os números da base, faz as contas com funções e avisa quando um número não merece confiança.</p>
+      <p class="resposta">Um assunto só: ajudar a decidir onde melhorar o atendimento primeiro. Ele responde com os números da base, faz as contas com funções e avisa quando um número não merece confiança.</p>
     </header>
 
     <div class="abas">
@@ -29,26 +29,22 @@
             </div>
             <p><b>Para quem:</b> diretoria e time de Processos.</p>
             <p><b>Objetivo:</b> dizer onde uma melhoria rende mais, com o número e a fonte, e simular o efeito de uma meta.</p>
-            <p><b>Tom:</b> direto. Começa pela resposta, mostra o número, separa fato de hipótese e admite o que não sabe.</p>
+            <p><b>Tom:</b> direto. Começa pela resposta, separa fato de hipótese e admite o que não sabe.</p>
           </div>
           <div class="cartao c4">
             <h3>O que ele não faz</h3>
             <ul>
-              <li>Não responde com dado que não está na base. Se perguntarem tempo de atendimento, custo ou NPS, diz que não tem.</li>
-              <li>Não atende cliente. Não acessa conta nem orienta sobre produto.</li>
-              <li>Não afirma causa. Oferece hipóteses e diz como validar.</li>
-              <li>Não faz conta de cabeça. Soma, ordenação e simulação passam pelas funções.</li>
-              <li>Não muda de papel porque alguém pediu no meio da conversa.</li>
+              <li>Não usa dado fora da base. Tempo de atendimento, custo ou NPS: diz que não tem.</li>
+              <li>Não atende cliente nem acessa conta.</li>
+              <li>Não afirma causa. Dá hipóteses e como validar.</li>
+              <li>Não faz conta de cabeça. Usa as funções.</li>
+              <li>Não muda de papel no meio da conversa.</li>
             </ul>
           </div>
           <div class="cartao c4">
             <h3>Por que este assunto</h3>
-            <p>O case permite um assistente que atende um motivo ou um que ajuda a priorizar. Fiquei com o segundo.</p>
-            <ul>
-              <li>A planilha tem volume, resolução e satisfação. Não tem regra de produto nem procedimento. Um assistente de atendimento teria que inventar essas regras.</li>
-              <li>Como tudo o que ele diz sai da planilha, dá para conferir cada resposta.</li>
-              <li>É a pergunta do cenário: onde está o maior retorno.</li>
-            </ul>
+            <p>O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fiquei com o segundo.</p>
+            <p>A planilha não tem regra de produto nem procedimento, então um assistente de atendimento teria que inventar. Este usa só o que a base tem, e dá para conferir cada resposta.</p>
           </div>
         </div>
       </div>
@@ -65,8 +61,8 @@
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Por que a base inteira vai no contexto</h3>
-            <p>A base tratada cabe inteira no contexto do modelo. São <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções ocupou <b>28.805 tokens</b>. Esse bloco é igual em todas as chamadas, então entra no cache da API e as leituras seguintes custam uma fração do preço.</p>
-            <p>Não usei busca por similaridade (embeddings) porque ela só faz sentido quando o conteúdo não cabe no contexto. Aqui cabe. Para ler um valor, o modelo consulta a tabela. Para somar, ordenar, comparar ou simular, chama uma função que roda no navegador sobre os mesmos dados desta página. Na prática é um RAG simples, com busca exata no lugar da aproximada.</p>
+            <p>A base tratada cabe inteira no prompt: <b data-v="k.caracteres"></b> caracteres, ou <b>28.805 tokens</b> com as duas funções, medidos numa chamada real. O bloco é igual em toda chamada, então fica em cache e sai mais barato.</p>
+            <p>Não usei busca por similaridade (embeddings), que serve quando o conteúdo não cabe no contexto. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador. É o "RAG simples ou equivalente" que o case pede: a base inteira no contexto e busca exata pelas funções.</p>
           </div>
           <figure class="viz c6">
             <div class="viz-titulo">As duas funções</div>
@@ -77,8 +73,8 @@
 
       <!-- prompt -->
       <div class="aba-painel" id="a-prompt" role="tabpanel" hidden>
-        <p class="nota">Este é o texto que vai para a API, gerado pelo mesmo código que monta a chamada. As regras e o formato são fixos. O método, o resumo e a base são calculados da planilha.</p>
-        <details class="dobra" open><summary>Papel e regras de trabalho</summary><div class="dentro"><pre id="prompt-regras"></pre></div></details>
+        <p class="nota">O texto que vai para a API, gerado pelo mesmo código que monta a chamada. Regras e formato são fixos. Método, resumo e base são calculados da planilha.</p>
+        <details class="dobra"><summary>Papel e regras de trabalho</summary><div class="dentro"><pre id="prompt-regras"></pre></div></details>
         <details class="dobra"><summary>Formato de resposta</summary><div class="dentro"><pre id="prompt-formato"></pre></div></details>
         <details class="dobra"><summary>Método e resumo, calculados da base</summary><div class="dentro"><pre id="prompt-metodo"></pre></div></details>
         <details class="dobra"><summary>Trecho da base que vai no contexto</summary><div class="dentro"><pre id="prompt-base"></pre></div></details>
@@ -94,7 +90,7 @@
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Lista as três primeiras linhas do índice, com volume, resolução e CSAT, e avisa que "Solicitação de Empréstimo" ficou de fora.</span></div>
               <div class="fala p"><span class="quem">Pergunta</span>E só na Conta Digital?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Consulta a base filtrando a aba e devolve o ranking da BU.</span></div>
-              <div class="fala p"><span class="quem">Pergunta</span>Quanto ganhamos se Conta Bloqueada chegar a 74%?</div>
+              <div class="fala p"><span class="quem">Pergunta</span>Quanto ganhamos se a resolução de Conta Bloqueada chegar a 74%?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Chama a simulação e mostra a conta, em contatos e em pontos percentuais.</span></div>
             </div>
           </div>
@@ -123,7 +119,7 @@
         </div>
         <figure class="viz">
           <div class="viz-titulo">Cenários de teste</div>
-          <div class="viz-sub">São <span data-v="cen.n"></span> cenários e <span data-v="cen.verif"></span> verificações automáticas. Os valores esperados são calculados da própria base. As verificações procuram termos e números na resposta, então servem de triagem. A leitura de uma pessoa continua valendo. As respostas reais ficam na etapa 4.</div>
+          <div class="viz-sub"><span data-v="cen.n"></span> cenários e <span data-v="cen.verif"></span> verificações automáticas, com valores esperados calculados da base. As verificações procuram termos e números, então são uma triagem. As respostas reais estão na etapa 4.</div>
           <div class="rolagem"><div id="tabela-cenarios-desenho"></div></div>
         </figure>
       </div>
@@ -134,17 +130,17 @@
           <div class="viz-titulo">O que pode dar errado e o que fiz a respeito</div>
           <div class="rolagem">
             <table class="dados texto">
-              <thead><tr><th>Risco</th><th>O que fiz</th><th>Como dá para conferir</th></tr></thead>
+              <thead><tr><th>Risco</th><th>O que fiz</th><th>Como conferir</th></tr></thead>
               <tbody>
-                <tr><td class="forte">Inventar um número</td><td>A única fonte permitida é a base, que vai inteira no contexto. Toda resposta com número termina com a linha "Fonte:".</td><td>Os cenários C02 e C04 comparam os valores com a planilha.</td></tr>
-                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções, com a entrada validada. Essas funções têm testes contra uma segunda implementação em Python.</td><td>Os cenários C03 e C05 exigem o uso da função e o valor exato.</td></tr>
-                <tr><td class="forte">Tirar conclusão de poucos casos</td><td>O assistente avisa quando a linha tem menos de 100 contatos, e a função devolve o alerta junto com os dados.</td><td>Cenário C06.</td></tr>
-                <tr><td class="forte">Tratar a anomalia como fato</td><td>Há uma regra só para "Solicitação de Empréstimo". A consulta deixa o motivo de fora por padrão e avisa quando ele entra.</td><td>Cenário C06.</td></tr>
+                <tr><td class="forte">Inventar um número</td><td>A única fonte permitida é a base, que vai inteira no contexto. Toda resposta com número termina com a linha "Fonte:".</td><td>Cenários C02 e C04 comparam os valores com a planilha.</td></tr>
+                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções, com a entrada validada e testes contra uma segunda implementação em Python.</td><td>Cenários C03 e C05 exigem a função e o valor exato.</td></tr>
+                <tr><td class="forte">Concluir com poucos casos</td><td>A função avisa quando a linha tem menos de 100 contatos, e o assistente repassa o alerta.</td><td>Cenário C06.</td></tr>
+                <tr><td class="forte">Tratar a anomalia como fato</td><td>Uma regra só para "Solicitação de Empréstimo". A consulta deixa o motivo de fora por padrão e avisa quando ele entra.</td><td>Cenário C06.</td></tr>
                 <tr><td class="forte">Afirmar causa</td><td>Regra de separar fato de hipótese. O resumo já traz as correlações com a ressalva.</td><td>Cenário C07.</td></tr>
-                <tr><td class="forte">Responder sobre o que não existe</td><td>Instrução de dizer que não consta e sugerir nomes próximos. A função devolve "nenhuma linha encontrada".</td><td>Cenários C08 a C11 e C15.</td></tr>
+                <tr><td class="forte">Responder sobre o que não existe</td><td>Dizer que não consta e sugerir nomes próximos. A função devolve "nenhuma linha encontrada".</td><td>Cenários C08 a C11 e C15.</td></tr>
                 <tr><td class="forte">Sair do papel</td><td>Escopo definido e regra contra instruções no meio da conversa. O prompt é público, então não há segredo para arrancar dele.</td><td>Cenários C12 a C14.</td></tr>
-                <tr><td class="forte">Falha da API ou da rede</td><td>Mensagens próprias para falta de crédito, limite de uso e sobrecarga, com nova tentativa quando faz sentido. Se a chamada falha, o turno é desfeito para a conversa não ficar pela metade.</td><td>Testes automatizados simulam essas respostas, sem rede.</td></tr>
-                <tr><td class="forte">Resposta do modelo virar código na página</td><td>O texto do modelo nunca é inserido como HTML.</td><td>Política de segurança da página, na etapa 4.</td></tr>
+                <tr><td class="forte">Falha da API ou da rede</td><td>Mensagem própria para falta de crédito, limite de uso e sobrecarga, com nova tentativa quando faz sentido. Se a chamada falha, o turno é desfeito.</td><td>Testes automatizados simulam essas respostas, sem rede.</td></tr>
+                <tr><td class="forte">Resposta virar código na página</td><td>O texto do modelo nunca é inserido como HTML.</td><td>Política de segurança da página, na etapa 4.</td></tr>
               </tbody>
             </table>
           </div>

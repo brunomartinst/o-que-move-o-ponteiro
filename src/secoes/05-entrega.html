@@ -4,36 +4,36 @@
         <div class="etapa-tag"><span class="num-etapa">5</span> Artefato, hospedagem e organização</div>
         <h2>Como está entregue e o plano de 90 dias</h2>
       </div>
-      <p class="resposta">Tudo o que está nas outras etapas cabe em um único arquivo HTML, sem biblioteca externa. O código-fonte e os testes acompanham o artefato.</p>
+      <p class="resposta">Tudo o que está nas outras etapas cabe em um único arquivo HTML, sem biblioteca externa. O código-fonte, os testes e o Kanban estão no repositório público.</p>
     </header>
 
     <div class="grade esticar">
-      <div class="cartao c4">
-        <h3>O artefato</h3>
-        <ul>
-          <li>Um arquivo, o <code>index.html</code>, com dados, análise, gráficos, fluxos e assistente.</li>
-          <li>Nenhuma biblioteca, fonte ou imagem vem de fora.</li>
-          <li>Os números do texto, dos gráficos e do assistente saem do mesmo módulo de análise.</li>
-          <li>Funciona em tema claro e escuro e em tela pequena.</li>
-        </ul>
-      </div>
-      <div class="cartao c4">
-        <h3>O repositório</h3>
-        <ul>
-          <li><code>dados/</code> é onde entra a planilha do case. O arquivo original não é republicado.</li>
-          <li><code>scripts/</code> tem a leitura da planilha e a análise exploratória.</li>
-          <li><code>src/</code> tem os módulos do artefato.</li>
-          <li><code>servidor/</code> tem a função que guarda a chave da API.</li>
-          <li><code>testes/</code> tem os testes automatizados.</li>
-        </ul>
-      </div>
       <div class="cartao c4">
         <h3>Onde está publicado</h3>
         <div id="links-entrega"></div>
         <p class="pequeno mudo" id="texto-hospedagem"></p>
       </div>
+      <div class="cartao c4">
+        <h3>O artefato</h3>
+        <ul>
+          <li>Um arquivo, o <code>index.html</code>, com dados, análise, gráficos, fluxos e assistente.</li>
+          <li>Nenhuma biblioteca, fonte ou imagem vem de fora.</li>
+          <li>Os números da análise vêm de um só módulo, usado pelo texto, pelos gráficos e pelo assistente.</li>
+          <li>Funciona em tema claro e escuro e no celular.</li>
+        </ul>
+      </div>
+      <div class="cartao c4">
+        <h3>O repositório</h3>
+        <ul>
+          <li><code>src/</code>: os módulos do artefato.</li>
+          <li><code>servidor/</code>: a função que guarda a chave da API.</li>
+          <li><code>testes/</code>: os testes automatizados.</li>
+          <li><code>scripts/</code>: leitura da planilha e análise exploratória.</li>
+          <li><code>dados/</code>: onde entra a planilha do case, que não é republicada.</li>
+        </ul>
+      </div>
     </div>
-    <p class="nota">A página é estática: HTML, CSS e JavaScript padrão, versionados com Git e sob licença MIT. O mesmo arquivo roda em qualquer servidor estático, como GitHub Pages, Codeberg Pages, nginx ou Caddy, ou direto do disco. A única parte que roda fora dela é a função que guarda a chave. Ela usa só APIs padrão da web e foi escrita para o Cloudflare Workers, cujo runtime (workerd) também é de código aberto.</p>
+    <p class="nota">A página é HTML, CSS e JavaScript padrão, versionada com Git. Roda em qualquer servidor estático, como GitHub Pages, Codeberg Pages, nginx ou Caddy, ou direto do disco. Só a função que guarda a chave roda fora dela. Ela usa APIs padrão da web e está no Cloudflare Workers, cujo runtime (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
     <div class="grade esticar">
@@ -41,9 +41,9 @@
         <div class="dias">Dias 1 a 15</div>
         <h3>Validar</h3>
         <ul>
-          <li>Conferir o registro e a medição de "Solicitação de Empréstimo".</li>
+          <li>Conferir a medição de "Solicitação de Empréstimo".</li>
           <li>Acompanhar o atendimento e ouvir 50 contatos de Cópia de Contrato.</li>
-          <li>Medir a linha de base de quem volta a ligar em 7 dias.</li>
+          <li>Medir quantos voltam a ligar em 7 dias.</li>
         </ul>
         <div class="marco">Marco: dúvida da medição resolvida e AS IS confirmado.</div>
       </div>
@@ -51,7 +51,7 @@
         <div class="dias">Dias 16 a 45</div>
         <h3>Construir o piloto</h3>
         <ul>
-          <li>Leitura do repositório de contratos por CPF.</li>
+          <li>Busca de contratos por CPF.</li>
           <li>Fluxo do assistente, resumo do contrato e apoio ao atendente.</li>
           <li>Revisão de segurança, sigilo e LGPD.</li>
         </ul>
@@ -62,7 +62,7 @@
         <h3>Pilotar com grupo de controle</h3>
         <ul>
           <li>Crédito Pessoal, para parte dos clientes.</li>
-          <li>Acompanhamento semanal de resolução, CSAT e pedidos resolvidos sem atendente.</li>
+          <li>Resolução, CSAT e pedidos sem atendente, toda semana.</li>
           <li>Ajustes de fluxo e de prompt a cada semana.</li>
         </ul>
         <div class="marco">Marco: ganho medido contra o grupo de controle.</div>
@@ -79,9 +79,9 @@
       </div>
     </div>
 
-    <h2 class="titulo-bloco">Estimativa de ganho do piloto</h2>
+    <h2 class="titulo-bloco">Estimativa de ganho da jornada</h2>
     <figure class="viz">
-      <div class="viz-sub">Cópia de Contrato nas <span data-v="copia.abas"></span> abas, por período da base. As duas premissas estão em cada linha, e os controles da etapa 2 permitem testar outras.</div>
+      <div class="viz-sub">Cópia de Contrato nas <span data-v="copia.abas"></span> abas, por período da base, e na última linha só o piloto, que roda em Crédito Pessoal. As premissas estão em cada linha, e os controles da etapa 2 testam outras.</div>
       <div class="rolagem"><div id="tabela-estimativa"></div></div>
     </figure>
 

@@ -12,9 +12,9 @@ A base de dados é sintética e veio com o case. Os números mostram o método e
 
 A planilha tem 818.430 contatos. São 549 linhas, que viram 546 depois de juntar três duplicadas.
 
-1. Um motivo sozinho distorce os indicadores. "Solicitação de Empréstimo" tem 312.757 contatos (38% da base), resolução de 100% e CSAT entre 0% e 4% nas três BUs de crédito. Com ele, a base mostra 83,2% de resolução e 51,0% de CSAT. Sem ele, 72,9% e 82,9%. Isso tem cara de regra de registro, então a primeira ação é conferir a medição. O resto da análise deixa esse motivo de fora.
-2. Volume sozinho não serve para priorizar. Criei um índice que multiplica o volume pela distância até a meta, e a meta é o nível que a própria BU já atinge em um de cada quatro motivos (percentil 75). Dez linhas concentram 35% da oportunidade. A primeira é Cópia de Contrato em Crédito Pessoal. A Conta Digital tem 22% do volume de serviço e 28% da oportunidade.
-3. O tipo de demanda indica a solução. Metade dos contatos de serviço é pedido de informação, de documento ou transação simples, onde cabe autoatendimento com IA. As falhas (erro de aplicativo, bloqueio, débito indevido) são 19% do volume e 32% da oportunidade, e ali o ganho vem de corrigir a causa.
+1. Um motivo sozinho distorce os indicadores. "Solicitação de Empréstimo" tem 312.757 contatos (38% da base), resolução de 100% e CSAT entre 0% e 4,2% nas três BUs de crédito. Com ele, a base mostra 83,2% de resolução e 51,0% de CSAT. Sem ele, 72,9% e 82,9%. Isso tem cara de regra de registro, e não de resultado. Se ele entrasse no ranking, as três linhas dele ficariam com os três primeiros lugares e 45% de toda a oportunidade, só por causa do CSAT quase zero. Por isso a primeira ação é conferir a medição, e o ranking de melhorias usa os outros 505.673 contatos.
+2. Volume sozinho não serve para priorizar. Criei um índice que multiplica o volume pela distância até a meta, e a meta é o nível que a própria BU já atinge em um de cada quatro motivos (percentil 75). Dez linhas concentram 34,5% da oportunidade. A primeira é Cópia de Contrato em Crédito Pessoal. A Conta Digital tem 22% do volume de serviço e 28% da oportunidade.
+3. O tipo de demanda indica a solução. Metade dos contatos de serviço é pedido de informação, de documento ou transação simples, onde o autoatendimento com IA pode entrar. As falhas (erro de aplicativo, bloqueio, débito indevido) são 19% do volume e 32% da oportunidade, e ali o ganho vem de corrigir a causa.
 
 Recalculei o ranking em 60 cenários, mudando os pesos, a meta e a forma de calcular a meta. Conta Bloqueada ficou entre as dez primeiras nos 60. Cópia de Contrato e Erro App, em 58.
 
@@ -56,7 +56,7 @@ A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o
 
 A página é estática e não tem como guardar segredo. A chave fica em uma função pequena no Cloudflare Workers, cadastrada como variável secreta. Ela não está no repositório nem no HTML. Quem abre a página conversa com o assistente sem precisar de conta na Anthropic.
 
-O navegador manda só a conversa. O prompt, as funções, o modelo e o tamanho da resposta são fixados no servidor, então o endereço só serve para falar com este assistente. A função também confere de onde veio o pedido, valida o formato da conversa e limita o número de perguntas por minuto. Na conta da Anthropic, a chave tem limite de gasto.
+O navegador manda só a conversa. O prompt, as funções, o modelo e o tamanho da resposta são fixados no servidor, então o endereço só serve para falar com este assistente. A função também valida o formato da conversa e limita as perguntas a 30 por minuto por endereço e 120 no total. Ela confere a origem do pedido, mas isso só barra outros sites no navegador. Quem segura o custo são esses limites e o teto de gasto da conta na Anthropic. A origem `null` fica liberada para o arquivo aberto direto do disco também conversar com o assistente.
 
 Quem preferir pode informar a própria chave no painel do chat. Nesse caso a chamada sai direto do navegador, e a chave fica só na memória da aba.
 
@@ -80,6 +80,7 @@ O primeiro comando gera o `index.html` a partir de `src/`. O segundo roda os 38 
 As linhas da planilha já estão em `src/dados.js`. O arquivo original é material do case e não está no repositório. Para refazer os dados, coloque a planilha em `dados/` e rode, com Python 3 e só a biblioteca padrão:
 
 ```bash
+mkdir saida
 python scripts/ler_xlsx.py dados/Base_de_dados_SINTETICA.xlsx saida/bruto.json
 python scripts/consolidar.py saida/bruto.json saida/linhas.json
 python scripts/gerar_dados_js.py saida/linhas.json src/dados.js
@@ -102,7 +103,7 @@ A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o ass
 
 | Arquivo | O que confere |
 |---|---|
-| `testes/analise.test.js` | A análise em JavaScript, usada no artefato, contra uma segunda implementação em Python: totais, metas, ranking, estabilidade, correlações e funções do assistente |
+| `testes/analise.test.js` | A análise em JavaScript, usada no artefato, contra uma segunda implementação em Python (totais, metas, ranking, estabilidade e correlações), além das funções do assistente |
 | `testes/api.test.js` | O cliente da API sem rede e sem chave: streaming, chamadas de função, histórico, erros, recusa e cancelamento |
 | `testes/assistente.test.js` | O prompt, o esquema e a validação das funções, e se as verificações dos cenários separam resposta boa de ruim |
 | `testes/servidor.test.js` | A função de servidor: origem permitida, chave ausente, limite por minuto, validação da conversa e repasse do streaming |
@@ -115,9 +116,9 @@ Para registrar uma execução com a API de verdade:
 
 1. Abra a etapa 4 e clique em "Rodar os cenários agora".
 2. Clique em "Baixar resultados (JSON)".
-3. Cole o conteúdo no lugar de `null` em `src/resultados.js` e rode `npm run build`.
+3. Troque o objeto que vem depois de `var RESULTADOS =` em `src/resultados.js` pelo conteúdo baixado e rode `npm run build`.
 
-Enquanto esse arquivo estiver com `null`, o artefato avisa que não há execução registrada. Nenhum resultado é inventado.
+Se esse arquivo estiver com `null`, o artefato avisa que não há execução registrada. Nenhum resultado é inventado.
 
 ## Estrutura
 
@@ -156,7 +157,3 @@ testes/               testes automatizados
 Usei o Claude Code, da Anthropic, para ler a planilha, escrever os scripts de análise e os testes e montar o artefato. As escolhas são minhas: o critério de priorização, a leitura sobre "Solicitação de Empréstimo", a jornada e as premissas.
 
 Tomei três cuidados. A análise tem duas implementações independentes, em Python e em JavaScript, comparadas por teste. O que é hipótese está marcado como hipótese. E os resultados dos testes do assistente só entram no artefato quando vêm de uma execução real com a API.
-
-## Licença
-
-MIT. Veja [LICENSE](LICENSE).

@@ -4,7 +4,7 @@
         <div class="etapa-tag"><span class="num-etapa">2</span> Fluxos AS IS × TO BE</div>
         <h2>Cópia de Contrato: da ligação com fila à entrega na conversa</h2>
       </div>
-      <p class="resposta">Escolhi esta jornada pelo ranking da etapa 1. O fluxo de hoje é uma hipótese minha, que eu confirmaria em campo antes de mudar qualquer coisa. O fluxo proposto mostra onde a IA entra e quanto dá para ganhar.</p>
+      <p class="resposta">Escolhi esta jornada pelo ranking. Hoje o pedido passa por URA, fila e envio manual. No proposto, o contrato chega na conversa, e o atendente só entra nas exceções.</p>
     </header>
 
     <div class="abas">
@@ -22,35 +22,35 @@
           <div class="cartao c6">
             <h3>Por que esta jornada</h3>
             <ul>
-              <li>É a primeira linha do índice, com <span data-v="ex.indice"></span> de toda a oportunidade, e ficou entre as 10 primeiras em <span data-v="est.copia"></span> dos <span data-v="est.cenarios"></span> cenários.</li>
-              <li>Aparece em <span data-v="copia.abas"></span> abas, com <span data-v="copia.v"></span> contatos e resolução de <span data-v="copia.fcrMin"></span> a <span data-v="copia.fcrMax"></span>. Uma solução serve a várias BUs.</li>
-              <li>É pedido de documento. Não depende de mudar política nem de decisão de crédito, só de achar o arquivo e entregar.</li>
-              <li>O que for construído aqui serve para os outros pedidos de informação e documento, que somam <span data-v="nat.inf.v"></span> contatos.</li>
+              <li>Primeira linha do ranking (<span data-v="ex.indice"></span> da oportunidade) e entre as 10 primeiras em <span data-v="est.copia"></span> de <span data-v="est.cenarios"></span> cenários.</li>
+              <li>Aparece em <span data-v="copia.abas"></span> abas, com <span data-v="copia.v"></span> contatos: uma solução, várias BUs.</li>
+              <li>Pedido de documento: não depende de política nem de regra de crédito.</li>
+              <li>Serve de base para os outros pedidos de informação e documento (<span data-v="nat.infOutros.v"></span> contatos).</li>
             </ul>
           </div>
           <div class="cartao c6">
             <h3>Por que não as outras, por enquanto</h3>
             <ul>
-              <li>"Solicitação de Empréstimo" tem o maior volume, mas os indicadores não são confiáveis. Antes de redesenhar eu validaria a medição.</li>
-              <li>Conta Bloqueada é a maior dor por contato, mas a solução passa por regras de prevenção a fraude que a base não mostra. Fica para a segunda onda, com a área responsável.</li>
-              <li>Erro App e Pix precisam primeiro de diagnóstico, para saber qual erro e qual tipo de problema. Só depois dá para desenhar fluxo.</li>
+              <li><b>Solicitação de Empréstimo:</b> medição a conferir.</li>
+              <li><b>Conta Bloqueada:</b> depende de regras antifraude que a base não mostra. Fica para a segunda onda.</li>
+              <li><b>Erro App e Pix:</b> antes é preciso saber qual erro e qual problema.</li>
             </ul>
           </div>
         </div>
-        <p class="aviso">O fluxo atual é uma hipótese. A base me dá o resultado (em Crédito Pessoal, <span data-v="ex.fcr"></span> dos pedidos se resolvem no primeiro contato), mas não o processo. Desenhei o AS IS como um pedido de documento costuma correr em um contact center. Antes de mudar qualquer coisa, eu acompanharia o atendimento por dois dias e ouviria 50 contatos.</p>
+        <p class="aviso">O fluxo atual é hipótese. A base mostra o resultado (<span data-v="ex.fcr"></span> resolvem no primeiro contato em Crédito Pessoal), e não o processo. Eu confirmaria em campo antes de mudar.</p>
       </div>
 
       <!-- AS IS -->
       <div class="aba-painel" id="j-asis" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">AS IS: o pedido pelo canal de voz</div>
-          <div class="viz-sub">Notação BPMN simplificada. Os números em vermelho marcam os atritos da tabela abaixo. O desenho é uma hipótese de processo.</div>
+          <div class="viz-sub">BPMN simplificado. Os números em vermelho são os atritos da tabela abaixo.</div>
           <div class="bpmn-rolagem" id="bpmn-asis" tabindex="0" aria-label="Diagrama AS IS, rolável na horizontal"></div>
           <div class="bpmn-legenda" id="legenda-asis"></div>
         </figure>
         <figure class="viz">
           <div class="viz-titulo">Atritos do fluxo atual</div>
-          <div class="viz-sub">Quem sente cada atrito, que tipo de desperdício é na leitura Lean e como o fluxo proposto responde.</div>
+          <div class="viz-sub">Quem sente, o desperdício na leitura Lean e a resposta do fluxo proposto.</div>
           <div class="rolagem"><div id="tabela-atritos"></div></div>
         </figure>
       </div>
@@ -73,9 +73,9 @@
             <ul id="lista-eliminadas"></ul>
             <h3>O que não muda</h3>
             <ul>
-              <li>O documento só é entregue depois de autenticação forte. Contrato é protegido por sigilo bancário e pela LGPD.</li>
+              <li>Contrato só depois de autenticação forte, por sigilo bancário e LGPD.</li>
               <li>Sempre existe saída para uma pessoa.</li>
-              <li>O PDF oficial é a fonte. O resumo da IA acompanha, não substitui.</li>
+              <li>O PDF oficial vale. O resumo da IA só acompanha.</li>
             </ul>
           </div>
         </div>
@@ -85,7 +85,7 @@
       <div class="aba-painel" id="j-ganho" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">Quanto dá para ganhar</div>
-          <div class="viz-sub">São três efeitos, cada um ligado a um indicador da planilha. Os dois primeiros saem da distância até a meta. O terceiro depende de quantos pedidos passam a ser resolvidos sem atendente, que é uma premissa minha e pode ser ajustada aqui.</div>
+          <div class="viz-sub">Três efeitos ligados aos indicadores da planilha. Os dois primeiros saem da distância até a meta. O terceiro é premissa minha e dá para ajustar.</div>
           <div class="controles" id="controles-ganho">
             <label class="controle">Quanto da distância até a meta é capturado <output id="saida-captura"></output>
               <input type="range" id="ctl-captura" min="0" max="100" step="10" value="50">
@@ -99,17 +99,17 @@
           </div>
           <div class="kpis" id="kpis-ganho"></div>
           <div class="conta" id="conta-ganho"></div>
-          <div class="viz-rodape">Comecei com 50% e 40% por prudência. São premissas, e o piloto serve para trocá-las por medição.</div>
+          <div class="viz-rodape">Comecei com 50% e 40% por prudência. O piloto serve para trocar essas premissas por medição.</div>
         </figure>
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Piloto antes de escalar</h3>
             <ol>
-              <li>Começar por Crédito Pessoal, que tem o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
-              <li>Na primeira versão, só contratos já digitalizados. O resto segue o pedido automático com aviso.</li>
-              <li>Usar grupo de controle, com parte dos clientes no fluxo novo e parte no atual, no mesmo período.</li>
-              <li>Medir o que a base não mede hoje: quem voltou a ligar em 7 dias, CSAT ao fim da conversa e quantos resolveram sem atendente.</li>
-              <li>Combinar antes o critério para avançar. Levar às outras abas se a resolução chegar a <span data-v="ex.metaFcr"></span> sem queda de CSAT.</li>
+              <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
+              <li>Só contratos já digitalizados. O resto vai para o pedido automático.</li>
+              <li>Grupo de controle: parte dos clientes no fluxo novo, parte no atual.</li>
+              <li>Medir o que a base não mede: quem volta a ligar em 7 dias e quantos resolvem sem atendente.</li>
+              <li>Critério para escalar, combinado antes: pelo menos <span data-v="piloto.pp"></span> pontos de resolução a mais que o grupo de controle, sem queda de CSAT. É o ganho do cenário base.</li>
             </ol>
           </div>
           <div class="cartao c6">
@@ -123,7 +123,7 @@
       <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">O que viria depois de Cópia de Contrato</div>
-          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. O tipo de demanda define a alavanca. Os ganhos são os da meta P75, por período da base.</div>
+          <div class="viz-sub">A mesma lógica nas linhas seguintes do ranking. O tipo de demanda define a alavanca.</div>
           <div class="rolagem"><div id="tabela-proximas"></div></div>
         </figure>
       </div>

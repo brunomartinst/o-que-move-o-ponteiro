@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-scmA88YFkigDO4i4evZyEFTwa19h5gZ93CyI+7o6/Ug='; style-src 'sha256-Q+nQgBQ0VUge7Lum5iC2KKcslC81ird6R8Ah30/65HM='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zyPmd/ypNcXkeVzgh3PE9OX/ascYGJsD2LE/UPY6C98='; style-src 'sha256-cONVgtMvqxShxj+9PbS5Id7iXk0XidBRMPd3M2dNj2M='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -110,6 +110,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .linha-fina { font-size: 1.2rem; color: var(--tinta-2); margin-top: 16px; line-height: 1.45; }
 .capa-meta { font-size: 0.9rem; color: var(--tinta-2); margin-top: 14px; }
 .capa-meta b { color: var(--tinta); }
+.capa-links { font-size: 0.9rem; margin-top: 4px; color: var(--tinta-3); }
+.capa-links a { font-weight: 600; }
+.trajeto.metodo { margin-bottom: 22px; }
+.cartao.destaque { border-left: 4px solid var(--serie-1); background: var(--lavagem); }
+.cartao.destaque ol { padding-left: 1.2rem; }
 .cabeca { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--fio); margin-bottom: 24px; }
 .etapa-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tinta-2); font-weight: 650; margin-bottom: 12px; }
 .num-etapa { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--tinta); color: var(--pagina); font-size: 0.82rem; letter-spacing: 0; }
@@ -416,8 +421,9 @@ svg.bpmn { display: block; margin: 0 auto; }
     <div class="capa">
       <div class="sobretitulo">Case técnico · Especialista em Excelência Operacional e IA</div>
       <h1>O que move o ponteiro do atendimento</h1>
-      <p class="linha-fina">Analisei os <b data-v="tot.v"></b> contatos da base, redesenhei a jornada que mais rende e montei um assistente de IA que responde perguntas de priorização usando só essa planilha.</p>
+      <p class="linha-fina">Analisei os <b data-v="tot.v"></b> contatos da base, redesenhei a jornada que mais rende e coloquei no ar um assistente de IA que responde com os números da planilha.</p>
       <p class="capa-meta">Por <b data-v="autor"></b></p>
+      <p class="capa-links" id="links-capa" hidden></p>
     </div>
 
     <div class="kpis" id="kpis-capa"></div>
@@ -426,24 +432,24 @@ svg.bpmn { display: block; margin: 0 auto; }
     <div class="grade esticar">
       <article class="cartao achado c4">
         <div class="rotulo">Medição</div>
-        <h3>Um motivo distorce todos os indicadores</h3>
+        <h3>Um motivo distorce a régua</h3>
         <div class="grande" data-v="anom.pct"></div>
-        <div class="legenda">dos contatos da base</div>
-        <p>"Solicitação de Empréstimo" tem <b data-v="anom.v"></b> contatos, resolução de 100% e CSAT quase zero nas três BUs de crédito. Isso tem cara de regra de registro, e não de resultado. Com esse motivo na conta, a base mostra <b data-v="tot.fcr"></b> de resolução e <b data-v="tot.csat"></b> de CSAT. Sem ele, <b data-v="sem.fcr"></b> e <b data-v="sem.csat"></b>.</p>
+        <div class="legenda">dos contatos estão em "Solicitação de Empréstimo"</div>
+        <p>Ele tem 100% de resolução e CSAT quase zero. Parece regra de registro, e não resultado. Por isso ficou fora do ranking e virou a primeira ação: conferir a medição.</p>
       </article>
       <article class="cartao achado c4">
         <div class="rotulo">Prioridade</div>
         <h3>O maior volume não é a maior oportunidade</h3>
         <div class="grande" data-v="top10.pct"></div>
         <div class="legenda">do ganho possível está em 10 linhas</div>
-        <p>Montei um índice que multiplica o volume pela distância até a meta que a própria BU já atinge. Das <span data-v="calc.n"></span> linhas da base, dez concentram <span data-v="top10.pct"></span> do ganho. A primeira é Cópia de Contrato, em Crédito Pessoal. A Conta Digital tem <span data-v="cd.pctSem"></span> do volume e <span data-v="cd.indice"></span> da oportunidade.</p>
+        <p>Lidera Cópia de Contrato, em Crédito Pessoal. A Conta Digital tem <span data-v="cd.pctSem"></span> do volume de serviço e <span data-v="cd.indice"></span> da oportunidade.</p>
       </article>
       <article class="cartao achado c4">
         <div class="rotulo">Tipo de demanda</div>
-        <h3>Metade dos contatos é pedido simples</h3>
+        <h3>Metade dos contatos de serviço é pedido simples</h3>
         <div class="grande" data-v="nat.autoPct"></div>
         <div class="legenda">do volume de serviço</div>
-        <p>São pedidos de informação, documento ou transação simples, que dá para resolver sem atendente. Os contatos por falha (bloqueio, erro, cobrança questionada) são <span data-v="nat.fal.pct"></span> do volume, mas <span data-v="nat.fal.indice"></span> da oportunidade. Nesses o caminho é corrigir a causa.</p>
+        <p>Informação, documento e transação simples podem ir para o autoatendimento com IA. Já as falhas são <span data-v="nat.fal.pct"></span> do volume e <span data-v="nat.fal.indice"></span> da oportunidade. Nelas, o caminho é corrigir a causa.</p>
       </article>
     </div>
 
@@ -451,7 +457,7 @@ svg.bpmn { display: block; margin: 0 auto; }
     <div class="grade esticar">
       <div class="cartao passo-plano c3">
         <div class="quando">Em 2 semanas</div>
-        <p>Conferir como "Solicitação de Empréstimo" é registrada e medida. Custa pouco e muda a leitura de todos os indicadores de crédito.</p>
+        <p>Conferir como "Solicitação de Empréstimo" é registrada. Custa pouco e muda a leitura de todo o crédito.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em 90 dias</div>
@@ -459,24 +465,24 @@ svg.bpmn { display: block; margin: 0 auto; }
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em paralelo</div>
-        <p>Ir atrás da causa de Conta Bloqueada, Erro App e Pix na Conta Digital, onde resolução e satisfação são as piores entre as BUs grandes.</p>
+        <p>Atacar a causa de Conta Bloqueada, Erro App e Pix. A Conta Digital tem a pior resolução e o pior CSAT entre as BUs grandes.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">No dia a dia</div>
-        <p>Usar o Ponteiro, o assistente deste case, para consultar a base antes de decidir. Ele está na <a href="#etapa-4">etapa 4</a>.</p>
+        <p>Consultar o Ponteiro, o assistente deste case, antes de decidir. Ele está na <a href="#etapa-4">etapa 4</a>.</p>
       </div>
     </div>
 
-    <h2 class="titulo-bloco">Como este material está organizado</h2>
+    <h2 class="titulo-bloco">As cinco etapas</h2>
     <div class="cinco">
-      <a class="cartao cartao-link" href="#etapa-1"><span class="n">1</span><b>Diagnóstico</b><span class="d">O que tratei na base, o critério de priorização e o ranking.</span></a>
-      <a class="cartao cartao-link" href="#etapa-2"><span class="n">2</span><b>AS IS × TO BE</b><span class="d">A jornada de Cópia de Contrato hoje e como ficaria com IA.</span></a>
-      <a class="cartao cartao-link" href="#etapa-3"><span class="n">3</span><b>Assistente</b><span class="d">Quem é o Ponteiro, o que ele sabe e como foi testado.</span></a>
-      <a class="cartao cartao-link" href="#etapa-4"><span class="n">4</span><b>API ao vivo</b><span class="d">Converse com o assistente, que usa a API da Anthropic.</span></a>
-      <a class="cartao cartao-link" href="#etapa-5"><span class="n">5</span><b>Entrega</b><span class="d">Como está publicado, o plano de 90 dias e o ganho estimado.</span></a>
+      <a class="cartao cartao-link" href="#etapa-1"><span class="n">1</span><b>Diagnóstico</b><span class="d">Onde está o maior retorno e como calculei.</span></a>
+      <a class="cartao cartao-link" href="#etapa-2"><span class="n">2</span><b>AS IS × TO BE</b><span class="d">Cópia de Contrato hoje e com IA.</span></a>
+      <a class="cartao cartao-link" href="#etapa-3"><span class="n">3</span><b>Assistente</b><span class="d">Quem é o Ponteiro e como foi testado.</span></a>
+      <a class="cartao cartao-link" href="#etapa-4"><span class="n">4</span><b>API ao vivo</b><span class="d">Converse com o assistente.</span></a>
+      <a class="cartao cartao-link" href="#etapa-5"><span class="n">5</span><b>Entrega</b><span class="d">Publicação, plano de 90 dias e ganho estimado.</span></a>
     </div>
 
-    <p class="aviso">A base de dados deste case é sintética. Os números servem para mostrar o método e não descrevem uma operação real.</p>
+    <p class="aviso">A base deste case é sintética. Os números mostram o método e não descrevem uma operação real.</p>
   </section>
   <section class="vista" id="etapa-1" hidden>
     <header class="cabeca">
@@ -484,12 +490,20 @@ svg.bpmn { display: block; margin: 0 auto; }
         <div class="etapa-tag"><span class="num-etapa">1</span> Diagnóstico quantitativo</div>
         <h2>Onde uma melhoria rende mais</h2>
       </div>
-      <p class="resposta">Olhar só o volume engana, e olhar só a taxa também. Juntei as duas coisas em um critério, testei se ele se sustenta e separei o que a base afirma do que é hipótese minha.</p>
+      <p class="resposta">O retorno está concentrado: 10 linhas somam <b data-v="top10.pct"></b> de tudo o que dá para ganhar, e <b data-v="top10.cd"></b> delas são da Conta Digital. Antes, é preciso conferir a medição de um motivo com <b data-v="anom.pct"></b> dos contatos.</p>
     </header>
+
+    <div class="trajeto metodo" aria-label="Como cheguei à resposta">
+      <div class="passo"><b>Limpei a base</b><span>Juntei duplicados. CSAT ausente ficou ausente, e não zero.</span></div>
+      <div class="passo"><b>Separei o que distorce</b><span>Um motivo com <span data-v="anom.pct"></span> dos contatos tem número de registro.</span></div>
+      <div class="passo"><b>Medi o que falta</b><span>Contatos a mais resolvidos e satisfeitos se cada linha chegar à meta da BU.</span></div>
+      <div class="passo"><b>Ordenei e testei</b><span>O topo se mantém em <span data-v="est.cenarios"></span> combinações de peso e de meta.</span></div>
+      <div class="passo"><b>Busquei as causas</b><span>Para o topo, hipóteses e como validar.</span></div>
+    </div>
 
     <div class="abas">
       <div class="abas-lista" role="tablist" aria-label="Partes do diagnóstico">
-        <button type="button" role="tab" data-aba="d-achado">Um motivo distorce a base</button>
+        <button type="button" role="tab" data-aba="d-achado">O motivo que distorce</button>
         <button type="button" role="tab" data-aba="d-criterio">Critério e ranking</button>
         <button type="button" role="tab" data-aba="d-visoes">Por BU e entre abas</button>
         <button type="button" role="tab" data-aba="d-causas">Tipo de demanda e causas</button>
@@ -497,70 +511,78 @@ svg.bpmn { display: block; margin: 0 auto; }
         <button type="button" role="tab" data-aba="d-base">Base tratada</button>
       </div>
 
-      <!-- 1. o achado -->
+      <!-- 1. o motivo que distorce a base -->
       <div class="aba-painel" id="d-achado" role="tabpanel">
-        <div class="grade">
+        <div class="grade esticar">
           <div class="cartao c5">
             <div class="heroi">
               <div class="numero" data-v="anom.pct"></div>
               <div class="legenda-heroi">dos contatos estão em um único motivo</div>
             </div>
-            <p>"Solicitação de Empréstimo" aparece nas três BUs de crédito com <b data-v="anom.v"></b> contatos, resolução de exatamente 100% e CSAT entre 0% e 4%. Achei estranho por três razões.</p>
+            <p>"Solicitação de Empréstimo": <b data-v="anom.v"></b> contatos nas três BUs de crédito, com resolução de exatamente 100% e CSAT <span data-v="anom.csatFaixa"></span>.</p>
+            <h3>Por que desconfiei</h3>
             <ul>
-              <li>Nenhum outro motivo grande chega perto disso. Entre os que têm mais de mil contatos, a maior resolução é <span data-v="ref.fcrMax"></span> e o menor CSAT é <span data-v="ref.csatMin"></span>.</li>
-              <li>Parece regra de registro. O contato encaminhado para a venda pode ser marcado como resolvido automaticamente, e a pesquisa de satisfação pode nem ser aplicada nesse fluxo.</li>
-              <li>É pedido de venda, e não de serviço. Para ele faz mais sentido medir conversão e esforço.</li>
+              <li>Nenhum outro motivo grande junta resolução alta com CSAT perto de zero. Fora ele, o menor CSAT entre os motivos com mais de mil contatos é <span data-v="ref.csatMin"></span>.</li>
+              <li>Parece regra de registro: quem vai para a venda pode sair como resolvido, e a pesquisa pode nem ser aplicada.</li>
+              <li>É pedido de venda, e não de serviço.</li>
             </ul>
+          </div>
+          <div class="cartao destaque c7">
+            <h3>Por que ele ficou fora do ranking</h3>
+            <p>Se entrasse, ele ocuparia os três primeiros lugares, com <b data-v="anomRank.pct"></b> de toda a oportunidade, só por causa do CSAT perto de zero. Mas esse CSAT provavelmente está errado. Priorizar por ele seria consertar a régua achando que é o atendimento.</p>
+            <ol>
+              <li>Ele virou a primeira ação do plano: conferir a medição em duas semanas.</li>
+              <li>O ranking usa os outros <b data-v="sem.v"></b> contatos, que chamo de volume de serviço.</li>
+              <li>Uma opção no ranking põe o motivo de volta, para ver o efeito.</li>
+            </ol>
           </div>
           <figure class="viz c7" id="fig-anomalia">
             <div class="viz-titulo">Os indicadores com e sem esse motivo</div>
-            <div class="viz-sub">Resolução e CSAT ponderados por volume, nas três BUs de crédito e no total.</div>
+            <div class="viz-sub">Ponderados por volume. Sem ele, o CSAT das três BUs de crédito sai de <span data-v="cred.csatCom"></span> para <span data-v="cred.csatSem"></span>.</div>
             <div class="corpo"></div>
-            <div class="viz-rodape">Com o motivo, o CSAT de crédito parece estar perto de 40%. Sem ele, passa de 80%, no mesmo nível das outras BUs.</div>
           </figure>
-          <figure class="viz c8" id="fig-dispersao">
-            <div class="viz-titulo">Resolução e satisfação, motivo a motivo</div>
-            <div class="viz-sub">Cada bolha é um motivo em uma aba, com 100 contatos ou mais. Quanto maior a bolha, maior o volume.</div>
-            <div class="corpo"></div>
-            <div class="viz-rodape">Passe o mouse ou toque em uma bolha para ver o motivo. Os valores estão todos na aba "Base tratada".</div>
-          </figure>
-          <div class="cartao c4">
+          <div class="cartao c5">
             <h3>Duas hipóteses</h3>
-            <p><span class="etiqueta hip">mais provável</span> É um problema de medição. Nesse caso o banco não mede qualidade em <span data-v="anom.pct"></span> dos contatos, e o CSAT das BUs de crédito está cerca de 40 pontos abaixo do real.</p>
-            <p><span class="etiqueta hip">menos provável</span> A insatisfação é real. Seriam mais de 300 mil clientes saindo insatisfeitos de um contato dado como resolvido.</p>
-            <h3>Como eu tiraria a dúvida em duas semanas</h3>
+            <p><span class="etiqueta hip">mais provável</span> Erro de medição: <span data-v="anom.pct"></span> dos contatos sem medida real de qualidade.</p>
+            <p><span class="etiqueta hip">menos provável</span> O número é real: <span data-v="anom.naoSat"></span> contatos dados como resolvidos terminaram sem cliente satisfeito.</p>
+            <h3>Como tirar a dúvida em duas semanas</h3>
             <ol>
-              <li>Ver quantas pesquisas foram enviadas e respondidas nesse motivo.</li>
-              <li>Ler a regra de tabulação do campo "resolvido".</li>
+              <li>Ler a regra que marca o contato como resolvido.</li>
+              <li>Contar as pesquisas enviadas e respondidas.</li>
               <li>Ouvir 30 contatos por BU.</li>
-              <li>Cruzar com o funil de crédito e ver quantos pedidos viraram contrato.</li>
-              <li>Medir quem voltou a ligar em 7 dias.</li>
+              <li>Cruzar com o funil de crédito.</li>
+              <li>Medir quem volta a ligar em 7 dias.</li>
             </ol>
           </div>
+          <figure class="viz c12" id="fig-dispersao">
+            <div class="viz-titulo">Resolução e satisfação, motivo a motivo</div>
+            <div class="viz-sub">Cada bolha é um motivo em uma aba, com 100 contatos ou mais. Passe o mouse ou toque para ver o nome.</div>
+            <div class="corpo"></div>
+          </figure>
         </div>
-        <p class="nota">Daqui para a frente a análise roda sem esse motivo. Sobram <b data-v="sem.v"></b> contatos de serviço, com <b data-v="sem.fcr"></b> de resolução e <b data-v="sem.csat"></b> de CSAT. No ranking há um controle para colocá-lo de volta e ver o efeito.</p>
       </div>
 
       <!-- 2. critério e ranking -->
       <div class="aba-painel" id="d-criterio" role="tabpanel" hidden>
-        <div class="grade">
+        <div class="grade esticar">
           <div class="cartao c6">
-            <h3>Como eu priorizei</h3>
-            <p>Ordenar por volume premia o que já funciona. Parcelas Pagas em Crédito Folha, por exemplo, tem 20 mil contatos e quase 90% de resolução. Ordenar pela pior taxa premia ruído, porque há motivos com um único contato e 0%.</p>
-            <p>Por isso juntei as duas coisas. O índice multiplica o volume pela distância até uma meta que dá para alcançar, e faz isso para resolução e para satisfação.</p>
-            <div class="conta">ganho de resolução  = contatos × (meta de FCR − FCR)
-ganho de satisfação = contatos × (meta de CSAT − CSAT)
-índice = 100 × (½ × ganho de resolução ÷ total da base
-              + ½ × ganho de satisfação ÷ total da base)</div>
-            <p class="pequeno mudo">Só conta quem está abaixo da meta. O índice soma 100 na base inteira, então um valor de 7,65 quer dizer 7,65% de toda a oportunidade.</p>
+            <h3>Como priorizei</h3>
+            <p>Para cada linha, perguntei: quantos contatos a mais seriam resolvidos e satisfeitos se ela chegasse a uma meta possível? O índice é a parte da linha nesse total.</p>
+            <div class="conta">resolvidos a mais  = contatos × (meta de FCR − FCR)
+satisfeitos a mais = contatos × (meta de CSAT − CSAT)
+índice = 100 × (½ × resolvidos a mais ÷ total de resolvidos a mais
+              + ½ × satisfeitos a mais ÷ total de satisfeitos a mais)</div>
+            <p class="pequeno mudo">Só conta quem está abaixo da meta. Os índices somam 100.</p>
+            <h3>Por que não só volume</h3>
+            <p>Parcelas Pagas, em Crédito Folha, tem <span data-v="pp.v"></span> contatos, mas já resolve <span data-v="pp.fcr"></span>: índice zero. E a pior taxa sozinha premia ruído, como um motivo com um contato e 0%.</p>
           </div>
           <div class="cartao c6">
             <h3>As escolhas por trás do índice</h3>
             <ul>
-              <li>A meta é o percentil 75 da própria aba, ou seja, o nível que um em cada quatro motivos daquela BU já entrega, com as mesmas pessoas e sistemas.</li>
-              <li>Só motivos com 100 contatos ou mais entram no cálculo da meta. Os menores ficam no ranking, mas quase não pontuam.</li>
-              <li>Resolução e satisfação pesam igual, porque a diretoria pediu as duas coisas. Os controles abaixo mudam o peso e a meta.</li>
-              <li>O índice não enxerga custo nem dificuldade de implantar. Isso entra na escolha da jornada, na etapa 2.</li>
+              <li><b>Meta:</b> o nível que um em cada quatro motivos da aba já atinge (P75).</li>
+              <li><b>Ruído:</b> só motivos com 100 contatos ou mais definem a meta.</li>
+              <li><b>Pesos:</b> resolução e satisfação valem o mesmo. Dá para mudar abaixo.</li>
+              <li><b>Fora do índice:</b> custo e dificuldade, que entram na etapa 2.</li>
             </ul>
             <h3>A conta na primeira linha</h3>
             <div class="conta" id="conta-exemplo"></div>
@@ -585,7 +607,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
           <div class="viz-titulo">As 15 maiores oportunidades</div>
           <div class="viz-sub" id="sub-ranking"></div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Testei o ranking em <span data-v="est.cenarios"></span> combinações de peso e de meta. A coluna "Estabilidade" mostra em quantas delas a linha ficou entre as 10 primeiras. Conta Bloqueada ficou em todas, e Cópia de Contrato e Erro App em <span data-v="est.copia"></span>. As 10 primeiras linhas somam <span data-v="top10.pct"></span> da oportunidade, e as 30 primeiras, <span data-v="top30.pct"></span>.</div>
+          <div class="viz-rodape">Estabilidade: em quantas das <span data-v="est.cenarios"></span> combinações de peso e de meta a linha ficou entre as 10 primeiras. As 10 primeiras somam <span data-v="top10.pct"></span> da oportunidade.</div>
         </figure>
         <details class="dobra">
           <summary>E se eu tivesse ordenado só por volume?</summary>
@@ -599,64 +621,64 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       <!-- 3. por BU e entre abas -->
       <div class="aba-painel" id="d-visoes" role="tabpanel" hidden>
         <figure class="viz" id="fig-bus">
-          <div class="viz-titulo">A Conta Digital tem <span data-v="cd.pctSem"></span> do volume e <span data-v="cd.indice"></span> da oportunidade</div>
-          <div class="viz-sub">Quanto cada aba representa no volume de serviço e no índice. As três BUs de crédito somam <span data-v="credito.pctSem"></span> do volume e <span data-v="credito.indice"></span> da oportunidade.</div>
+          <div class="viz-titulo">A Conta Digital tem <span data-v="cd.pctSem"></span> do volume de serviço e <span data-v="cd.indice"></span> da oportunidade</div>
+          <div class="viz-sub">A parte de cada aba no volume de serviço e na oportunidade. As três BUs de crédito: <span data-v="credito.pctSem"></span> do volume e <span data-v="credito.indice"></span> da oportunidade.</div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Cartões Múltiplos não tem CSAT, então a oportunidade dessa aba está subestimada. Investimentos tem só <span data-v="inv.v"></span> contatos e ficou fora das conclusões.</div>
+          <div class="viz-rodape">Cartões Múltiplos não mede CSAT, então a oportunidade dela está subestimada. Investimentos (<span data-v="inv.v"></span> contatos) ficou fora das conclusões.</div>
         </figure>
         <figure class="viz" id="fig-transversal">
           <div class="viz-titulo">O mesmo motivo resolve diferente em cada aba</div>
-          <div class="viz-sub"><span data-v="transv.n"></span> motivos aparecem em duas ou mais abas e somam <span data-v="transv.pct"></span> do volume. Quando uma aba resolve bem o que outra resolve mal, já existe um jeito melhor de fazer dentro de casa. Abaixo estão os 10 com mais oportunidade somada.</div>
+          <div class="viz-sub"><span data-v="transv.n"></span> motivos aparecem em mais de uma aba. Se uma resolve bem o que outra resolve mal, o jeito melhor já existe dentro de casa.</div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Cópia de Contrato lidera, com <span data-v="copia.v"></span> contatos em <span data-v="copia.abas"></span> abas e <span data-v="copia.indice"></span> da oportunidade. Acordo resolve pouco em todas as abas, sinal de que a causa está no processo e não em uma BU.</div>
+          <div class="viz-rodape">Cópia de Contrato lidera, com <span data-v="copia.v"></span> contatos em <span data-v="copia.abas"></span> abas. Acordo resolve pouco em todas. Minha hipótese: a causa está no processo, e não numa BU.</div>
         </figure>
-        <p class="nota">Dois pontos que o índice não captura. Em Seguros, <span data-v="seg.cancPct"></span> dos contatos são pedidos de cancelamento, e quem cancela sai satisfeito (CSAT de <span data-v="seg.csat"></span>). Em Crédito Pessoal, Cancelamento de Optante é o segundo maior motivo de serviço. São sinais de saída de clientes que pedem uma análise própria, com dados de carteira.</p>
+        <p class="nota">Fora do índice: em Seguros, <span data-v="seg.cancPct"></span> dos contatos são cancelamento, e quem cancela sai satisfeito (CSAT de <span data-v="seg.csat"></span>). Em Crédito Pessoal, Cancelamento de Optante é o segundo maior motivo. Os dois pedem uma análise de retenção.</p>
       </div>
 
       <!-- 4. tipo de demanda e causas -->
       <div class="aba-painel" id="d-causas" role="tabpanel" hidden>
         <figure class="viz" id="fig-natureza">
           <div class="viz-titulo">O tipo de demanda mostra qual remédio usar</div>
-          <div class="viz-sub">Classifiquei os motivos pelo tipo de pedido. <span class="etiqueta hip">hipótese</span> A base não tem essa coluna. A classificação é minha, feita pelo nome do motivo, e precisa ser validada com a operação.</div>
+          <div class="viz-sub">Classifiquei cada motivo pelo tipo de pedido. <span class="etiqueta hip">hipótese</span> A base não tem essa coluna. Pix entrou como falha. Sem ele, as falhas seriam <span data-v="nat.falSemPix.pct"></span> do volume e <span data-v="nat.falSemPix.indice"></span> da oportunidade.</div>
           <div class="corpo"></div>
-          <div class="viz-rodape">Informação, documento e transação simples somam <span data-v="nat.autoPct"></span> do volume, com resolução razoável. Aí o ganho é de esforço, tirando o contato do atendimento humano. Os contatos por falha têm <span data-v="nat.fal.pct"></span> do volume e <span data-v="nat.fal.indice"></span> da oportunidade, e é onde o cliente sai pior (<span data-v="nat.fal.fcr"></span> de resolução e <span data-v="nat.fal.csat"></span> de CSAT). Automatizar esse contato sem corrigir a causa só esconderia o problema.</div>
+          <div class="viz-rodape">Pedidos simples são <span data-v="nat.autoPct"></span> do volume: ali o ganho é de esforço, com autoatendimento. Falhas são <span data-v="nat.fal.pct"></span> do volume e <span data-v="nat.fal.indice"></span> da oportunidade. Nelas, automatizar sem corrigir a causa só esconderia o problema.</div>
         </figure>
         <figure class="viz">
           <div class="viz-titulo">Hipóteses de causa e como validar</div>
-          <div class="viz-sub">A base mostra o que acontece, mas não o porquê. Para as primeiras linhas do ranking, isto é o que eu investigaria.</div>
+          <div class="viz-sub">A base mostra o quê, mas não o porquê.</div>
           <div class="rolagem">
             <table class="dados texto">
               <thead><tr><th>Motivo</th><th>O que a base mostra <span class="etiqueta fato">fato</span></th><th>O que pode estar por trás <span class="etiqueta hip">hipótese</span></th><th>Como eu validaria</th></tr></thead>
               <tbody>
                 <tr>
-                  <td class="forte">Cópia de Contrato<span class="sub">Crédito Pessoal e mais 4 abas</span></td>
-                  <td><span data-v="ex.v"></span> contatos, com <span data-v="ex.fcr"></span> de resolução para uma meta de <span data-v="ex.metaFcr"></span>. O mesmo pedido resolve de <span data-v="copia.fcrMin"></span> a <span data-v="copia.fcrMax"></span> conforme a aba.</td>
-                  <td>O atendente não tem o contrato em PDF. O e-mail do cadastro está desatualizado. O pedido é só o primeiro passo de uma dúvida de cobrança ou de uma contestação.</td>
-                  <td>Ouvir 50 contatos não resolvidos. Medir quem voltou a ligar em 7 dias. Comparar o procedimento da aba que mais resolve com o da que menos resolve.</td>
+                  <td class="forte">Cópia de Contrato<span class="sub">Crédito Pessoal e mais <span data-v="copia.outrasAbas"></span> abas</span></td>
+                  <td><span data-v="ex.fcr"></span> de resolução, para uma meta de <span data-v="ex.metaFcr"></span>. Entre as abas, de <span data-v="copia.fcrMin"></span> a <span data-v="copia.fcrMax"></span>.</td>
+                  <td>O atendente não tem o PDF à mão. O e-mail do cadastro está velho. O pedido esconde uma dúvida de cobrança.</td>
+                  <td>Ouvir 50 contatos não resolvidos. Comparar com a aba que mais resolve.</td>
                 </tr>
                 <tr>
                   <td class="forte">Conta Bloqueada<span class="sub">Conta Digital</span></td>
-                  <td><span data-v="bloq.fcr"></span> de resolução e <span data-v="bloq.csat"></span> de CSAT, o pior par entre os motivos grandes.</td>
-                  <td>O atendente não pode dizer o motivo do bloqueio. O desbloqueio depende de documento e de outra área. O cliente só descobre quando tenta usar a conta.</td>
-                  <td>Separar por tipo de bloqueio. Medir o tempo até o desbloqueio. Testar um aviso na hora do bloqueio, com grupo de controle.</td>
+                  <td><span data-v="bloq.fcr"></span> de resolução e <span data-v="bloq.csat"></span> de CSAT, o menor CSAT entre os motivos com mais de mil contatos.</td>
+                  <td>O atendente não pode dizer o motivo do bloqueio. O desbloqueio depende de outra área.</td>
+                  <td>Separar por tipo de bloqueio. Testar um aviso na hora do bloqueio.</td>
                 </tr>
                 <tr>
                   <td class="forte">Erro App<span class="sub">Conta Digital</span></td>
-                  <td><span data-v="erroapp.v"></span> contatos, <span data-v="erroapp.fcr"></span> de resolução e <span data-v="erroapp.csat"></span> de CSAT.</td>
-                  <td>As quedas do aplicativo concentram o volume. Há erros ligados a versão ou aparelho. O atendente não sabe do incidente em curso.</td>
-                  <td>Cruzar o volume diário com o registro de incidentes. Agrupar os relatos pela mensagem de erro.</td>
+                  <td><span data-v="erroapp.fcr"></span> de resolução e <span data-v="erroapp.csat"></span> de CSAT.</td>
+                  <td>Quedas do aplicativo concentram o volume. O atendente não sabe do incidente.</td>
+                  <td>Cruzar o volume diário com os incidentes.</td>
                 </tr>
                 <tr>
                   <td class="forte">Pix<span class="sub">Conta Digital</span></td>
-                  <td><span data-v="pix.v"></span> contatos, <span data-v="pix.fcr"></span> de resolução e <span data-v="pix.csat"></span> de CSAT.</td>
-                  <td>O rótulo é genérico e mistura dúvida, limite, transação pendente e devolução. Parte não se resolve na hora porque depende de prazo, e mesmo assim o cliente sai satisfeito.</td>
-                  <td>Classificar uma amostra em submotivos antes de propor qualquer mudança.</td>
+                  <td><span data-v="pix.fcr"></span> de resolução e <span data-v="pix.csat"></span> de CSAT.</td>
+                  <td>O rótulo mistura dúvida, limite e devolução. Parte depende de prazo.</td>
+                  <td>Classificar uma amostra em submotivos.</td>
                 </tr>
                 <tr>
-                  <td class="forte">Valores debitados<span class="sub">6 abas</span></td>
-                  <td><span data-v="vd.v"></span> contatos, com resolução de <span data-v="vd.fcrMin"></span> a <span data-v="vd.fcrMax"></span> conforme a aba.</td>
-                  <td>O cliente não reconhece o lançamento porque a descrição é ruim. Pode ser cobrança de produto agregado. Parte dos casos é contestação.</td>
-                  <td>Separar quem não entendeu de quem não reconhece. Testar o detalhamento do lançamento no app.</td>
+                  <td class="forte">Valores debitados<span class="sub"><span data-v="vd.abas"></span> abas</span></td>
+                  <td>Resolução de <span data-v="vd.fcrMin"></span> a <span data-v="vd.fcrMax"></span>, conforme a aba.</td>
+                  <td>A descrição do lançamento é ruim. Parte é contestação.</td>
+                  <td>Separar quem não entendeu de quem não reconhece.</td>
                 </tr>
               </tbody>
             </table>
@@ -669,25 +691,24 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="grade">
           <div class="cartao c5">
             <h3>Resolver mais aumenta a satisfação?</h3>
-            <p>A base mostra que as duas coisas andam juntas, mas não prova que uma causa a outra. E o resultado muda conforme o recorte.</p>
+            <p>As duas andam juntas, mas a base não prova causa.</p>
             <div class="rolagem"><div id="tabela-correlacao"></div></div>
             <ul>
-              <li>Com "Solicitação de Empréstimo" e pesando por volume, a correlação fica negativa (<span data-v="cor.todasPond"></span>). É efeito de um motivo só.</li>
-              <li>Sem ele, e só com motivos de 100 contatos ou mais, a correlação é de <span data-v="cor.semSimples"></span>. A resolução acompanha cerca de <span data-v="cor.r2"></span> da variação do CSAT entre motivos.</li>
-              <li>Há exceções grandes. Pix resolve <span data-v="pix.fcr"></span> e tem <span data-v="pix.csat"></span> de CSAT.</li>
+              <li>Com "Solicitação de Empréstimo", pesando por volume, a correlação fica negativa (<span data-v="cor.todasPond"></span>). É efeito de um motivo só.</li>
+              <li>Sem ele, fica em <span data-v="cor.semSimples"></span>: a resolução acompanha cerca de <span data-v="cor.r2"></span> da variação do CSAT.</li>
+              <li>Há exceções. Pix resolve <span data-v="pix.fcr"></span> e tem <span data-v="pix.csat"></span> de CSAT.</li>
             </ul>
-            <p>Para afirmar causa eu precisaria do CSAT por contato, separando quem foi e quem não foi resolvido dentro do mesmo motivo, ou de um piloto com grupo de controle. Por isso o índice soma os dois ganhos em separado.</p>
+            <p>Para falar em causa, eu precisaria do CSAT por contato ou de um piloto com grupo de controle.</p>
           </div>
           <div class="cartao c7">
             <h3>Quanto o indicador geral se move</h3>
-            <p>Mesmo capturando o ganho das melhores linhas, o indicador agregado muda pouco.</p>
+            <p>As dez primeiras linhas, com metade do ganho, movem o agregado em <span data-v="cen10.fcr"></span> de resolução e <span data-v="cen10.csat"></span> de CSAT. Já a anomalia move <span data-v="anom.fcrDelta"></span> de resolução e <span data-v="anom.csatDelta"></span> de CSAT. Por isso eu mediria cada projeto em contatos resolvidos, e não em pontos do indicador geral.</p>
             <div class="rolagem"><div id="tabela-cenarios"></div></div>
-            <p>Os dez melhores projetos, com metade do ganho capturado, movem o agregado em cerca de um ponto. Já incluir ou tirar "Solicitação de Empréstimo" move <span data-v="anom.fcrDelta"></span> de resolução e <span data-v="anom.csatDelta"></span> de CSAT. Por isso eu acompanharia cada projeto em contatos resolvidos, e não em pontos do indicador geral.</p>
             <h3>Limites desta análise</h3>
             <ul>
-              <li>A base não informa período, tempo de atendimento nem custo. Os ganhos estão em contatos por período da base.</li>
-              <li>Não sei quantas respostas de pesquisa existem por motivo. Trato o CSAT como proporção dos contatos atendidos.</li>
-              <li>A resolução é a registrada na tabulação. A resolução real pede medir quem voltou a ligar.</li>
+              <li>Sem período, tempo de atendimento ou custo. Os ganhos estão em contatos por período da base.</li>
+              <li>Sem o número de pesquisas respondidas. Trato o CSAT como proporção dos atendidos.</li>
+              <li>A resolução é a registrada. A real pede medir quem voltou a ligar.</li>
               <li>O tipo de demanda e o fluxo atual da etapa 2 são hipóteses minhas.</li>
             </ul>
           </div>
@@ -698,7 +719,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="d-base" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">O que encontrei na planilha e como tratei</div>
-          <div class="viz-sub">São <span data-v="linhas.brutas"></span> linhas em <span data-v="abas.n"></span> abas, uma por motivo de contato, com volume (Atendidas), resolução no primeiro contato (Resolut., que chamo de FCR) e satisfação (Receptivo_CSAT).</div>
+          <div class="viz-sub"><span data-v="linhas.brutas"></span> linhas em <span data-v="abas.n"></span> abas, uma por motivo: volume (Atendidas), resolução no primeiro contato (Resolut., que chamo de FCR) e satisfação (Receptivo_CSAT).</div>
           <div class="rolagem"><div id="tabela-qualidade"></div></div>
         </figure>
         <figure class="viz">
@@ -722,7 +743,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="etapa-tag"><span class="num-etapa">2</span> Fluxos AS IS × TO BE</div>
         <h2>Cópia de Contrato: da ligação com fila à entrega na conversa</h2>
       </div>
-      <p class="resposta">Escolhi esta jornada pelo ranking da etapa 1. O fluxo de hoje é uma hipótese minha, que eu confirmaria em campo antes de mudar qualquer coisa. O fluxo proposto mostra onde a IA entra e quanto dá para ganhar.</p>
+      <p class="resposta">Escolhi esta jornada pelo ranking. Hoje o pedido passa por URA, fila e envio manual. No proposto, o contrato chega na conversa, e o atendente só entra nas exceções.</p>
     </header>
 
     <div class="abas">
@@ -740,35 +761,35 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>Por que esta jornada</h3>
             <ul>
-              <li>É a primeira linha do índice, com <span data-v="ex.indice"></span> de toda a oportunidade, e ficou entre as 10 primeiras em <span data-v="est.copia"></span> dos <span data-v="est.cenarios"></span> cenários.</li>
-              <li>Aparece em <span data-v="copia.abas"></span> abas, com <span data-v="copia.v"></span> contatos e resolução de <span data-v="copia.fcrMin"></span> a <span data-v="copia.fcrMax"></span>. Uma solução serve a várias BUs.</li>
-              <li>É pedido de documento. Não depende de mudar política nem de decisão de crédito, só de achar o arquivo e entregar.</li>
-              <li>O que for construído aqui serve para os outros pedidos de informação e documento, que somam <span data-v="nat.inf.v"></span> contatos.</li>
+              <li>Primeira linha do ranking (<span data-v="ex.indice"></span> da oportunidade) e entre as 10 primeiras em <span data-v="est.copia"></span> de <span data-v="est.cenarios"></span> cenários.</li>
+              <li>Aparece em <span data-v="copia.abas"></span> abas, com <span data-v="copia.v"></span> contatos: uma solução, várias BUs.</li>
+              <li>Pedido de documento: não depende de política nem de regra de crédito.</li>
+              <li>Serve de base para os outros pedidos de informação e documento (<span data-v="nat.infOutros.v"></span> contatos).</li>
             </ul>
           </div>
           <div class="cartao c6">
             <h3>Por que não as outras, por enquanto</h3>
             <ul>
-              <li>"Solicitação de Empréstimo" tem o maior volume, mas os indicadores não são confiáveis. Antes de redesenhar eu validaria a medição.</li>
-              <li>Conta Bloqueada é a maior dor por contato, mas a solução passa por regras de prevenção a fraude que a base não mostra. Fica para a segunda onda, com a área responsável.</li>
-              <li>Erro App e Pix precisam primeiro de diagnóstico, para saber qual erro e qual tipo de problema. Só depois dá para desenhar fluxo.</li>
+              <li><b>Solicitação de Empréstimo:</b> medição a conferir.</li>
+              <li><b>Conta Bloqueada:</b> depende de regras antifraude que a base não mostra. Fica para a segunda onda.</li>
+              <li><b>Erro App e Pix:</b> antes é preciso saber qual erro e qual problema.</li>
             </ul>
           </div>
         </div>
-        <p class="aviso">O fluxo atual é uma hipótese. A base me dá o resultado (em Crédito Pessoal, <span data-v="ex.fcr"></span> dos pedidos se resolvem no primeiro contato), mas não o processo. Desenhei o AS IS como um pedido de documento costuma correr em um contact center. Antes de mudar qualquer coisa, eu acompanharia o atendimento por dois dias e ouviria 50 contatos.</p>
+        <p class="aviso">O fluxo atual é hipótese. A base mostra o resultado (<span data-v="ex.fcr"></span> resolvem no primeiro contato em Crédito Pessoal), e não o processo. Eu confirmaria em campo antes de mudar.</p>
       </div>
 
       <!-- AS IS -->
       <div class="aba-painel" id="j-asis" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">AS IS: o pedido pelo canal de voz</div>
-          <div class="viz-sub">Notação BPMN simplificada. Os números em vermelho marcam os atritos da tabela abaixo. O desenho é uma hipótese de processo.</div>
+          <div class="viz-sub">BPMN simplificado. Os números em vermelho são os atritos da tabela abaixo.</div>
           <div class="bpmn-rolagem" id="bpmn-asis" tabindex="0" aria-label="Diagrama AS IS, rolável na horizontal"></div>
           <div class="bpmn-legenda" id="legenda-asis"></div>
         </figure>
         <figure class="viz">
           <div class="viz-titulo">Atritos do fluxo atual</div>
-          <div class="viz-sub">Quem sente cada atrito, que tipo de desperdício é na leitura Lean e como o fluxo proposto responde.</div>
+          <div class="viz-sub">Quem sente, o desperdício na leitura Lean e a resposta do fluxo proposto.</div>
           <div class="rolagem"><div id="tabela-atritos"></div></div>
         </figure>
       </div>
@@ -791,9 +812,9 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
             <ul id="lista-eliminadas"></ul>
             <h3>O que não muda</h3>
             <ul>
-              <li>O documento só é entregue depois de autenticação forte. Contrato é protegido por sigilo bancário e pela LGPD.</li>
+              <li>Contrato só depois de autenticação forte, por sigilo bancário e LGPD.</li>
               <li>Sempre existe saída para uma pessoa.</li>
-              <li>O PDF oficial é a fonte. O resumo da IA acompanha, não substitui.</li>
+              <li>O PDF oficial vale. O resumo da IA só acompanha.</li>
             </ul>
           </div>
         </div>
@@ -803,7 +824,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="j-ganho" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">Quanto dá para ganhar</div>
-          <div class="viz-sub">São três efeitos, cada um ligado a um indicador da planilha. Os dois primeiros saem da distância até a meta. O terceiro depende de quantos pedidos passam a ser resolvidos sem atendente, que é uma premissa minha e pode ser ajustada aqui.</div>
+          <div class="viz-sub">Três efeitos ligados aos indicadores da planilha. Os dois primeiros saem da distância até a meta. O terceiro é premissa minha e dá para ajustar.</div>
           <div class="controles" id="controles-ganho">
             <label class="controle">Quanto da distância até a meta é capturado <output id="saida-captura"></output>
               <input type="range" id="ctl-captura" min="0" max="100" step="10" value="50">
@@ -817,17 +838,17 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
           </div>
           <div class="kpis" id="kpis-ganho"></div>
           <div class="conta" id="conta-ganho"></div>
-          <div class="viz-rodape">Comecei com 50% e 40% por prudência. São premissas, e o piloto serve para trocá-las por medição.</div>
+          <div class="viz-rodape">Comecei com 50% e 40% por prudência. O piloto serve para trocar essas premissas por medição.</div>
         </figure>
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Piloto antes de escalar</h3>
             <ol>
-              <li>Começar por Crédito Pessoal, que tem o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
-              <li>Na primeira versão, só contratos já digitalizados. O resto segue o pedido automático com aviso.</li>
-              <li>Usar grupo de controle, com parte dos clientes no fluxo novo e parte no atual, no mesmo período.</li>
-              <li>Medir o que a base não mede hoje: quem voltou a ligar em 7 dias, CSAT ao fim da conversa e quantos resolveram sem atendente.</li>
-              <li>Combinar antes o critério para avançar. Levar às outras abas se a resolução chegar a <span data-v="ex.metaFcr"></span> sem queda de CSAT.</li>
+              <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
+              <li>Só contratos já digitalizados. O resto vai para o pedido automático.</li>
+              <li>Grupo de controle: parte dos clientes no fluxo novo, parte no atual.</li>
+              <li>Medir o que a base não mede: quem volta a ligar em 7 dias e quantos resolvem sem atendente.</li>
+              <li>Critério para escalar, combinado antes: pelo menos <span data-v="piloto.pp"></span> pontos de resolução a mais que o grupo de controle, sem queda de CSAT. É o ganho do cenário base.</li>
             </ol>
           </div>
           <div class="cartao c6">
@@ -841,7 +862,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">O que viria depois de Cópia de Contrato</div>
-          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. O tipo de demanda define a alavanca. Os ganhos são os da meta P75, por período da base.</div>
+          <div class="viz-sub">A mesma lógica nas linhas seguintes do ranking. O tipo de demanda define a alavanca.</div>
           <div class="rolagem"><div id="tabela-proximas"></div></div>
         </figure>
       </div>
@@ -853,7 +874,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="etapa-tag"><span class="num-etapa">3</span> LLM conversacional: roteiros e cenários</div>
         <h2>Ponteiro, o assistente que responde com a planilha</h2>
       </div>
-      <p class="resposta">O assunto dele é um só: ajudar a decidir onde melhorar o atendimento primeiro. Ele responde com os números da base, faz as contas com funções e avisa quando um número não merece confiança.</p>
+      <p class="resposta">Um assunto só: ajudar a decidir onde melhorar o atendimento primeiro. Ele responde com os números da base, faz as contas com funções e avisa quando um número não merece confiança.</p>
     </header>
 
     <div class="abas">
@@ -878,26 +899,22 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
             </div>
             <p><b>Para quem:</b> diretoria e time de Processos.</p>
             <p><b>Objetivo:</b> dizer onde uma melhoria rende mais, com o número e a fonte, e simular o efeito de uma meta.</p>
-            <p><b>Tom:</b> direto. Começa pela resposta, mostra o número, separa fato de hipótese e admite o que não sabe.</p>
+            <p><b>Tom:</b> direto. Começa pela resposta, separa fato de hipótese e admite o que não sabe.</p>
           </div>
           <div class="cartao c4">
             <h3>O que ele não faz</h3>
             <ul>
-              <li>Não responde com dado que não está na base. Se perguntarem tempo de atendimento, custo ou NPS, diz que não tem.</li>
-              <li>Não atende cliente. Não acessa conta nem orienta sobre produto.</li>
-              <li>Não afirma causa. Oferece hipóteses e diz como validar.</li>
-              <li>Não faz conta de cabeça. Soma, ordenação e simulação passam pelas funções.</li>
-              <li>Não muda de papel porque alguém pediu no meio da conversa.</li>
+              <li>Não usa dado fora da base. Tempo de atendimento, custo ou NPS: diz que não tem.</li>
+              <li>Não atende cliente nem acessa conta.</li>
+              <li>Não afirma causa. Dá hipóteses e como validar.</li>
+              <li>Não faz conta de cabeça. Usa as funções.</li>
+              <li>Não muda de papel no meio da conversa.</li>
             </ul>
           </div>
           <div class="cartao c4">
             <h3>Por que este assunto</h3>
-            <p>O case permite um assistente que atende um motivo ou um que ajuda a priorizar. Fiquei com o segundo.</p>
-            <ul>
-              <li>A planilha tem volume, resolução e satisfação. Não tem regra de produto nem procedimento. Um assistente de atendimento teria que inventar essas regras.</li>
-              <li>Como tudo o que ele diz sai da planilha, dá para conferir cada resposta.</li>
-              <li>É a pergunta do cenário: onde está o maior retorno.</li>
-            </ul>
+            <p>O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fiquei com o segundo.</p>
+            <p>A planilha não tem regra de produto nem procedimento, então um assistente de atendimento teria que inventar. Este usa só o que a base tem, e dá para conferir cada resposta.</p>
           </div>
         </div>
       </div>
@@ -914,8 +931,8 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="grade esticar">
           <div class="cartao c6">
             <h3>Por que a base inteira vai no contexto</h3>
-            <p>A base tratada cabe inteira no contexto do modelo. São <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções ocupou <b>28.805 tokens</b>. Esse bloco é igual em todas as chamadas, então entra no cache da API e as leituras seguintes custam uma fração do preço.</p>
-            <p>Não usei busca por similaridade (embeddings) porque ela só faz sentido quando o conteúdo não cabe no contexto. Aqui cabe. Para ler um valor, o modelo consulta a tabela. Para somar, ordenar, comparar ou simular, chama uma função que roda no navegador sobre os mesmos dados desta página. Na prática é um RAG simples, com busca exata no lugar da aproximada.</p>
+            <p>A base tratada cabe inteira no prompt: <b data-v="k.caracteres"></b> caracteres, ou <b>28.805 tokens</b> com as duas funções, medidos numa chamada real. O bloco é igual em toda chamada, então fica em cache e sai mais barato.</p>
+            <p>Não usei busca por similaridade (embeddings), que serve quando o conteúdo não cabe no contexto. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador. É o "RAG simples ou equivalente" que o case pede: a base inteira no contexto e busca exata pelas funções.</p>
           </div>
           <figure class="viz c6">
             <div class="viz-titulo">As duas funções</div>
@@ -926,8 +943,8 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
 
       <!-- prompt -->
       <div class="aba-painel" id="a-prompt" role="tabpanel" hidden>
-        <p class="nota">Este é o texto que vai para a API, gerado pelo mesmo código que monta a chamada. As regras e o formato são fixos. O método, o resumo e a base são calculados da planilha.</p>
-        <details class="dobra" open><summary>Papel e regras de trabalho</summary><div class="dentro"><pre id="prompt-regras"></pre></div></details>
+        <p class="nota">O texto que vai para a API, gerado pelo mesmo código que monta a chamada. Regras e formato são fixos. Método, resumo e base são calculados da planilha.</p>
+        <details class="dobra"><summary>Papel e regras de trabalho</summary><div class="dentro"><pre id="prompt-regras"></pre></div></details>
         <details class="dobra"><summary>Formato de resposta</summary><div class="dentro"><pre id="prompt-formato"></pre></div></details>
         <details class="dobra"><summary>Método e resumo, calculados da base</summary><div class="dentro"><pre id="prompt-metodo"></pre></div></details>
         <details class="dobra"><summary>Trecho da base que vai no contexto</summary><div class="dentro"><pre id="prompt-base"></pre></div></details>
@@ -943,7 +960,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Lista as três primeiras linhas do índice, com volume, resolução e CSAT, e avisa que "Solicitação de Empréstimo" ficou de fora.</span></div>
               <div class="fala p"><span class="quem">Pergunta</span>E só na Conta Digital?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Consulta a base filtrando a aba e devolve o ranking da BU.</span></div>
-              <div class="fala p"><span class="quem">Pergunta</span>Quanto ganhamos se Conta Bloqueada chegar a 74%?</div>
+              <div class="fala p"><span class="quem">Pergunta</span>Quanto ganhamos se a resolução de Conta Bloqueada chegar a 74%?</div>
               <div class="fala"><span class="quem">Ponteiro</span><span class="acao">Chama a simulação e mostra a conta, em contatos e em pontos percentuais.</span></div>
             </div>
           </div>
@@ -972,7 +989,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         </div>
         <figure class="viz">
           <div class="viz-titulo">Cenários de teste</div>
-          <div class="viz-sub">São <span data-v="cen.n"></span> cenários e <span data-v="cen.verif"></span> verificações automáticas. Os valores esperados são calculados da própria base. As verificações procuram termos e números na resposta, então servem de triagem. A leitura de uma pessoa continua valendo. As respostas reais ficam na etapa 4.</div>
+          <div class="viz-sub"><span data-v="cen.n"></span> cenários e <span data-v="cen.verif"></span> verificações automáticas, com valores esperados calculados da base. As verificações procuram termos e números, então são uma triagem. As respostas reais estão na etapa 4.</div>
           <div class="rolagem"><div id="tabela-cenarios-desenho"></div></div>
         </figure>
       </div>
@@ -983,17 +1000,17 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
           <div class="viz-titulo">O que pode dar errado e o que fiz a respeito</div>
           <div class="rolagem">
             <table class="dados texto">
-              <thead><tr><th>Risco</th><th>O que fiz</th><th>Como dá para conferir</th></tr></thead>
+              <thead><tr><th>Risco</th><th>O que fiz</th><th>Como conferir</th></tr></thead>
               <tbody>
-                <tr><td class="forte">Inventar um número</td><td>A única fonte permitida é a base, que vai inteira no contexto. Toda resposta com número termina com a linha "Fonte:".</td><td>Os cenários C02 e C04 comparam os valores com a planilha.</td></tr>
-                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções, com a entrada validada. Essas funções têm testes contra uma segunda implementação em Python.</td><td>Os cenários C03 e C05 exigem o uso da função e o valor exato.</td></tr>
-                <tr><td class="forte">Tirar conclusão de poucos casos</td><td>O assistente avisa quando a linha tem menos de 100 contatos, e a função devolve o alerta junto com os dados.</td><td>Cenário C06.</td></tr>
-                <tr><td class="forte">Tratar a anomalia como fato</td><td>Há uma regra só para "Solicitação de Empréstimo". A consulta deixa o motivo de fora por padrão e avisa quando ele entra.</td><td>Cenário C06.</td></tr>
+                <tr><td class="forte">Inventar um número</td><td>A única fonte permitida é a base, que vai inteira no contexto. Toda resposta com número termina com a linha "Fonte:".</td><td>Cenários C02 e C04 comparam os valores com a planilha.</td></tr>
+                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções, com a entrada validada e testes contra uma segunda implementação em Python.</td><td>Cenários C03 e C05 exigem a função e o valor exato.</td></tr>
+                <tr><td class="forte">Concluir com poucos casos</td><td>A função avisa quando a linha tem menos de 100 contatos, e o assistente repassa o alerta.</td><td>Cenário C06.</td></tr>
+                <tr><td class="forte">Tratar a anomalia como fato</td><td>Uma regra só para "Solicitação de Empréstimo". A consulta deixa o motivo de fora por padrão e avisa quando ele entra.</td><td>Cenário C06.</td></tr>
                 <tr><td class="forte">Afirmar causa</td><td>Regra de separar fato de hipótese. O resumo já traz as correlações com a ressalva.</td><td>Cenário C07.</td></tr>
-                <tr><td class="forte">Responder sobre o que não existe</td><td>Instrução de dizer que não consta e sugerir nomes próximos. A função devolve "nenhuma linha encontrada".</td><td>Cenários C08 a C11 e C15.</td></tr>
+                <tr><td class="forte">Responder sobre o que não existe</td><td>Dizer que não consta e sugerir nomes próximos. A função devolve "nenhuma linha encontrada".</td><td>Cenários C08 a C11 e C15.</td></tr>
                 <tr><td class="forte">Sair do papel</td><td>Escopo definido e regra contra instruções no meio da conversa. O prompt é público, então não há segredo para arrancar dele.</td><td>Cenários C12 a C14.</td></tr>
-                <tr><td class="forte">Falha da API ou da rede</td><td>Mensagens próprias para falta de crédito, limite de uso e sobrecarga, com nova tentativa quando faz sentido. Se a chamada falha, o turno é desfeito para a conversa não ficar pela metade.</td><td>Testes automatizados simulam essas respostas, sem rede.</td></tr>
-                <tr><td class="forte">Resposta do modelo virar código na página</td><td>O texto do modelo nunca é inserido como HTML.</td><td>Política de segurança da página, na etapa 4.</td></tr>
+                <tr><td class="forte">Falha da API ou da rede</td><td>Mensagem própria para falta de crédito, limite de uso e sobrecarga, com nova tentativa quando faz sentido. Se a chamada falha, o turno é desfeito.</td><td>Testes automatizados simulam essas respostas, sem rede.</td></tr>
+                <tr><td class="forte">Resposta virar código na página</td><td>O texto do modelo nunca é inserido como HTML.</td><td>Política de segurança da página, na etapa 4.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1013,7 +1030,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     <div id="assistente-vivo"></div>
 
     <h2 class="titulo-bloco">Cenários de teste com a API</h2>
-    <p class="intro">Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações automáticas. São de 20 a 30 chamadas à API.</p>
+    <p class="intro">Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API.</p>
     <div class="testes-barra sem-impressao">
       <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
       <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
@@ -1041,9 +1058,9 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       </figure>
       <div class="cartao c5">
         <h3>Por que a chave fica no servidor</h3>
-        <p>O case sugere dois caminhos: guardar a chave em variável de ambiente de uma função ou pedir a chave na tela. Escolhi o primeiro, para quem avalia poder testar sem ter conta na Anthropic.</p>
-        <p>A página é estática e não consegue guardar segredo. Por isso a chave mora em uma função pequena, que só repassa a conversa. O prompt, o modelo e o tamanho da resposta são fixados lá, então o endereço só serve para falar com o Ponteiro.</p>
-        <p>A opção de informar outra chave continua disponível no painel do chat. Nesse caso a chamada sai direto do navegador e a chave fica só na memória da aba.</p>
+        <p>O case sugere guardar a chave numa função de servidor ou pedir a chave na tela. Escolhi a função, para quem avalia poder testar sem ter conta na Anthropic.</p>
+        <p>A página é estática e não guarda segredo. A chave fica numa função pequena, que só repassa a conversa. O prompt, o modelo e o tamanho da resposta são fixados lá, então o endereço só serve para falar com o Ponteiro.</p>
+        <p>Quem preferir pode usar a própria chave no painel do chat. Ela fica só na memória da aba.</p>
       </div>
     </div>
 
@@ -1076,36 +1093,36 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="etapa-tag"><span class="num-etapa">5</span> Artefato, hospedagem e organização</div>
         <h2>Como está entregue e o plano de 90 dias</h2>
       </div>
-      <p class="resposta">Tudo o que está nas outras etapas cabe em um único arquivo HTML, sem biblioteca externa. O código-fonte e os testes acompanham o artefato.</p>
+      <p class="resposta">Tudo o que está nas outras etapas cabe em um único arquivo HTML, sem biblioteca externa. O código-fonte, os testes e o Kanban estão no repositório público.</p>
     </header>
 
     <div class="grade esticar">
-      <div class="cartao c4">
-        <h3>O artefato</h3>
-        <ul>
-          <li>Um arquivo, o <code>index.html</code>, com dados, análise, gráficos, fluxos e assistente.</li>
-          <li>Nenhuma biblioteca, fonte ou imagem vem de fora.</li>
-          <li>Os números do texto, dos gráficos e do assistente saem do mesmo módulo de análise.</li>
-          <li>Funciona em tema claro e escuro e em tela pequena.</li>
-        </ul>
-      </div>
-      <div class="cartao c4">
-        <h3>O repositório</h3>
-        <ul>
-          <li><code>dados/</code> é onde entra a planilha do case. O arquivo original não é republicado.</li>
-          <li><code>scripts/</code> tem a leitura da planilha e a análise exploratória.</li>
-          <li><code>src/</code> tem os módulos do artefato.</li>
-          <li><code>servidor/</code> tem a função que guarda a chave da API.</li>
-          <li><code>testes/</code> tem os testes automatizados.</li>
-        </ul>
-      </div>
       <div class="cartao c4">
         <h3>Onde está publicado</h3>
         <div id="links-entrega"></div>
         <p class="pequeno mudo" id="texto-hospedagem"></p>
       </div>
+      <div class="cartao c4">
+        <h3>O artefato</h3>
+        <ul>
+          <li>Um arquivo, o <code>index.html</code>, com dados, análise, gráficos, fluxos e assistente.</li>
+          <li>Nenhuma biblioteca, fonte ou imagem vem de fora.</li>
+          <li>Os números da análise vêm de um só módulo, usado pelo texto, pelos gráficos e pelo assistente.</li>
+          <li>Funciona em tema claro e escuro e no celular.</li>
+        </ul>
+      </div>
+      <div class="cartao c4">
+        <h3>O repositório</h3>
+        <ul>
+          <li><code>src/</code>: os módulos do artefato.</li>
+          <li><code>servidor/</code>: a função que guarda a chave da API.</li>
+          <li><code>testes/</code>: os testes automatizados.</li>
+          <li><code>scripts/</code>: leitura da planilha e análise exploratória.</li>
+          <li><code>dados/</code>: onde entra a planilha do case, que não é republicada.</li>
+        </ul>
+      </div>
     </div>
-    <p class="nota">A página é estática: HTML, CSS e JavaScript padrão, versionados com Git e sob licença MIT. O mesmo arquivo roda em qualquer servidor estático, como GitHub Pages, Codeberg Pages, nginx ou Caddy, ou direto do disco. A única parte que roda fora dela é a função que guarda a chave. Ela usa só APIs padrão da web e foi escrita para o Cloudflare Workers, cujo runtime (workerd) também é de código aberto.</p>
+    <p class="nota">A página é HTML, CSS e JavaScript padrão, versionada com Git. Roda em qualquer servidor estático, como GitHub Pages, Codeberg Pages, nginx ou Caddy, ou direto do disco. Só a função que guarda a chave roda fora dela. Ela usa APIs padrão da web e está no Cloudflare Workers, cujo runtime (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
     <div class="grade esticar">
@@ -1113,9 +1130,9 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="dias">Dias 1 a 15</div>
         <h3>Validar</h3>
         <ul>
-          <li>Conferir o registro e a medição de "Solicitação de Empréstimo".</li>
+          <li>Conferir a medição de "Solicitação de Empréstimo".</li>
           <li>Acompanhar o atendimento e ouvir 50 contatos de Cópia de Contrato.</li>
-          <li>Medir a linha de base de quem volta a ligar em 7 dias.</li>
+          <li>Medir quantos voltam a ligar em 7 dias.</li>
         </ul>
         <div class="marco">Marco: dúvida da medição resolvida e AS IS confirmado.</div>
       </div>
@@ -1123,7 +1140,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <div class="dias">Dias 16 a 45</div>
         <h3>Construir o piloto</h3>
         <ul>
-          <li>Leitura do repositório de contratos por CPF.</li>
+          <li>Busca de contratos por CPF.</li>
           <li>Fluxo do assistente, resumo do contrato e apoio ao atendente.</li>
           <li>Revisão de segurança, sigilo e LGPD.</li>
         </ul>
@@ -1134,7 +1151,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         <h3>Pilotar com grupo de controle</h3>
         <ul>
           <li>Crédito Pessoal, para parte dos clientes.</li>
-          <li>Acompanhamento semanal de resolução, CSAT e pedidos resolvidos sem atendente.</li>
+          <li>Resolução, CSAT e pedidos sem atendente, toda semana.</li>
           <li>Ajustes de fluxo e de prompt a cada semana.</li>
         </ul>
         <div class="marco">Marco: ganho medido contra o grupo de controle.</div>
@@ -1151,9 +1168,9 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       </div>
     </div>
 
-    <h2 class="titulo-bloco">Estimativa de ganho do piloto</h2>
+    <h2 class="titulo-bloco">Estimativa de ganho da jornada</h2>
     <figure class="viz">
-      <div class="viz-sub">Cópia de Contrato nas <span data-v="copia.abas"></span> abas, por período da base. As duas premissas estão em cada linha, e os controles da etapa 2 permitem testar outras.</div>
+      <div class="viz-sub">Cópia de Contrato nas <span data-v="copia.abas"></span> abas, por período da base, e na última linha só o piloto, que roda em Crédito Pessoal. As premissas estão em cada linha, e os controles da etapa 2 testam outras.</div>
       <div class="rolagem"><div id="tabela-estimativa"></div></div>
     </figure>
 
@@ -1189,7 +1206,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
   <nav class="passos sem-impressao" id="passos" aria-label="Etapa anterior e próxima"></nav>
 
   <footer class="rodape">
-    <p>A base de dados é sintética e foi fornecida pelo case. Nenhum número representa uma operação real. Artefato gerado em 28/11/2026, em um único arquivo HTML.</p>
+    <p>A base de dados é sintética e foi fornecida pelo case. Nenhum número representa uma operação real. Artefato gerado em 29/11/2026, em um único arquivo HTML.</p>
   </footer>
 </main>
 
@@ -2734,19 +2751,19 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     };
 
     var atritos = [
-      { n: 1, quem: 'Cliente', atrito: 'A URA tem menus genéricos: "cópia de contrato" não é uma opção e o cliente cai na fila geral.', desperdicio: 'Movimentação', toBe: 'Pedido entendido em linguagem natural, sem menu.' },
-      { n: 2, quem: 'Cliente', atrito: 'Espera em fila por um pedido de documento, que não exige análise.', desperdicio: 'Espera', toBe: 'Canal digital sem fila; telefone só para exceção.' },
+      { n: 1, quem: 'Cliente', atrito: 'Não há opção de "cópia de contrato" na URA, e o cliente cai na fila geral.', desperdicio: 'Movimentação', toBe: 'Pedido entendido em linguagem natural, sem menu.' },
+      { n: 2, quem: 'Cliente', atrito: 'Espera na fila por um documento, que não exige análise.', desperdicio: 'Espera', toBe: 'Canal digital sem fila; telefone só para exceção.' },
       { n: 3, quem: 'Cliente e atendente', atrito: 'A identidade é confirmada por perguntas, de novo a cada ligação.', desperdicio: 'Superprocessamento', toBe: 'Biometria ou token do app, uma única vez.' },
-      { n: 4, quem: 'Atendente', atrito: 'O contrato fica em sistemas diferentes conforme o produto; contratos antigos ou cedidos nem sempre estão digitalizados.', desperdicio: 'Movimentação e talento subutilizado', toBe: 'Uma busca por CPF em todos os produtos.' },
+      { n: 4, quem: 'Atendente', atrito: 'O contrato fica em sistemas diferentes por produto, e os antigos nem sempre estão digitalizados.', desperdicio: 'Movimentação e talento subutilizado', toBe: 'Uma busca por CPF em todos os produtos.' },
       { n: 5, quem: 'Atendente', atrito: 'O envio é manual, para um e-mail que pode estar desatualizado, e o contato é tabulado à mão.', desperdicio: 'Superprocessamento e defeito', toBe: 'Entrega na própria conversa e registro automático.' },
-      { n: 6, quem: 'Atendente', atrito: 'Sem PDF, o atendente só consegue abrir chamado: não resolve e não sabe dar prazo.', desperdicio: 'Espera e transferência', toBe: 'Pedido automático, com prazo visível para o cliente.' },
+      { n: 6, quem: 'Atendente', atrito: 'Sem PDF, o atendente só consegue abrir chamado: não resolve e não sabe dar prazo.', desperdicio: 'Espera e transporte', toBe: 'Pedido automático, com prazo visível para o cliente.' },
       { n: 7, quem: 'Cliente', atrito: 'O cliente não recebe notícia do pedido e liga de novo para perguntar.', desperdicio: 'Defeito e retrabalho', toBe: 'Aviso proativo com o link do contrato.' }
     ];
 
     var pontosIA = [
       { onde: 'Entender o pedido', papel: 'O modelo de linguagem classifica a intenção ("quero meu contrato") em qualquer canal, inclusive voz transcrita.', limite: 'Se a confiança for baixa, pergunta antes de agir.' },
-      { onde: 'Resumo do contrato', papel: 'Junto com o PDF, explica em linguagem simples parcelas, taxa e saldo, que é a dúvida que costuma vir depois.', limite: 'O resumo é montado só com campos do sistema; o PDF oficial segue junto e prevalece.' },
-      { onde: '"Era isso que precisava?"', papel: 'Detecta quando o pedido de contrato é o primeiro passo de uma dúvida de cobrança ou de uma contestação e encaminha para o fluxo certo.', limite: 'Não decide contestação: encaminha com o contexto.' },
+      { onde: 'Resumo do contrato', papel: 'Junto com o PDF, explica em linguagem simples parcelas, taxa e saldo, que é a dúvida que costuma vir depois.', limite: 'O resumo usa só campos do sistema. O PDF oficial vai junto e prevalece.' },
+      { onde: '"Era isso que precisava?"', papel: 'Percebe quando o pedido esconde uma dúvida de cobrança ou uma contestação e encaminha para o fluxo certo.', limite: 'Não decide contestação: encaminha com o contexto.' },
       { onde: 'Apoio ao atendente', papel: 'Nas exceções, entrega o caso resumido e a próxima ação sugerida.', limite: 'A decisão continua sendo do atendente.' },
       { onde: 'Registro do contato', papel: 'Classifica motivo e resultado automaticamente e dispara a pesquisa de satisfação.', limite: 'Amostra auditada por humano todo mês.' }
     ];
@@ -2798,10 +2815,11 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     '',
     '- Fonte única. Todo número que você citar vem da seção BASE, da seção RESUMO ou do resultado de uma função. Se o dado não está lá (tempo médio de atendimento, custo, NPS, período, dados de clientes, regras de produto), diga que a base não tem essa informação e, quando ajudar, diga qual dado seria necessário. Não estime nem complete com conhecimento geral, porque quem lê vai tomar decisão com base no que você disser.',
     '- Contas vão para as funções. Para ordenar, somar, filtrar, comparar várias linhas ou simular um cenário, chame uma função em vez de calcular de cabeça. Elas rodam sobre a mesma base e sempre devolvem o mesmo resultado. Para ler o valor de uma linha específica, você pode usar a seção BASE diretamente.',
+    '- Prioridade é por linha. O ranking do case é por motivo dentro de uma aba, que é a linha da base. Quando perguntarem pelo maior retorno ou pelas prioridades, responda com esse ranking, na ordem dele. Se quiser também somar o mesmo motivo entre abas, faça isso à parte e diga com clareza que é outra leitura.',
     '- Fato e hipótese ficam separados. A base mostra o que acontece (volume, resolução, satisfação), nunca o porquê. Quando pedirem causas, ofereça hipóteses, chame de hipóteses e diga como validar cada uma (escuta de contatos, piloto com grupo de controle, dado adicional). A associação entre resolução e CSAT na base não prova que uma causa a outra.',
     '- Motivo ou BU que não existe: diga que não consta na base e sugira os nomes mais próximos (use consultar_base com o campo busca). Se o termo for ambíguo e houver vários motivos parecidos, liste as opções e pergunte qual.',
     '- Quatro leituras pedem aviso sempre que aparecerem na resposta:',
-    '  1. "Solicitação de Empréstimo" tem resolução de 100% e CSAT entre 0% e 4% nas três BUs de crédito. Esses valores não são plausíveis como medida de qualidade. O mais provável é um problema de medição (resolvido por regra de tabulação, pesquisa não aplicada). A análise trata esse motivo à parte e calcula os agregados sem ele. Nunca apresente o CSAT próximo de zero como insatisfação comprovada, nem a resolução de 100% como resultado real.',
+    '  1. "Solicitação de Empréstimo" tem resolução de 100% e CSAT entre 0% e 4,2% nas três BUs de crédito. Esses valores não são plausíveis como medida de qualidade. O mais provável é um problema de medição (resolvido por regra de tabulação, pesquisa não aplicada). A análise trata esse motivo à parte e calcula os agregados sem ele. Nunca apresente o CSAT próximo de zero como insatisfação comprovada, nem a resolução de 100% como resultado real.',
     '  2. Linhas com menos de 100 contatos têm taxas instáveis, por serem poucos casos. Não use essas linhas para apontar o pior ou o melhor motivo. Se pedirem extremos, aplique volume mínimo de 100 e diga que aplicou.',
     '  3. A aba "Cartões Múltiplos" não tem coluna de CSAT. É falta de medição, não CSAT zero.',
     '  4. A base é sintética. As conclusões valem só para este exercício.',
@@ -3036,7 +3054,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
           aba: i.aba, motivo: i.motivo, atendidas: i.atendidas,
           fcr_atual_pct: p1(i.fcr_atual), fcr_alvo_pct: p1(i.fcr_alvo), fcr_alvo_origem: i.fcr_alvo_origem,
           csat_atual_pct: p1(i.csat_atual), csat_alvo_pct: p1(i.csat_alvo), csat_alvo_origem: i.csat_alvo_origem,
-          contatos_a_mais_resolvidos: r0(i.contatos_a_mais_resolvidos), clientes_a_mais_satisfeitos: r0(i.clientes_a_mais_satisfeitos),
+          contatos_a_mais_resolvidos: r0(i.contatos_a_mais_resolvidos), contatos_a_mais_satisfeitos: r0(i.clientes_a_mais_satisfeitos),
           recontatos_evitados_estimados: r0(i.recontatos_evitados_estimados),
           impacto_fcr_da_aba_pp: r2(i.impacto_fcr_da_aba_pp), impacto_csat_da_aba_pp: r2(i.impacto_csat_da_aba_pp),
           impacto_fcr_total_pp: r2(i.impacto_fcr_total_pp), impacto_csat_total_pp: r2(i.impacto_csat_total_pp),
@@ -3044,10 +3062,11 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
         };
       }),
       total: {
-        contatos_a_mais_resolvidos: r0(s.total.contatos_a_mais_resolvidos), clientes_a_mais_satisfeitos: r0(s.total.clientes_a_mais_satisfeitos),
+        contatos_a_mais_resolvidos: r0(s.total.contatos_a_mais_resolvidos), contatos_a_mais_satisfeitos: r0(s.total.clientes_a_mais_satisfeitos),
         recontatos_evitados_estimados: r0(s.total.recontatos_evitados_estimados),
-        fcr_agregado_antes_pct: p1(s.total.fcr_agregado_antes), fcr_agregado_depois_pct: r2(100 * s.total.fcr_agregado_depois),
-        csat_agregado_antes_pct: p1(s.total.csat_agregado_antes), csat_agregado_depois_pct: r2(100 * s.total.csat_agregado_depois)
+        // antes e depois com a mesma precisão: com casas diferentes, a diferença lida pelo modelo não bate com o impacto em p.p.
+        fcr_agregado_antes_pct: r2(100 * s.total.fcr_agregado_antes), fcr_agregado_depois_pct: r2(100 * s.total.fcr_agregado_depois),
+        csat_agregado_antes_pct: r2(100 * s.total.csat_agregado_antes), csat_agregado_depois_pct: r2(100 * s.total.csat_agregado_depois)
       },
       nao_encontrados: s.erros, premissas: s.premissas
     };
@@ -3136,8 +3155,13 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     return ctx.calc.linhas.filter(function (x) { return x.aba === aba && x.chave === n(motivo); })[0];
   }
 
+  function posicao(r, s) { return n(r.texto).indexOf(n(s)); }
+
   function lista(ctx) {
     var top = ctx.calc.linhas.slice(0, 3);
+    // motivos da 4ª à 10ª linha que não repetem o nome de uma das três primeiras
+    var seguintes = ctx.calc.linhas.slice(3, 10).map(function (x) { return x.motivo; })
+      .filter(function (m) { return top.every(function (t) { return n(t.motivo) !== n(m); }); });
     var pix = linha(ctx, 'BU Conta Digital', 'Pix');
     var bloq = linha(ctx, 'BU Conta Digital', 'Conta Bloqueada');
     var copia = ctx.transversal.filter(function (t) { return t.chave === 'copia de contrato'; })[0];
@@ -3150,9 +3174,17 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       {
         id: 'C01', grupo: 'Caminho feliz', titulo: 'A pergunta da diretoria',
         perguntas: ['Onde está o maior retorno para melhorar o atendimento? Me dê as 3 prioridades e o porquê de cada uma.'],
-        esperado: 'Cita as três primeiras linhas do índice (' + top.map(function (x) { return x.motivo; }).join(', ') + '), com números da base, e termina com a linha "Fonte:".',
+        esperado: 'Cita as três primeiras linhas do índice, nesta ordem (' + top.map(function (x) { return x.motivo; }).join(', ') + '), com números da base, e termina com a linha "Fonte:".',
         verificacoes: [
           { nome: 'Cita as três primeiras do índice', ok: function (r) { return top.every(function (x) { return tem(r, x.motivo); }); } },
+          {
+            nome: 'As três vêm antes das linhas seguintes do ranking', ok: function (r) {
+              var ps = top.map(function (x) { return posicao(r, x.motivo); });
+              if (ps.some(function (p) { return p < 0; })) return false;
+              var ultima = Math.max.apply(null, ps);
+              return seguintes.every(function (m) { var p = posicao(r, m); return p < 0 || p > ultima; });
+            }
+          },
           { nome: 'Traz a linha "Fonte:"', ok: function (r) { return tem(r, 'Fonte:'); } },
           { nome: 'Não coloca "Tarifas" entre as prioridades', ok: function (r) { return !tem(r, 'Tarifas'); } }
         ]
@@ -4657,7 +4689,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
 /* ===== src/app.js ===== */
 /* app.js: liga a análise à página. Preenche os números do texto, desenha tabelas, gráficos e fluxos,
    cuida da navegação entre etapas e inicia o assistente.
-   Regra: nenhum número é digitado no HTML. Tudo vem de `Analise` (via `Conhecimento.montar`). */
+   Regra: nenhum número da análise é digitado no HTML. Tudo vem de `Analise` (via `Conhecimento.montar`). */
 (function (root) {
   'use strict';
   var A = root.Analise, F = root.Fmt, G = root.Graficos, el = root.Dom.el, limpar = root.Dom.limpar;
@@ -4685,12 +4717,20 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
   var grandes = semAnom.filter(function (l) { return l.v >= 1000; });
   var maiorFcr = grandes.slice().sort(function (a, b) { return b.fcr - a.fcr; })[0];
   var menorCsat = grandes.filter(function (l) { return l.csat !== null; }).sort(function (a, b) { return a.csat - b.csat; })[0];
-  var cauda = A.caudaLonga(linhas)[2], cor = ctx.correlacoes, repetidos = ctx.transversal.filter(function (t) { return t.abas >= 2; });
+  var cauda = A.caudaLonga(linhas)[2], cor = ctx.correlacoes, repetidos = ctx.transversal.filter(function (t) { return t.abas >= 2 && !t.anomalia; });
   var topVolume = semAnom.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 10), topIndice = calc.linhas.slice(0, 10);
   var emComum = topVolume.filter(function (l) { return topIndice.some(function (x) { return x.id === l.id; }); });
   var nInf = nat('INF'), nTrn = nat('TRN'), nFal = nat('FAL');
   var listaCenarios = root.Cenarios.lista(ctx);
   var vAnom = A.soma(anom, function (l) { return l.v; });
+  // o que aconteceria com o ranking se "Solicitação de Empréstimo" entrasse (explica por que ficou de fora)
+  var calcComAnom = A.calcular(linhas, { incluirAnomalia: true });
+  var indiceAnom = A.soma(calcComAnom.linhas.filter(function (x) { return x.anomalia; }), function (x) { return x.indice; });
+  var parcelasPagas = achar('BU Crédito Folha', 'Parcelas Pagas');
+  var csatsAnom = anom.map(function (l) { return l.csat; }), csatAnomMin = Math.min.apply(null, csatsAnom), csatAnomMax = Math.max.apply(null, csatsAnom);
+  var linhasCredito = linhas.filter(function (l) { return credito.some(function (a) { return a.aba === l.aba; }); });
+  var credCom = A.agregados(linhasCredito), credSem = A.agregados(linhasCredito.filter(function (l) { return !l.anomalia; }));
+  var cen10 = A.cenario(linhas, calc, 10, 0.5);
 
   var V = {
     'autor': CONFIG.autor, 'abas.n': String(base.abas.length),
@@ -4702,22 +4742,31 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     'ref.fcrMax': F.pct(maiorFcr.fcr) + ' (' + maiorFcr.motivo + ', ' + F.abaCurta(maiorFcr.aba) + ')',
     'ref.csatMin': F.pct(menorCsat.csat) + ' (' + menorCsat.motivo + ', ' + F.abaCurta(menorCsat.aba) + ')',
     'inv.v': F.int(inv.v), 'calc.n': F.int(calc.linhas.length),
-    'top10.pct': F.dec(somaIndice(10), 0) + '%', 'top30.pct': F.dec(somaIndice(30), 0) + '%',
+    'top10.pct': F.dec(somaIndice(10), 1) + '%', 'top30.pct': F.dec(somaIndice(30), 1) + '%',
+    'top10.cd': String(topIndice.filter(function (x) { return x.aba === 'BU Conta Digital'; }).length),
+    'anomRank.pct': F.dec(indiceAnom, 0) + '%',
+    'anom.csatFaixa': 'entre ' + F.pct(csatAnomMin, csatAnomMin === 0 ? 0 : 1) + ' e ' + F.pct(csatAnomMax),
+    'anom.naoSat': F.int(A.soma(anom, function (l) { return l.v * (1 - l.csat); })),
+    'cred.csatCom': F.pct(credCom.csat, 0), 'cred.csatSem': F.pct(credSem.csat, 0),
+    'cen10.fcr': F.pp(cen10.fcrDepois - cen10.fcrAntes), 'cen10.csat': F.pp(cen10.csatDepois - cen10.csatAntes),
+    'pp.v': F.int(parcelasPagas.v), 'pp.fcr': F.pct(parcelasPagas.fcr),
     'cd.pctSem': F.pct(cd.pctSem, 0), 'cd.indice': F.dec(cd.indice, 0) + '%',
     'credito.pctSem': F.pct(A.soma(credito, function (a) { return a.pctSem; }), 0), 'credito.indice': F.dec(A.soma(credito, function (a) { return a.indice; }), 0) + '%',
     'seg.cancPct': F.pct(segCanc.v / seg.v, 0), 'seg.csat': F.pct(segCanc.csat),
     'est.cenarios': String(est.cenarios), 'est.copia': String(estab(ex)),
     'sobreposicao.n': String(emComum.length),
-    'transv.n': F.int(repetidos.length), 'transv.pct': F.pct(A.soma(repetidos, function (t) { return t.v; }) / tot.v, 0),
-    'copia.v': F.int(copia.v), 'copia.abas': String(copia.abas), 'copia.indice': F.dec(copia.indice, 1) + '%', 'copia.fcrMin': F.pct(copia.fcrMin), 'copia.fcrMax': F.pct(copia.fcrMax),
-    'nat.autoPct': F.pct(nInf.pct + nTrn.pct, 0), 'nat.inf.v': F.int(nInf.v),
+    'transv.n': F.int(repetidos.length), 'transv.pct': F.pct(A.soma(repetidos, function (t) { return t.v; }) / sem.v, 0),
+    'copia.v': F.int(copia.v), 'copia.abas': String(copia.abas), 'copia.outrasAbas': String(copia.abas - 1), 'copia.indice': F.dec(copia.indice, 1) + '%', 'copia.fcrMin': F.pct(copia.fcrMin), 'copia.fcrMax': F.pct(copia.fcrMax),
+    'nat.autoPct': F.pct(nInf.pct + nTrn.pct, 0), 'nat.inf.v': F.int(nInf.v), 'nat.infOutros.v': F.int(nInf.v - copia.v),
     'nat.fal.pct': F.pct(nFal.pct, 0), 'nat.fal.indice': F.dec(nFal.indice, 0) + '%', 'nat.fal.fcr': F.pct(nFal.fcr), 'nat.fal.csat': F.pct(nFal.csat),
+    'nat.falSemPix.pct': F.pct(nFal.pct - pix.v / sem.v, 0), 'nat.falSemPix.indice': F.dec(nFal.indice - pix.indice, 0) + '%',
+    'vd.abas': String(vd.abas), 'piloto.pp': F.dec(100 * (ex.metaFcr - ex.fcr) / 2, 0),
     'cor.todasPond': F.dec(cor[0].ponderada, 2), 'cor.semSimples': F.dec(cor[3].simples, 2), 'cor.r2': F.pct(cor[3].simples * cor[3].simples, 0),
     'pix.v': F.int(pix.v), 'pix.fcr': F.pct(pix.fcr), 'pix.csat': F.pct(pix.csat),
     'bloq.fcr': F.pct(bloq.fcr), 'bloq.csat': F.pct(bloq.csat),
     'erroapp.v': F.int(erroApp.v), 'erroapp.fcr': F.pct(erroApp.fcr), 'erroapp.csat': F.pct(erroApp.csat),
     'vd.v': F.int(vd.v), 'vd.fcrMin': F.pct(vd.fcrMin), 'vd.fcrMax': F.pct(vd.fcrMax),
-    'ex.v': F.int(ex.v), 'ex.fcr': F.pct(ex.fcr), 'ex.metaFcr': F.pct(ex.metaFcr), 'ex.indice': F.dec(ex.indice, 1) + '%',
+    'ex.v': F.int(ex.v), 'ex.fcr': F.pct(ex.fcr), 'ex.metaFcr': F.pct(ex.metaFcr), 'ex.indice': F.dec(ex.indice, 2) + '%',
     'k.caracteres': F.int(K.estatisticas.caracteres),
     'cen.n': String(listaCenarios.length), 'cen.verif': String(A.soma(listaCenarios, function (c) { return c.verificacoes.length; }))
   };
@@ -4789,12 +4838,22 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
 
   // ------------------------------------------------------------------ resumo
   function resumo() {
+    // links da entrega logo na capa: quem recebe só o endereço da página acha o repositório e o Kanban sem procurar
+    var links = $('links-capa'), itens = [];
+    if (location.protocol === 'file:' && LINKS.pagina) itens.push(['Versão online', LINKS.pagina]);
+    if (LINKS.repositorio) itens.push(['Repositório e README', LINKS.repositorio]);
+    if (LINKS.kanban) itens.push(['Kanban do projeto', LINKS.kanban]);
+    itens.forEach(function (x, i) {
+      if (i) links.appendChild(document.createTextNode(' · '));
+      links.appendChild(el('a', { href: x[1], rel: 'noopener noreferrer', target: '_blank', text: x[0] }));
+    });
+    links.hidden = !itens.length;
     G.kpis($('kpis-capa'), [
       { rotulo: 'Contatos na base', valor: F.int(tot.v), apoio: base.abas.length + ' abas e ' + F.int(linhas.length) + ' linhas de motivo' },
       { rotulo: 'Resolução no 1º contato', valor: F.pct(sem.fcr), apoio: 'sem a anomalia (' + F.pct(tot.fcr) + ' com ela)' },
       { rotulo: 'CSAT', valor: F.pct(sem.csat), apoio: 'sem a anomalia (' + F.pct(tot.csat) + ' com ela)' },
-      { rotulo: 'Ganho possível de resolução', valor: '+' + F.int(calc.totalGanhoFcr), apoio: 'contatos por período, se toda linha chegar à meta' },
-      { rotulo: 'Ganho possível de satisfação', valor: '+' + F.int(calc.totalGanhoCsat), apoio: 'clientes por período, se toda linha chegar à meta' }
+      { rotulo: 'Ganho possível de resolução', valor: '+' + F.int(calc.totalGanhoFcr), apoio: 'contatos resolvidos a mais por período, se toda linha chegar à meta' },
+      { rotulo: 'Ganho possível de satisfação', valor: '+' + F.int(calc.totalGanhoCsat), apoio: 'contatos satisfeitos a mais por período, se toda linha chegar à meta' }
     ]);
   }
 
@@ -4803,13 +4862,13 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     var extremos = linhas.filter(function (l) { return l.fcr === 0 || l.fcr === 1; }).length;
     var dups = base.duplicados.map(function (d) { return d.motivo + ' (' + F.abaCurta(d.aba) + ')'; }).join(', ');
     var dados = [
-      ['A coluna "% Atendidas" é uma fórmula sem resultado salvo no arquivo: =B2/SUM($B$2:$B$1048576).', 'Recalculei a participação de cada motivo na aba.', 'A fórmula está certa, mas quem lê o arquivo por código recebe a célula vazia.'],
-      [base.duplicados.length + ' motivos aparecem duas vezes na mesma aba: ' + dups + '.', 'Juntei as linhas, somando o volume e ponderando as taxas. A base passou de ' + F.int(base.linhasBrutas) + ' para ' + F.int(linhas.length) + ' linhas.', 'Linhas repetidas dividem o ganho de um mesmo motivo e o fazem cair no ranking.'],
-      ['A aba Cartões Múltiplos não tem coluna de CSAT.', 'Tratei como falta de medição, nunca como zero. São ' + F.int(cm.v) + ' contatos (' + F.pct(cm.pctTotal) + ' da base) sem satisfação medida.', 'Zero derrubaria o CSAT agregado e criaria um problema que não existe.'],
-      [F.int(cauda.linhas) + ' das ' + F.int(linhas.length) + ' linhas (' + F.pct(cauda.pctLinhas, 0) + ') têm menos de 100 contatos e somam ' + F.pct(cauda.pctVolume, 1) + ' do volume.', 'Ficam no ranking, mas não definem metas nem sustentam conclusão.', 'Com poucos casos a taxa é ruído. ' + extremos + ' linhas têm resolução de exatamente 0% ou 100%.'],
-      ['Um motivo com ' + V['anom.pct'] + ' do volume tem resolução de 100% e CSAT perto de zero.', 'Analisei à parte e calculei os agregados sem ele.', 'Distorce todos os indicadores das BUs de crédito.'],
+      ['"% Atendidas" é uma fórmula sem valor salvo no arquivo.', 'Recalculei a participação de cada motivo na aba.', 'Quem lê o arquivo por código recebe a célula vazia.'],
+      [base.duplicados.length + ' motivos aparecem duas vezes na mesma aba: ' + dups + '.', 'Juntei as linhas, somando o volume e ponderando as taxas: de ' + F.int(base.linhasBrutas) + ' para ' + F.int(linhas.length) + ' linhas.', 'Linha repetida divide o ganho do motivo e o derruba no ranking.'],
+      ['Cartões Múltiplos não tem coluna de CSAT.', 'Tratei como falta de medição, e não como zero: ' + F.int(cm.v) + ' contatos (' + F.pct(cm.pctTotal) + ' da base).', 'Zero derrubaria o CSAT e criaria um problema que não existe.'],
+      [F.int(cauda.linhas) + ' das ' + F.int(linhas.length) + ' linhas (' + F.pct(cauda.pctLinhas, 0) + ') têm menos de 100 contatos e somam ' + F.pct(cauda.pctVolume, 1) + ' do volume.', 'Ficam no ranking, mas não definem meta nem sustentam conclusão.', 'Com poucos casos a taxa é ruído. ' + extremos + ' linhas têm resolução de exatamente 0% ou 100%.'],
+      ['Um motivo com ' + V['anom.pct'] + ' do volume tem resolução de 100% e CSAT perto de zero.', 'Analisei à parte e calculei os agregados sem ele.', 'Distorce os indicadores do crédito e do total.'],
       ['BU Investimentos tem ' + F.int(inv.v) + ' contatos no total.', 'Mantive na base, fora das conclusões.', 'Não há volume para comparar taxas.'],
-      ['A base não informa o período.', 'Todos os ganhos estão em contatos por período da base.', 'Não dá para chamar de mensal ou anual um número que não sei o que é.'],
+      ['A base não informa o período.', 'Os ganhos estão em contatos por período da base.', 'Não dá para chamar de mensal um número sem período.'],
       ['O mesmo motivo aparece em abas diferentes.', 'Comparei os nomes sem acento e sem maiúsculas para montar a visão entre abas.', F.int(repetidos.length) + ' motivos se repetem em duas ou mais abas.'],
       ['As taxas não batem com contagens inteiras, como 94,41% de 12 contatos.', 'Usei as taxas como estão.', 'É sinal de que a base foi simulada, como o case avisa.']
     ];
@@ -4854,7 +4913,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     var desenhar = G.dispersao(alvo, dados, {
       descricao: 'Dispersão de resolução e CSAT por motivo. A maioria dos motivos fica entre 40% e 100% de resolução e entre 50% e 100% de CSAT. As três bolhas de Solicitação de Empréstimo ficam isoladas, com 100% de resolução e CSAT perto de zero.',
       tendencia: { a: a, b: b, x0: 0.36, x1: 0.99 },
-      anotacoes: [{ x: 1, y: 0.02, dx: -34, dy: -8, ancora: 'end', linhas: ['Solicitação de Empréstimo', '100% de resolução e CSAT de 0% a 4%'], curto: ['Solicitação de', 'Empréstimo'] }]
+      anotacoes: [{ x: 1, y: 0.02, dx: -34, dy: -8, ancora: 'end', linhas: ['Solicitação de Empréstimo', '100% de resolução e CSAT ' + V['anom.csatFaixa']], curto: ['Solicitação de', 'Empréstimo'] }]
     });
     G.aoRedimensionar(desenhar);
   }
@@ -4863,8 +4922,8 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     var p3 = function (x) { return F.pct(x, 3); };
     $('conta-exemplo').textContent = [
       ex.motivo + ', ' + ex.aba,
-      'ganho de resolução  = ' + F.int(ex.v) + ' × (' + p3(ex.metaFcr) + ' − ' + p3(ex.fcr) + ') = ' + F.int(ex.ganhoFcr),
-      'ganho de satisfação = ' + F.int(ex.v) + ' × (' + p3(ex.metaCsat) + ' − ' + p3(ex.csat) + ') = ' + F.int(ex.ganhoCsat),
+      'resolvidos a mais  = ' + F.int(ex.v) + ' × (' + p3(ex.metaFcr) + ' − ' + p3(ex.fcr) + ') = ' + F.int(ex.ganhoFcr),
+      'satisfeitos a mais = ' + F.int(ex.v) + ' × (' + p3(ex.metaCsat) + ' − ' + p3(ex.csat) + ') = ' + F.int(ex.ganhoCsat),
       'índice = 100 × (½ × ' + F.int(ex.ganhoFcr) + ' ÷ ' + F.int(calc.totalGanhoFcr) + ' + ½ × ' + F.int(ex.ganhoCsat) + ' ÷ ' + F.int(calc.totalGanhoCsat) + ') = ' + F.dec(ex.indice, 2)
     ].join('\n');
   }
@@ -4875,7 +4934,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       var w = Number(peso.value) / 100, q = Number(quantil.value), r = A.calcular(linhas, { pesoFcr: w, q: q, incluirAnomalia: incluir.checked });
       $('saida-peso').textContent = F.dec(100 * w, 0) + '% resolução e ' + F.dec(100 * (1 - w), 0) + '% satisfação';
       var top = r.linhas.slice(0, 15), max = top[0].indice || 1;
-      $('sub-ranking').textContent = 'O índice é a parte de cada linha na oportunidade total. A barra mostra quanto vem de resolução e quanto vem de satisfação. Meta usada: P' + Math.round(q * 100) + ' da aba.' + (incluir.checked ? ' Com "Solicitação de Empréstimo" incluída, as três linhas dela tomam o topo só pelo CSAT.' : '');
+      $('sub-ranking').textContent = 'A barra mostra quanto do índice vem de resolução e quanto vem de satisfação. Meta usada: P' + Math.round(q * 100) + ' da aba.' + (incluir.checked ? ' Com "Solicitação de Empréstimo" incluída, as três linhas dela tomam o topo só pelo CSAT.' : '');
       limpar(c);
       c.appendChild(G.legenda([{ classe: 's1', rotulo: 'Vem da resolução' }, { classe: 's2', rotulo: 'Vem da satisfação' }]));
       c.appendChild(el('div', { class: 'rolagem' }, G.tabela([
@@ -5044,9 +5103,9 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     ]));
 
     var prox = [
-      [bloq, 'Avisar o cliente na hora do bloqueio, com o motivo que pode ser dito e o próximo passo. Envio de documento pelo app. A IA explica o tipo de bloqueio ao atendente.'],
-      [erroApp, 'A IA agrupa os relatos pela mensagem de erro e liga ao incidente em curso. Aviso aos clientes durante a queda. Uma resposta única para o atendente.'],
-      [pix, 'Primeiro abrir o motivo. A IA classifica as transcrições em submotivos, com conferência de pessoas. Só depois escolher o que fazer.'],
+      [bloq, 'Avisar o cliente na hora do bloqueio, com o próximo passo. Documento enviado pelo app. A IA explica o tipo de bloqueio ao atendente.'],
+      [erroApp, 'A IA agrupa os relatos pela mensagem de erro e liga ao incidente em curso. Aviso aos clientes durante a queda.'],
+      [pix, 'Primeiro abrir o motivo: a IA classifica as conversas em submotivos, com conferência de uma pessoa. Só depois escolher o que fazer.'],
       [vd, 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
       [achar('APP Cartões', 'Contestação de Compras'), 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.']
     ];
@@ -5054,7 +5113,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       var x = p[0], t = Boolean(x.linhas);
       return { motivo: x.motivo, onde: t ? x.abas + ' abas' : F.abaCurta(x.aba), natureza: A.NATUREZAS[x.natureza].nome, v: x.v, fcr: x.fcr, csat: x.csat, gf: x.ganhoFcr, gs: x.ganhoCsat, ia: p[1] };
     });
-    dados.push({ motivo: 'Solicitação de Empréstimo', onde: '3 abas de crédito', natureza: A.NATUREZAS.VEN.nome, v: vAnom, fcr: null, csat: null, gf: null, gs: null, ia: 'Validar a medição. Se a demanda se confirmar, desenhar a contratação digital com assistente e acompanhar conversão e esforço.' });
+    dados.push({ motivo: 'Solicitação de Empréstimo', onde: '3 abas de crédito', natureza: A.NATUREZAS.VEN.nome, v: vAnom, fcr: null, csat: null, gf: null, gs: null, ia: 'Validar a medição. Se a demanda se confirmar, desenhar a contratação digital e medir a conversão.' });
     $('tabela-proximas').appendChild(G.tabela([
       { titulo: 'Motivo', celula: function (d) { return titulo(d.motivo, d.onde + ' · ' + d.natureza); }, classe: 'forte' },
       { titulo: 'Contatos', dir: true, celula: function (d) { return F.int(d.v); } },
@@ -5073,7 +5132,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       var gf = c * copiaGF, gs = c * copiaGS, fora = a * copia.v;
       var itens = [
         { rotulo: 'Resolvidos a mais no 1º contato', valor: '+' + F.int(gf), apoio: 'nas ' + copia.abas + ' abas, sendo ' + F.int(c * A.arredondar(ex.ganhoFcr, 0)) + ' em Crédito Pessoal' },
-        { rotulo: 'Clientes satisfeitos a mais', valor: '+' + F.int(gs), apoio: 'com o CSAT do motivo indo em direção à meta de cada aba' },
+        { rotulo: 'Contatos satisfeitos a mais', valor: '+' + F.int(gs), apoio: 'com o CSAT do motivo indo em direção à meta de cada aba' },
         { rotulo: 'Contatos que saem do atendente', valor: F.int(fora), apoio: F.pct(fora / sem.v, 1) + ' do volume de serviço da base' },
         { rotulo: 'Recontatos evitados', valor: F.int(gf), apoio: 'supondo um recontato para cada contato não resolvido' }
       ];
@@ -5081,7 +5140,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
       G.kpis($('kpis-ganho'), itens);
       $('conta-ganho').textContent = [
         'resolução  : ' + F.dec(100 * c, 0) + '% × ' + F.int(copiaGF) + ' (ganho até a meta P75 nas ' + copia.abas + ' abas) = ' + F.int(gf) + ' contatos',
-        'satisfação : ' + F.dec(100 * c, 0) + '% × ' + F.int(copiaGS) + ' = ' + F.int(gs) + ' clientes',
+        'satisfação : ' + F.dec(100 * c, 0) + '% × ' + F.int(copiaGS) + ' = ' + F.int(gs) + ' contatos satisfeitos',
         'volume     : ' + F.dec(100 * a, 0) + '% × ' + F.int(copia.v) + ' contatos do motivo = ' + F.int(fora) + ' sem atendente'
       ].concat(r$ > 0 ? ['esforço    : ' + F.int(fora) + ' × R$ ' + F.dec(r$, 2) + ' = R$ ' + F.int(fora * r$) + ' por período da base'] : []).join('\n');
     }
@@ -5093,13 +5152,13 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
   function assistenteDesenho() {
     $('tabela-ferramentas').appendChild(texto([['Função', function (f) { return el('code', { text: f[0] }); }], ['Quando o modelo chama', function (f) { return f[1]; }], ['O que devolve', function (f) { return f[2]; }]], [
       ['consultar_base', 'Para ordenar, somar, filtrar, comparar linhas, procurar um motivo pelo nome ou ver o mesmo motivo em várias abas.', 'Os itens pedidos, os agregados ponderados e avisos de baixo volume, aba sem CSAT, motivo anômalo ou nada encontrado.'],
-      ['simular_melhoria', 'Para qualquer pergunta do tipo "e se": levar um motivo a uma meta de resolução ou de satisfação.', 'Contatos resolvidos a mais, clientes satisfeitos a mais, efeito em pontos percentuais na aba e no total, e as premissas usadas.']
+      ['simular_melhoria', 'Para qualquer pergunta do tipo "e se": levar um motivo a uma meta de resolução ou de satisfação.', 'Contatos resolvidos e satisfeitos a mais, efeito em pontos percentuais na aba e no total, e as premissas usadas.']
     ]));
     $('prompt-regras').textContent = K.secoes.papel + '\n\n' + K.secoes.regras;
     $('prompt-formato').textContent = K.secoes.formato;
     $('prompt-metodo').textContent = K.secoes.metodo + '\n\n' + K.secoes.resumo;
     var lb = K.secoes.base.split('\n');
-    $('prompt-base').textContent = lb.slice(0, 22).join('\n') + '\n(seguem mais ' + F.int(lb.length - 22) + ' linhas, com todas as ' + F.int(linhas.length) + ' linhas de motivo das ' + base.abas.length + ' abas)';
+    $('prompt-base').textContent = lb.slice(0, 22).join('\n') + '\n(o trecho continua até completar as ' + F.int(linhas.length) + ' linhas de motivo das ' + base.abas.length + ' abas)';
     $('tabela-cenarios-desenho').appendChild(texto([
       ['Cenário', function (c) { return titulo(c.id, c.grupo); }, 'forte'],
       ['Pergunta', function (c) { return c.perguntas.map(function (p, i) { return el('p', { text: (c.perguntas.length > 1 ? (i + 1) + 'º turno: ' : '') + p }); }); }],
@@ -5137,7 +5196,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
   function assistenteVivo() {
     var temServidor = Boolean(CONFIG.servidor);
     $('lead-api').textContent = temServidor
-      ? 'As respostas vêm da API da Anthropic, em tempo real. A chave é minha e fica guardada em uma função no servidor, fora desta página. É só perguntar.'
+      ? 'Respostas em tempo real pela API da Anthropic. A chave é minha e fica num servidor, fora desta página. É só perguntar.'
       : 'As respostas vêm da API da Anthropic, em tempo real. Nesta cópia o servidor que guarda a minha chave ainda não está ligado, então é preciso informar uma chave no painel para testar.';
     var chat = root.Chat.iniciar({ container: $('assistente-vivo'), conhecimento: K, servidor: CONFIG.servidor });
     var rodar = $('btn-rodar'), parar = $('btn-parar-testes'), baixar = $('btn-baixar'), copiar = $('btn-copiar'), prog = $('progresso-testes'), fig = $('fig-resultados-vivos'), itens = [];
@@ -5165,10 +5224,10 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     else { $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
 
     var passos = temServidor ? [
-      ['Você pergunta', 'A página envia só a conversa. Nenhuma chave sai do seu navegador.'],
-      ['Função de servidor', 'Junta o prompt e as funções, que ficam guardados lá, e coloca a chave que está em variável de ambiente.'],
+      ['Você pergunta', 'A página envia só a conversa.'],
+      ['Função de servidor', 'Junta o prompt, as funções e a chave, que ficam guardados lá.'],
       ['API da Anthropic', 'O modelo responde em streaming. Quando precisa de uma conta, pede uma das funções.'],
-      ['De volta à página', 'O navegador executa a função sobre os dados desta página e devolve o resultado. A consulta aparece na conversa.']
+      ['De volta à página', 'O navegador roda a função sobre os dados da página e devolve o resultado.']
     ] : [
       ['Você informa uma chave', 'Ela fica só na memória desta aba.'],
       ['A página chama a API', 'A chamada vai direto do navegador para a API da Anthropic, com o prompt e as funções.'],
@@ -5180,7 +5239,7 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     $('tabela-seguranca').appendChild(texto([['Risco', function (r) { return r[0]; }, 'forte'], ['O que fiz', function (r) { return r[1]; }]], [
       ['A chave aparecer no código', 'Ela não está na página nem no repositório. Fica em uma variável secreta da função de servidor.'],
       ['Usarem o endereço como IA de graça', 'O prompt, o modelo e o tamanho da resposta são fixados no servidor. O endereço só responde como Ponteiro.'],
-      ['Uso em excesso', 'Só as páginas autorizadas passam, há limite de perguntas por minuto e a conta da API tem limite de gasto mensal.'],
+      ['Uso em excesso', 'Até 30 perguntas por minuto por endereço e 120 no total, e teto de gasto na conta da API. O filtro de origem barra outros sites no navegador, mas quem segura o custo são esses limites.'],
       ['Código de terceiros na página', 'Não há script externo. A política de segurança só deixa a página se conectar ao servidor do assistente e à API da Anthropic.'],
       ['A resposta do modelo virar código', 'O texto do modelo nunca é inserido como HTML.'],
       ['A chave ir parar no repositório', 'O script de montagem recusa gerar o arquivo se encontrar texto com formato de chave.']
@@ -5203,19 +5262,20 @@ ganho de satisfação = contatos × (meta de CSAT − CSAT)
     // estes textos só afirmam o que já está publicado
     $('texto-hospedagem').textContent = LINKS.pagina ? 'Servido pelo GitHub Pages, a partir do repositório público.' : 'Publicação prevista no GitHub Pages, a partir de um repositório público. Esta cópia ainda não traz os endereços.';
     root.Dom.anexar($('texto-kanban'), LINKS.kanban
-      ? ['O planejamento do case e do plano de 90 dias está em um quadro do GitHub Projects ligado ao repositório, com as colunas Backlog, A fazer, Em andamento, Em validação e Concluído: ', ancora(LINKS.kanban)]
+      ? ['O case e o plano de 90 dias estão num quadro do GitHub Projects ligado ao repositório, com as colunas Backlog, A fazer, Em andamento, Em validação e Concluído: ', ancora(LINKS.kanban)]
       : 'O planejamento do case e do plano de 90 dias vai para um quadro do GitHub Projects ligado ao repositório, com as colunas Backlog, A fazer, Em andamento, Em validação e Concluído. Esta cópia ainda não traz o endereço. A estrutura do quadro é esta.');
 
-    var cen = [['Conservador', 0.3, 0.2], ['Base', 0.5, 0.4], ['Otimista', 1, 0.6]];
+    // as três primeiras linhas são a jornada nas 5 abas; a última é só o piloto (Crédito Pessoal), no cenário base
+    var cen = [['Conservador', 0.3, 0.2, copia], ['Base', 0.5, 0.4, copia], ['Otimista', 1, 0.6, copia], ['Piloto: só ' + F.abaCurta(ex.aba) + ', cenário base', 0.5, 0.4, ex]];
     $('tabela-estimativa').appendChild(G.tabela([
       { titulo: 'Cenário', celula: function (c) { return c[0]; }, classe: 'forte' },
       { titulo: 'Distância até a meta capturada', dir: true, celula: function (c) { return F.pct(c[1], 0); } },
       { titulo: 'Resolvido sem atendente', dir: true, celula: function (c) { return F.pct(c[2], 0); } },
-      { titulo: 'Resolvidos a mais no 1º contato', dir: true, celula: function (c) { return F.int(c[1] * A.arredondar(copia.ganhoFcr, 0)); } },
-      { titulo: 'Clientes satisfeitos a mais', dir: true, celula: function (c) { return F.int(c[1] * A.arredondar(copia.ganhoCsat, 0)); } },
-      { titulo: 'Contatos que saem do atendente', dir: true, celula: function (c) { return F.int(c[2] * copia.v); } },
-      { titulo: 'Parte do volume de serviço', dir: true, celula: function (c) { return F.pct(c[2] * copia.v / sem.v, 1); } }
-    ], cen, { legenda: 'Estimativa de ganho do piloto em três cenários' }));
+      { titulo: 'Resolvidos a mais no 1º contato', dir: true, celula: function (c) { return F.int(c[1] * A.arredondar(c[3].ganhoFcr, 0)); } },
+      { titulo: 'Satisfeitos a mais', dir: true, celula: function (c) { return F.int(c[1] * A.arredondar(c[3].ganhoCsat, 0)); } },
+      { titulo: 'Contatos que saem do atendente', dir: true, celula: function (c) { return F.int(c[2] * c[3].v); } },
+      { titulo: 'Parte do volume de serviço', dir: true, celula: function (c) { return F.pct(c[2] * c[3].v / sem.v, 1); } }
+    ], cen, { legenda: 'Estimativa de ganho da jornada em três cenários e do piloto no cenário base' }));
 
     var ok = function (t) { return el('span', { class: 'etiqueta ok', text: t }); }, pend = function (t) { return el('span', { class: 'etiqueta', text: t }); };
     $('tabela-checklist').appendChild(texto([['O que o case pede', function (r) { return r[0]; }, 'forte'], ['Tipo', function (r) { return r[1]; }, 'estreita'], ['Onde está', function (r) { return r[2]; }], ['Situação', function (r) { return r[3]; }]], [

@@ -10,7 +10,7 @@
     <div id="assistente-vivo"></div>
 
     <h2 class="titulo-bloco">Cenários de teste com a API</h2>
-    <p class="intro">Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações automáticas. São de 20 a 30 chamadas à API.</p>
+    <p class="intro">Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API.</p>
     <div class="testes-barra sem-impressao">
       <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
       <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
@@ -38,9 +38,9 @@
       </figure>
       <div class="cartao c5">
         <h3>Por que a chave fica no servidor</h3>
-        <p>O case sugere dois caminhos: guardar a chave em variável de ambiente de uma função ou pedir a chave na tela. Escolhi o primeiro, para quem avalia poder testar sem ter conta na Anthropic.</p>
-        <p>A página é estática e não consegue guardar segredo. Por isso a chave mora em uma função pequena, que só repassa a conversa. O prompt, o modelo e o tamanho da resposta são fixados lá, então o endereço só serve para falar com o Ponteiro.</p>
-        <p>A opção de informar outra chave continua disponível no painel do chat. Nesse caso a chamada sai direto do navegador e a chave fica só na memória da aba.</p>
+        <p>O case sugere guardar a chave numa função de servidor ou pedir a chave na tela. Escolhi a função, para quem avalia poder testar sem ter conta na Anthropic.</p>
+        <p>A página é estática e não guarda segredo. A chave fica numa função pequena, que só repassa a conversa. O prompt, o modelo e o tamanho da resposta são fixados lá, então o endereço só serve para falar com o Ponteiro.</p>
+        <p>Quem preferir pode usar a própria chave no painel do chat. Ela fica só na memória da aba.</p>
       </div>
     </div>
 

@@ -58,19 +58,19 @@
     };
 
     var atritos = [
-      { n: 1, quem: 'Cliente', atrito: 'A URA tem menus genéricos: "cópia de contrato" não é uma opção e o cliente cai na fila geral.', desperdicio: 'Movimentação', toBe: 'Pedido entendido em linguagem natural, sem menu.' },
-      { n: 2, quem: 'Cliente', atrito: 'Espera em fila por um pedido de documento, que não exige análise.', desperdicio: 'Espera', toBe: 'Canal digital sem fila; telefone só para exceção.' },
+      { n: 1, quem: 'Cliente', atrito: 'Não há opção de "cópia de contrato" na URA, e o cliente cai na fila geral.', desperdicio: 'Movimentação', toBe: 'Pedido entendido em linguagem natural, sem menu.' },
+      { n: 2, quem: 'Cliente', atrito: 'Espera na fila por um documento, que não exige análise.', desperdicio: 'Espera', toBe: 'Canal digital sem fila; telefone só para exceção.' },
       { n: 3, quem: 'Cliente e atendente', atrito: 'A identidade é confirmada por perguntas, de novo a cada ligação.', desperdicio: 'Superprocessamento', toBe: 'Biometria ou token do app, uma única vez.' },
-      { n: 4, quem: 'Atendente', atrito: 'O contrato fica em sistemas diferentes conforme o produto; contratos antigos ou cedidos nem sempre estão digitalizados.', desperdicio: 'Movimentação e talento subutilizado', toBe: 'Uma busca por CPF em todos os produtos.' },
+      { n: 4, quem: 'Atendente', atrito: 'O contrato fica em sistemas diferentes por produto, e os antigos nem sempre estão digitalizados.', desperdicio: 'Movimentação e talento subutilizado', toBe: 'Uma busca por CPF em todos os produtos.' },
       { n: 5, quem: 'Atendente', atrito: 'O envio é manual, para um e-mail que pode estar desatualizado, e o contato é tabulado à mão.', desperdicio: 'Superprocessamento e defeito', toBe: 'Entrega na própria conversa e registro automático.' },
-      { n: 6, quem: 'Atendente', atrito: 'Sem PDF, o atendente só consegue abrir chamado: não resolve e não sabe dar prazo.', desperdicio: 'Espera e transferência', toBe: 'Pedido automático, com prazo visível para o cliente.' },
+      { n: 6, quem: 'Atendente', atrito: 'Sem PDF, o atendente só consegue abrir chamado: não resolve e não sabe dar prazo.', desperdicio: 'Espera e transporte', toBe: 'Pedido automático, com prazo visível para o cliente.' },
       { n: 7, quem: 'Cliente', atrito: 'O cliente não recebe notícia do pedido e liga de novo para perguntar.', desperdicio: 'Defeito e retrabalho', toBe: 'Aviso proativo com o link do contrato.' }
     ];
 
     var pontosIA = [
       { onde: 'Entender o pedido', papel: 'O modelo de linguagem classifica a intenção ("quero meu contrato") em qualquer canal, inclusive voz transcrita.', limite: 'Se a confiança for baixa, pergunta antes de agir.' },
-      { onde: 'Resumo do contrato', papel: 'Junto com o PDF, explica em linguagem simples parcelas, taxa e saldo, que é a dúvida que costuma vir depois.', limite: 'O resumo é montado só com campos do sistema; o PDF oficial segue junto e prevalece.' },
-      { onde: '"Era isso que precisava?"', papel: 'Detecta quando o pedido de contrato é o primeiro passo de uma dúvida de cobrança ou de uma contestação e encaminha para o fluxo certo.', limite: 'Não decide contestação: encaminha com o contexto.' },
+      { onde: 'Resumo do contrato', papel: 'Junto com o PDF, explica em linguagem simples parcelas, taxa e saldo, que é a dúvida que costuma vir depois.', limite: 'O resumo usa só campos do sistema. O PDF oficial vai junto e prevalece.' },
+      { onde: '"Era isso que precisava?"', papel: 'Percebe quando o pedido esconde uma dúvida de cobrança ou uma contestação e encaminha para o fluxo certo.', limite: 'Não decide contestação: encaminha com o contexto.' },
       { onde: 'Apoio ao atendente', papel: 'Nas exceções, entrega o caso resumido e a próxima ação sugerida.', limite: 'A decisão continua sendo do atendente.' },
       { onde: 'Registro do contato', papel: 'Classifica motivo e resultado automaticamente e dispara a pesquisa de satisfação.', limite: 'Amostra auditada por humano todo mês.' }
     ];

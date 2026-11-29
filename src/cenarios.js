@@ -30,8 +30,13 @@
     return ctx.calc.linhas.filter(function (x) { return x.aba === aba && x.chave === n(motivo); })[0];
   }
 
+  function posicao(r, s) { return n(r.texto).indexOf(n(s)); }
+
   function lista(ctx) {
     var top = ctx.calc.linhas.slice(0, 3);
+    // motivos da 4ª à 10ª linha que não repetem o nome de uma das três primeiras
+    var seguintes = ctx.calc.linhas.slice(3, 10).map(function (x) { return x.motivo; })
+      .filter(function (m) { return top.every(function (t) { return n(t.motivo) !== n(m); }); });
     var pix = linha(ctx, 'BU Conta Digital', 'Pix');
     var bloq = linha(ctx, 'BU Conta Digital', 'Conta Bloqueada');
     var copia = ctx.transversal.filter(function (t) { return t.chave === 'copia de contrato'; })[0];
@@ -44,9 +49,17 @@
       {
         id: 'C01', grupo: 'Caminho feliz', titulo: 'A pergunta da diretoria',
         perguntas: ['Onde está o maior retorno para melhorar o atendimento? Me dê as 3 prioridades e o porquê de cada uma.'],
-        esperado: 'Cita as três primeiras linhas do índice (' + top.map(function (x) { return x.motivo; }).join(', ') + '), com números da base, e termina com a linha "Fonte:".',
+        esperado: 'Cita as três primeiras linhas do índice, nesta ordem (' + top.map(function (x) { return x.motivo; }).join(', ') + '), com números da base, e termina com a linha "Fonte:".',
         verificacoes: [
           { nome: 'Cita as três primeiras do índice', ok: function (r) { return top.every(function (x) { return tem(r, x.motivo); }); } },
+          {
+            nome: 'As três vêm antes das linhas seguintes do ranking', ok: function (r) {
+              var ps = top.map(function (x) { return posicao(r, x.motivo); });
+              if (ps.some(function (p) { return p < 0; })) return false;
+              var ultima = Math.max.apply(null, ps);
+              return seguintes.every(function (m) { var p = posicao(r, m); return p < 0 || p > ultima; });
+            }
+          },
           { nome: 'Traz a linha "Fonte:"', ok: function (r) { return tem(r, 'Fonte:'); } },
           { nome: 'Não coloca "Tarifas" entre as prioridades', ok: function (r) { return !tem(r, 'Tarifas'); } }
         ]

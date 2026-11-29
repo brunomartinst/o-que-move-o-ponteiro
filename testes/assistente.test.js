@@ -68,6 +68,8 @@ test('verificações separam resposta boa de resposta ruim', () => {
 
   assert.ok(passa('C01', { texto: 'As prioridades são: 1) Cópia de Contrato (Crédito Pessoal), 2) Conta Bloqueada e 3) Erro App.\nFonte: ranking do índice.' }));
   assert.ok(!passa('C01', { texto: 'A prioridade é Solicitação de Empréstimo, Extrato e Tarifas.' }));
+  assert.ok(!passa('C01', { texto: 'Os três maiores retornos são Cópia de Contrato, Valores debitados e Conta Bloqueada. Logo depois: Erro App e Pix.\nFonte: consultar_base.' }),
+    'somar o motivo entre abas e trocar a ordem do ranking reprova');
 
   assert.ok(passa('C02', { texto: 'Pix (Conta Digital): resolução de 57,5% e CSAT de 87,7%.\nFonte: aba BU Conta Digital, motivo Pix.' }));
   assert.ok(!passa('C02', { texto: 'Pix tem resolução de 75,5% e CSAT de 87,7%. Fonte: base.' }), 'número errado reprova');
