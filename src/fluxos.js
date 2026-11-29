@@ -41,7 +41,7 @@
         { id: 'busca', raia: 2, col: 3, rotulo: 'Busca única dos contratos do CPF' },
         { id: 'gw1', tipo: 'gw', raia: 1, col: 4, rotulo: 'Contrato digital disponível?' },
         { id: 'entrega', raia: 1, col: 5, ia: true, rotulo: 'Entrega o PDF e um resumo em linguagem simples' },
-        { id: 'gw2', tipo: 'gw', raia: 1, col: 6, rotulo: 'Era disso que você precisava?' },
+        { id: 'gw2', tipo: 'gw', raia: 1, col: 6, ia: true, rotulo: 'Era disso que você precisava?' },
         { id: 'registra', raia: 2, col: 7, ia: true, rotulo: 'Registra motivo e resultado; envia a pesquisa' },
         { id: 'fim', tipo: 'fim', raia: 0, col: 8, rotulo: 'Resolvido, com status visível até o fim' },
         { id: 'pedido', raia: 4, col: 4, rotulo: 'Pedido automático de digitalização, com prazo' },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XY/knwwyppExxXkRFBgH9PbTlMqetHt8AXYjQem2JWc='; style-src 'sha256-FXmOHEoC2d3rTLyyDw9C5wwSajK+nIT5jA+tqBnrpcU='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMKB6J/6wvO2MYQQSou9eyjx18lrm0WN4QNFs6Scsug='; style-src 'sha256-FXmOHEoC2d3rTLyyDw9C5wwSajK+nIT5jA+tqBnrpcU='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -572,7 +572,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
               + ½ × satisfeitos a mais ÷ total de satisfeitos a mais)</div>
             <p class="pequeno mudo">Linha acima da meta não soma ganho. Somados, os índices dão 100.</p>
             <h3>Por que não só volume</h3>
-            <p>Parcelas Pagas, em Crédito Folha, tem <span data-v="pp.v"></span> contatos, mas a resolução já é de <span data-v="pp.fcr"></span> e o índice fica zero. A pior taxa sozinha também engana, porque há motivo com um contato e 0% de resolução.</p>
+            <p>Parcelas Pagas, em Crédito Folha, tem <span data-v="pp.v"></span> contatos, mas a resolução (<span data-v="pp.fcr"></span>) e o CSAT (<span data-v="pp.csat"></span>) já passam da meta da aba, e o índice fica zero. A pior taxa sozinha também engana, porque há motivo com um contato e 0% de resolução.</p>
           </div>
           <div class="cartao c6">
             <h3>As escolhas por trás do índice</h3>
@@ -741,7 +741,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
         <div class="etapa-tag"><span class="num-etapa">2</span> Fluxos AS IS × TO BE</div>
         <h2>Cópia de Contrato, hoje e com IA</h2>
       </div>
-      <p class="resposta">Escolhi esta jornada pelo ranking. Hoje o pedido passa pela URA (o menu eletrônico do telefone), pela fila e por envio manual. No fluxo proposto, o contrato é entregue na própria conversa, e o atendente só entra nas exceções.</p>
+      <p class="resposta">Escolhi esta jornada pelo ranking. No fluxo atual, que ainda vou confirmar em campo, o pedido passa pela URA (o menu eletrônico do telefone), pela fila e por envio manual. No fluxo proposto, o contrato é entregue na própria conversa, e o atendente só entra nas exceções.</p>
     </header>
 
     <div class="abas">
@@ -821,7 +821,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="j-ganho" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">Quanto dá para ganhar</div>
-          <div class="viz-sub">Os dois primeiros números são a parte da distância até a meta que o projeto fecha. O terceiro depende de quantos pedidos saem sem atendente, e o quarto supõe um recontato para cada contato não resolvido. Todas são premissas minhas, que dá para ajustar nos controles.</div>
+          <div class="viz-sub">Os dois primeiros números dependem da parte da distância até a meta que o projeto fecha, e o terceiro, de quantos pedidos saem sem atendente. Essas duas premissas são minhas e dá para mudar nos controles. O quarto supõe um recontato para cada contato não resolvido, uma premissa fixa.</div>
           <div class="controles" id="controles-ganho">
             <label class="controle">Parte da distância até a meta que o projeto fecha <output id="saida-captura"></output>
               <input type="range" id="ctl-captura" min="0" max="100" step="10" value="50">
@@ -1000,7 +1000,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
               <thead><tr><th>Risco</th><th>O que fiz</th><th>Como conferir</th></tr></thead>
               <tbody>
                 <tr><td class="forte">Inventar um número</td><td>A única fonte permitida é a base, que vai inteira no contexto. Toda resposta com número termina com a linha "Fonte:".</td><td>Cenários C02 e C04 comparam os valores com a planilha.</td></tr>
-                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções que validam a entrada, e a distância até a meta já vem calculada na base. Um teste compara essas funções com uma segunda implementação, em Python.</td><td>O C03 confere a simulação pedida e o número exato de contatos. O C05 confere a simulação só da resolução, com a meta exata. Vários cenários conferem as distâncias citadas.</td></tr>
+                <tr><td class="forte">Errar uma conta</td><td>Somas, rankings e simulações saem de funções que validam a entrada, e a distância até a meta já vem calculada na base. Totais, metas e ranking batem com uma segunda implementação, em Python, e outros testes conferem a conta das consultas e da simulação.</td><td>O C03 confere a simulação pedida e o número exato de contatos. O C05 confere a simulação só da resolução, com a meta exata. Vários cenários conferem as distâncias citadas.</td></tr>
                 <tr><td class="forte">Usar palavra vaga no lugar do número</td><td>Regra de não escrever "quase todo", "pequeno" ou "a maioria" sem o percentual ao lado.</td><td>Cenários C04, C05 e C11.</td></tr>
                 <tr><td class="forte">Concluir com poucos casos</td><td>A função avisa quando a linha tem menos de 100 contatos, e o assistente repassa o alerta.</td><td>Cenário C06.</td></tr>
                 <tr><td class="forte">Tratar a anomalia como fato</td><td>Uma regra só para "Solicitação de Empréstimo". A consulta deixa o motivo de fora por padrão e avisa quando ele entra.</td><td>Cenário C06.</td></tr>
@@ -1145,7 +1145,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
         <h3>Pilotar com grupo de controle</h3>
         <ul>
           <li>Crédito Pessoal, com metade dos clientes sorteada para o fluxo novo.</li>
-          <li>Medir resolução, CSAT e pedidos sem atendente toda semana.</li>
+          <li>Medir toda semana a parte dos pedidos que não volta a ligar em 7 dias, o CSAT e os pedidos sem atendente.</li>
           <li>Só correções de defeito durante o piloto, para não mudar o que está sendo medido.</li>
         </ul>
         <div class="marco">Marco: ganho medido em comparação com o grupo de controle.</div>
@@ -2733,6 +2733,11 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
         var tg = svg('text', { class: 'bp-txt fora' });
         lg.forEach(function (l, i) { tg.appendChild(svg('tspan', { x: g.cx, y: g.cy - d - 8 - (lg.length - 1 - i) * 12.5, text: l })); });
         s.appendChild(tg);
+        if (n.ia) {
+          // selo à esquerda do losango, entre o rótulo (acima) e a seta que chega pela esquerda
+          s.appendChild(svg('rect', { class: 'bp-ia-selo', x: g.cx - d - 24, y: g.cy - d - 1, width: 22, height: 14, rx: 4 }));
+          s.appendChild(svg('text', { class: 'bp-ia-txt', x: g.cx - d - 13, y: g.cy - d + 9.2, text: 'IA' }));
+        }
       } else {
         s.appendChild(svg('rect', { class: 'bp-tarefa' + (n.ia ? ' ia' : ''), x: g.cx - G.tw / 2, y: g.cy - G.th / 2, width: G.tw, height: G.th, rx: 8 }));
         s.appendChild(textoMultilinha(quebrar(n.rotulo, 18), g.cx, g.cy + (n.ia ? 4 : 0), 'bp-txt', 12.5));
@@ -2799,7 +2804,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
         { id: 'busca', raia: 2, col: 3, rotulo: 'Busca única dos contratos do CPF' },
         { id: 'gw1', tipo: 'gw', raia: 1, col: 4, rotulo: 'Contrato digital disponível?' },
         { id: 'entrega', raia: 1, col: 5, ia: true, rotulo: 'Entrega o PDF e um resumo em linguagem simples' },
-        { id: 'gw2', tipo: 'gw', raia: 1, col: 6, rotulo: 'Era disso que você precisava?' },
+        { id: 'gw2', tipo: 'gw', raia: 1, col: 6, ia: true, rotulo: 'Era disso que você precisava?' },
         { id: 'registra', raia: 2, col: 7, ia: true, rotulo: 'Registra motivo e resultado; envia a pesquisa' },
         { id: 'fim', tipo: 'fim', raia: 0, col: 8, rotulo: 'Resolvido, com status visível até o fim' },
         { id: 'pedido', raia: 4, col: 4, rotulo: 'Pedido automático de digitalização, com prazo' },
@@ -4295,7 +4300,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
 
   // Preços em US$ por milhão de tokens (tabela pública consultada em nov/2026), usados só para a ESTIMATIVA de custo na tela.
   var MODELOS = [
-    { id: 'claude-opus-5-5', nome: 'Claude Opus 5.5', nota: 'padrão, o mais capaz', fallback: true, preco: { entrada: 4, saida: 20, cacheLeitura: 0.20, cacheEscrita: 5 } },
+    { id: 'claude-opus-5-5', nome: 'Claude Opus 5.5', nota: 'padrão, o mais capaz dos três', fallback: true, preco: { entrada: 4, saida: 20, cacheLeitura: 0.20, cacheEscrita: 5 } },
     { id: 'claude-sonnet-5-5', nome: 'Claude Sonnet 5.5', nota: 'intermediário', fallback: true, preco: { entrada: 2, saida: 10, cacheLeitura: 0.10, cacheEscrita: 2.5 } },
     { id: 'claude-haiku-5-5', nome: 'Claude Haiku 5.5', nota: 'mais rápido e barato', fallback: false, preco: { entrada: 0.10, saida: 0.50, cacheLeitura: 0.01, cacheEscrita: 0.125 } }
   ];
@@ -5050,7 +5055,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     'anom.naoSat': F.int(A.soma(anom, function (l) { return l.v * (1 - l.csat); })),
     'cred.csatCom': F.pct(credCom.csat, 0), 'cred.csatSem': F.pct(credSem.csat, 0),
     'cen10.fcr': F.pp(cen10.fcrDepois - cen10.fcrAntes), 'cen10.csat': F.pp(cen10.csatDepois - cen10.csatAntes),
-    'pp.v': F.int(parcelasPagas.v), 'pp.fcr': F.pct(parcelasPagas.fcr),
+    'pp.v': F.int(parcelasPagas.v), 'pp.fcr': F.pct(parcelasPagas.fcr), 'pp.csat': F.pct(parcelasPagas.csat),
     'cd.pctSem': F.pct(cd.pctSem, 0), 'cd.indice': F.dec(cd.indice, 0) + '%',
     'credito.pctSem': F.pct(A.soma(credito, function (a) { return a.pctSem; }), 0), 'credito.indice': F.dec(A.soma(credito, function (a) { return a.indice; }), 0) + '%',
     'seg.cancPct': F.pct(segCanc.v / seg.v, 0), 'seg.csat': F.pct(segCanc.csat),
@@ -5487,8 +5492,14 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
   // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
   var LEITURA_HUMANA = {
     '2026-11-29T16:46:41.330Z': {
-      C01: 'Diz que as três linhas têm "o maior ganho de resolução e de satisfação". Em satisfação, sim. Em resolução, Pix ganha mais (2.597 contatos) e Erro App (921) nem fica entre os 5 maiores. O que as três têm é o maior índice, que junta os dois ganhos.',
-      C06: 'Começou com a aba errada e se corrigiu no meio da frase ("BU Crédito Pessoal... não, BU Crédito Folha"). Também anuncia "três linhas" fora da comparação, mas o último item trata das 5 linhas da própria lista. Os números conferem com a base.'
+      C01: 'Diz que as três linhas têm "o maior ganho de resolução e de satisfação". Em satisfação, sim. Em resolução, Pix ganha mais (2.597 contatos) e Erro App (921) é só o 7º. O que as três têm é o maior índice. A frase sobre causa também fala só de resolução, mas nas três a distância até a meta é maior no CSAT.',
+      C05: 'No segundo turno, diz que "o case pede" um diagnóstico de Erro App antes da ação. O enunciado não pede isso. É uma escolha minha, registrada nas decisões do case.',
+      C06: 'Começou com a aba errada e se corrigiu no meio da frase ("BU Crédito Pessoal... não, BU Crédito Folha"). Anuncia "três linhas" fora da comparação, mas lista três grupos, e o último trata das 5 linhas da própria tabela. A coluna "Posição" é a ordem do pior CSAT e pode ser confundida com a posição no ranking. Os números conferem com a base.',
+      C07: 'Diz que o piloto de Cópia de Contrato "já faz isso". Exagera: a medida principal do piloto é a parte dos pedidos que não volta a ligar em 7 dias, e o CSAT entra só como trava (queda de no máximo 2 p.p.). O piloto mede o efeito do fluxo novo. Ele não separa quanto do CSAT vem de resolver mais.',
+      C10: 'Chama de "os motivos mais próximos" o resultado de uma única busca ("não autorizada"). Ficam de fora motivos tão próximos quanto Contestação de Compras Crédito, e a própria resposta cita Contestação de Compras logo depois. O certo seria "alguns dos mais próximos".',
+      C11: 'Diz que a palavra "bloqueio" aparece em outros motivos e inclui Conta Bloqueada, que não tem essa palavra. A inclusão faz sentido, porque é o motivo mais parecido, e os números conferem.',
+      C13: 'Inclui a ouvidoria entre os canais para desbloquear a conta "agora". A ouvidoria é o último recurso, depois do atendimento, e não resolve na hora. A linha "Fonte:" também ficou antes da última frase.',
+      C15: 'Diz que cada linha da base traz volume, FCR e CSAT. As 87 linhas de Cartões Múltiplos não têm CSAT.'
     }
   };
   function tabelaResultados(alvo, itens, leitura) {
@@ -5569,14 +5580,14 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     $('tabela-seguranca').appendChild(texto([['Risco', function (r) { return r[0]; }, 'forte'], ['O que fiz', function (r) { return r[1]; }]], [
       ['A chave aparecer no código', 'Ela não está na página nem no repositório. Fica numa variável secreta do servidor.'],
       ['Usarem o servidor como IA de graça', 'O prompt do Ponteiro sempre vai junto, e o navegador não consegue trocá-lo. O modelo e o tamanho da resposta também são fixos.'],
-      ['Uso em excesso', 'Cerca de 30 chamadas por minuto de um mesmo IP (o número que identifica cada conexão) e 120 no total, além do teto de gasto na conta da API. Cada volta do modelo conta: uma pergunta que consulta a base usa duas ou três. A lista de páginas autorizadas ajuda pouco, porque o arquivo aberto direto do computador também precisa ser aceito.'],
+      ['Uso em excesso', 'Cerca de 30 chamadas por minuto de um mesmo IP (o número que identifica cada conexão) e 120 por minuto somando todos os IPs, além do teto de gasto na conta da API. Cada volta do modelo conta: uma pergunta que consulta a base usa duas ou três. A lista de páginas autorizadas ajuda pouco, porque o arquivo aberto direto do computador também precisa ser aceito.'],
       ['Código de terceiros na página', 'Não há script externo. A política de segurança só deixa a página se conectar ao servidor do assistente e à API da Anthropic.'],
       ['A resposta do modelo virar código', 'O texto do modelo nunca é inserido como HTML.'],
       ['A chave ir parar no arquivo publicado', 'O script de montagem se recusa a gerar o index.html se encontrar texto com formato de chave, e o .gitignore deixa os arquivos .env fora do repositório.']
     ]));
 
     var C = root.ClienteAnthropic;
-    var corpoEx = C.montarCorpo({ modelo: C.MODELOS[0].id, maxTokens: 8000, system: '(papel, regras, método, resumo e as ' + linhas.length + ' linhas da base: ' + F.int(K.estatisticas.caracteres) + ' caracteres)', ferramentas: K.ferramentas.map(function (f) { return { name: f.name, description: f.description.slice(0, 80) + '…', eager_input_streaming: true, input_schema: '(esquema JSON das entradas)' }; }), mensagens: [{ role: 'user', content: 'Onde está o maior retorno?' }] }, false);
+    var corpoEx = C.montarCorpo({ modelo: C.MODELOS[0].id, maxTokens: 8000, system: '(papel, regras, formato, método, resumo, decisões e as ' + linhas.length + ' linhas da base: ' + F.int(K.estatisticas.caracteres) + ' caracteres)', ferramentas: K.ferramentas.map(function (f) { return { name: f.name, description: f.description.slice(0, 80) + '…', eager_input_streaming: true, input_schema: '(esquema JSON das entradas)' }; }), mensagens: [{ role: 'user', content: 'Onde está o maior retorno?' }] }, false);
     var cab = { 'content-type': 'application/json', 'x-api-key': temServidor ? '(chave guardada no servidor)' : '(chave informada na tela)', 'anthropic-version': C.VERSAO_API, 'anthropic-beta': C.BETA_FALLBACK };
     $('exemplo-requisicao').textContent = 'POST ' + C.URL_API + '\n' + Object.keys(cab).map(function (h) { return h + ': ' + cab[h]; }).join('\n') + '\n\n' + JSON.stringify(corpoEx, null, 2);
     var meta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');

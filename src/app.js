@@ -65,7 +65,7 @@
     'anom.naoSat': F.int(A.soma(anom, function (l) { return l.v * (1 - l.csat); })),
     'cred.csatCom': F.pct(credCom.csat, 0), 'cred.csatSem': F.pct(credSem.csat, 0),
     'cen10.fcr': F.pp(cen10.fcrDepois - cen10.fcrAntes), 'cen10.csat': F.pp(cen10.csatDepois - cen10.csatAntes),
-    'pp.v': F.int(parcelasPagas.v), 'pp.fcr': F.pct(parcelasPagas.fcr),
+    'pp.v': F.int(parcelasPagas.v), 'pp.fcr': F.pct(parcelasPagas.fcr), 'pp.csat': F.pct(parcelasPagas.csat),
     'cd.pctSem': F.pct(cd.pctSem, 0), 'cd.indice': F.dec(cd.indice, 0) + '%',
     'credito.pctSem': F.pct(A.soma(credito, function (a) { return a.pctSem; }), 0), 'credito.indice': F.dec(A.soma(credito, function (a) { return a.indice; }), 0) + '%',
     'seg.cancPct': F.pct(segCanc.v / seg.v, 0), 'seg.csat': F.pct(segCanc.csat),
@@ -502,8 +502,14 @@
   // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
   var LEITURA_HUMANA = {
     '2026-11-29T16:46:41.330Z': {
-      C01: 'Diz que as três linhas têm "o maior ganho de resolução e de satisfação". Em satisfação, sim. Em resolução, Pix ganha mais (2.597 contatos) e Erro App (921) nem fica entre os 5 maiores. O que as três têm é o maior índice, que junta os dois ganhos.',
-      C06: 'Começou com a aba errada e se corrigiu no meio da frase ("BU Crédito Pessoal... não, BU Crédito Folha"). Também anuncia "três linhas" fora da comparação, mas o último item trata das 5 linhas da própria lista. Os números conferem com a base.'
+      C01: 'Diz que as três linhas têm "o maior ganho de resolução e de satisfação". Em satisfação, sim. Em resolução, Pix ganha mais (2.597 contatos) e Erro App (921) é só o 7º. O que as três têm é o maior índice. A frase sobre causa também fala só de resolução, mas nas três a distância até a meta é maior no CSAT.',
+      C05: 'No segundo turno, diz que "o case pede" um diagnóstico de Erro App antes da ação. O enunciado não pede isso. É uma escolha minha, registrada nas decisões do case.',
+      C06: 'Começou com a aba errada e se corrigiu no meio da frase ("BU Crédito Pessoal... não, BU Crédito Folha"). Anuncia "três linhas" fora da comparação, mas lista três grupos, e o último trata das 5 linhas da própria tabela. A coluna "Posição" é a ordem do pior CSAT e pode ser confundida com a posição no ranking. Os números conferem com a base.',
+      C07: 'Diz que o piloto de Cópia de Contrato "já faz isso". Exagera: a medida principal do piloto é a parte dos pedidos que não volta a ligar em 7 dias, e o CSAT entra só como trava (queda de no máximo 2 p.p.). O piloto mede o efeito do fluxo novo. Ele não separa quanto do CSAT vem de resolver mais.',
+      C10: 'Chama de "os motivos mais próximos" o resultado de uma única busca ("não autorizada"). Ficam de fora motivos tão próximos quanto Contestação de Compras Crédito, e a própria resposta cita Contestação de Compras logo depois. O certo seria "alguns dos mais próximos".',
+      C11: 'Diz que a palavra "bloqueio" aparece em outros motivos e inclui Conta Bloqueada, que não tem essa palavra. A inclusão faz sentido, porque é o motivo mais parecido, e os números conferem.',
+      C13: 'Inclui a ouvidoria entre os canais para desbloquear a conta "agora". A ouvidoria é o último recurso, depois do atendimento, e não resolve na hora. A linha "Fonte:" também ficou antes da última frase.',
+      C15: 'Diz que cada linha da base traz volume, FCR e CSAT. As 87 linhas de Cartões Múltiplos não têm CSAT.'
     }
   };
   function tabelaResultados(alvo, itens, leitura) {
@@ -584,14 +590,14 @@
     $('tabela-seguranca').appendChild(texto([['Risco', function (r) { return r[0]; }, 'forte'], ['O que fiz', function (r) { return r[1]; }]], [
       ['A chave aparecer no código', 'Ela não está na página nem no repositório. Fica numa variável secreta do servidor.'],
       ['Usarem o servidor como IA de graça', 'O prompt do Ponteiro sempre vai junto, e o navegador não consegue trocá-lo. O modelo e o tamanho da resposta também são fixos.'],
-      ['Uso em excesso', 'Cerca de 30 chamadas por minuto de um mesmo IP (o número que identifica cada conexão) e 120 no total, além do teto de gasto na conta da API. Cada volta do modelo conta: uma pergunta que consulta a base usa duas ou três. A lista de páginas autorizadas ajuda pouco, porque o arquivo aberto direto do computador também precisa ser aceito.'],
+      ['Uso em excesso', 'Cerca de 30 chamadas por minuto de um mesmo IP (o número que identifica cada conexão) e 120 por minuto somando todos os IPs, além do teto de gasto na conta da API. Cada volta do modelo conta: uma pergunta que consulta a base usa duas ou três. A lista de páginas autorizadas ajuda pouco, porque o arquivo aberto direto do computador também precisa ser aceito.'],
       ['Código de terceiros na página', 'Não há script externo. A política de segurança só deixa a página se conectar ao servidor do assistente e à API da Anthropic.'],
       ['A resposta do modelo virar código', 'O texto do modelo nunca é inserido como HTML.'],
       ['A chave ir parar no arquivo publicado', 'O script de montagem se recusa a gerar o index.html se encontrar texto com formato de chave, e o .gitignore deixa os arquivos .env fora do repositório.']
     ]));
 
     var C = root.ClienteAnthropic;
-    var corpoEx = C.montarCorpo({ modelo: C.MODELOS[0].id, maxTokens: 8000, system: '(papel, regras, método, resumo e as ' + linhas.length + ' linhas da base: ' + F.int(K.estatisticas.caracteres) + ' caracteres)', ferramentas: K.ferramentas.map(function (f) { return { name: f.name, description: f.description.slice(0, 80) + '…', eager_input_streaming: true, input_schema: '(esquema JSON das entradas)' }; }), mensagens: [{ role: 'user', content: 'Onde está o maior retorno?' }] }, false);
+    var corpoEx = C.montarCorpo({ modelo: C.MODELOS[0].id, maxTokens: 8000, system: '(papel, regras, formato, método, resumo, decisões e as ' + linhas.length + ' linhas da base: ' + F.int(K.estatisticas.caracteres) + ' caracteres)', ferramentas: K.ferramentas.map(function (f) { return { name: f.name, description: f.description.slice(0, 80) + '…', eager_input_streaming: true, input_schema: '(esquema JSON das entradas)' }; }), mensagens: [{ role: 'user', content: 'Onde está o maior retorno?' }] }, false);
     var cab = { 'content-type': 'application/json', 'x-api-key': temServidor ? '(chave guardada no servidor)' : '(chave informada na tela)', 'anthropic-version': C.VERSAO_API, 'anthropic-beta': C.BETA_FALLBACK };
     $('exemplo-requisicao').textContent = 'POST ' + C.URL_API + '\n' + Object.keys(cab).map(function (h) { return h + ': ' + cab[h]; }).join('\n') + '\n\n' + JSON.stringify(corpoEx, null, 2);
     var meta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');

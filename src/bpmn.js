@@ -110,6 +110,11 @@
         var tg = svg('text', { class: 'bp-txt fora' });
         lg.forEach(function (l, i) { tg.appendChild(svg('tspan', { x: g.cx, y: g.cy - d - 8 - (lg.length - 1 - i) * 12.5, text: l })); });
         s.appendChild(tg);
+        if (n.ia) {
+          // selo à esquerda do losango, entre o rótulo (acima) e a seta que chega pela esquerda
+          s.appendChild(svg('rect', { class: 'bp-ia-selo', x: g.cx - d - 24, y: g.cy - d - 1, width: 22, height: 14, rx: 4 }));
+          s.appendChild(svg('text', { class: 'bp-ia-txt', x: g.cx - d - 13, y: g.cy - d + 9.2, text: 'IA' }));
+        }
       } else {
         s.appendChild(svg('rect', { class: 'bp-tarefa' + (n.ia ? ' ia' : ''), x: g.cx - G.tw / 2, y: g.cy - G.th / 2, width: G.tw, height: G.th, rx: 8 }));
         s.appendChild(textoMultilinha(quebrar(n.rotulo, 18), g.cx, g.cy + (n.ia ? 4 : 0), 'bp-txt', 12.5));

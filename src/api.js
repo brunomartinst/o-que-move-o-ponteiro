@@ -19,7 +19,7 @@
 
   // Preços em US$ por milhão de tokens (tabela pública consultada em nov/2026), usados só para a ESTIMATIVA de custo na tela.
   var MODELOS = [
-    { id: 'claude-opus-5-5', nome: 'Claude Opus 5.5', nota: 'padrão, o mais capaz', fallback: true, preco: { entrada: 4, saida: 20, cacheLeitura: 0.20, cacheEscrita: 5 } },
+    { id: 'claude-opus-5-5', nome: 'Claude Opus 5.5', nota: 'padrão, o mais capaz dos três', fallback: true, preco: { entrada: 4, saida: 20, cacheLeitura: 0.20, cacheEscrita: 5 } },
     { id: 'claude-sonnet-5-5', nome: 'Claude Sonnet 5.5', nota: 'intermediário', fallback: true, preco: { entrada: 2, saida: 10, cacheLeitura: 0.10, cacheEscrita: 2.5 } },
     { id: 'claude-haiku-5-5', nome: 'Claude Haiku 5.5', nota: 'mais rápido e barato', fallback: false, preco: { entrada: 0.10, saida: 0.50, cacheLeitura: 0.01, cacheEscrita: 0.125 } }
   ];

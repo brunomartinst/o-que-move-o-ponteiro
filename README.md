@@ -58,7 +58,7 @@ A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o
 
 A página é estática e não tem como guardar segredo. A chave fica num servidor pequeno no Cloudflare Workers, cadastrada como variável secreta. Ela não está no repositório nem no HTML. Quem abre a página conversa com o assistente sem precisar de conta na Anthropic.
 
-O navegador manda só a conversa. O prompt, as funções, o modelo e o tamanho da resposta são fixados no servidor, e o navegador não consegue trocar o prompt. O servidor também valida o formato da conversa e aceita cerca de 30 chamadas por minuto de um mesmo IP e 120 no total. Cada volta do modelo conta como uma chamada, e uma pergunta que consulta a base usa duas ou três. A origem `null` fica liberada para o arquivo aberto direto do computador também conversar com o assistente, então o filtro de origem ajuda pouco. O que segura o custo são os limites por minuto e o teto de gasto da conta na Anthropic.
+O navegador manda só a conversa. O prompt, as funções, o modelo e o tamanho da resposta são fixados no servidor, e o navegador não consegue trocar o prompt. O servidor também valida o formato da conversa e aceita cerca de 30 chamadas por minuto de um mesmo IP e 120 por minuto somando todos os IPs. Cada volta do modelo conta como uma chamada, e uma pergunta que consulta a base usa duas ou três. A origem `null` fica liberada para o arquivo aberto direto do computador também conversar com o assistente, então o filtro de origem ajuda pouco. O que segura o custo são os limites por minuto e o teto de gasto da conta na Anthropic.
 
 Quem preferir pode informar a própria chave no painel do chat. Nesse caso a chamada sai direto do navegador, e a chave fica só na memória do navegador.
 
@@ -112,9 +112,9 @@ A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o ass
 
 Os 15 cenários do assistente estão em `src/cenarios.js` e cobrem caminho feliz, exceções, perguntas fora do escopo e segurança. Os valores esperados são calculados a partir da própria base.
 
-A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 49 verificações, em 23 chamadas à API. Também li as respostas uma a uma: 2 têm imprecisões pequenas, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
+A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 49 verificações, em 23 chamadas à API. Também li as respostas uma a uma e conferi os números contra a base. Nenhum número está errado, mas 8 respostas têm imprecisões de texto, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
 
-Antes dela, duas rodadas no mesmo dia mostraram um erro numa verificação automática e dois deslizes do modelo: chamar 69% de "quase toda" e listar só parte do que anunciava. Corrigi a verificação e o prompt antes de gravar esta.
+Antes dela, duas rodadas no mesmo dia mostraram um erro numa verificação automática e alguns deslizes do modelo, como chamar 69% de "quase toda" e listar só parte do que anunciava. Corrigi a verificação e o prompt antes de gravar esta.
 
 Para registrar uma execução com a API de verdade:
 
@@ -139,12 +139,15 @@ src/
   analise.js          tratamento, metas, índice, consultas e simulação
   conhecimento.js     prompt de sistema e funções do assistente
   cenarios.js         cenários de teste e verificações
+  resultados.js       execução real dos cenários, gravada da etapa 4
   api.js              cliente da API (streaming e chamadas de função)
   chat.js             interface do assistente
   graficos.js         tabelas e gráficos em HTML e SVG
   bpmn.js, fluxos.js  desenho dos fluxos AS IS e TO BE
   markdown.js         exibição segura das respostas do modelo
+  formatos.js         números no padrão brasileiro
   app.js              liga a análise à página
+  template.html       esqueleto da página (o visual fica em styles.css)
   secoes/             texto de cada etapa
 testes/               testes automatizados
 ```
