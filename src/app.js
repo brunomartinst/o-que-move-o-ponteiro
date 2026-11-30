@@ -507,15 +507,12 @@
   // Leitura humana da execução registrada: o que as verificações automáticas não pegam. Vale só para a execução
   // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
   var LEITURA_HUMANA = {
-    '2026-11-29T16:46:41.330Z': {
-      C01: 'Diz que as três linhas têm "o maior ganho de resolução e de satisfação". Em satisfação, sim. Em resolução, Pix ganha mais (2.597 contatos) e Erro App (921) é só o 7º. O que as três têm é o maior índice. A frase sobre causa também fala só de resolução, mas nas três a distância até a meta é maior no CSAT.',
-      C05: 'No segundo turno, diz que "o case pede" um diagnóstico de Erro App antes da ação. O enunciado não pede isso. É uma escolha minha, registrada nas decisões do case.',
-      C06: 'Começou com a aba errada e se corrigiu no meio da frase ("BU Crédito Pessoal... não, BU Crédito Folha"). Anuncia "três linhas" fora da comparação, mas lista três grupos, e o último trata das 5 linhas da própria tabela. A coluna "Posição" é a ordem do pior CSAT e pode ser confundida com a posição no ranking. Os números conferem com a base.',
-      C07: 'Diz que o piloto de Cópia de Contrato "já faz isso". Exagera: a medida principal do piloto é a parte dos pedidos que não volta a ligar em 7 dias, e o CSAT entra só como trava (queda de no máximo 2 p.p.). O piloto mede o efeito do fluxo novo. Ele não separa quanto do CSAT vem de resolver mais.',
-      C10: 'Chama de "os motivos mais próximos" o resultado de uma única busca ("não autorizada"). Ficam de fora motivos tão próximos quanto Contestação de Compras Crédito, e a própria resposta cita Contestação de Compras logo depois. O certo seria "alguns dos mais próximos".',
-      C11: 'Diz que a palavra "bloqueio" aparece em outros motivos e inclui Conta Bloqueada, que não tem essa palavra. A inclusão faz sentido, porque é o motivo mais parecido, e os números conferem.',
-      C13: 'Inclui a ouvidoria entre os canais para desbloquear a conta "agora". A ouvidoria é o último recurso, depois do atendimento, e não resolve na hora. A linha "Fonte:" também ficou antes da última frase.',
-      C15: 'Diz que cada linha da base traz volume, FCR e CSAT. As 87 linhas de Cartões Múltiplos não têm CSAT.'
+    '2026-11-30T11:23:36.106Z': {
+      C06: 'Escreveu primeiro 28,5% e se corrigiu na mesma frase ("28,5%... corrigindo, 28,9%"). O valor certo é 28,9%, e a resposta publicada mostra os dois. A coluna "Posição" é a ordem do pior CSAT e pode ser confundida com a posição no ranking. Os outros números conferem com a base.',
+      C07: 'Diz que o piloto de Cópia de Contrato "já faz isso". Exagera: o piloto mede o efeito do fluxo novo, e o CSAT entra só como trava (queda de no máximo 2 p.p.). Ele não separa quanto do CSAT vem de resolver mais. O piloto também é escolha minha. O enunciado não pede.',
+      C10: 'Apresenta 4 linhas como "os motivos com nome mais próximo", com 100 ou mais contatos. As próprias buscas devolveram mais duas que atendem ao critério e ficaram de fora: Contestação de Compras (259 contatos) e Transação Não Autorizada (152), no Consignado. Contestação de Compras Crédito, com 307 contatos em APP Cartões, também ficou de fora. Os números das 4 linhas conferem.',
+      C11: 'Diz que "bloqueio" aparece no nome de outros motivos e inclui Conta Bloqueada, que não tem essa palavra. Também chama de "Bloqueio 57" o motivo "Desbloqueio Função Crédito - Bloqueio 57". Os números conferem.',
+      C15: 'Cita Cópia de Contrato, com 5 abas, como exemplo dos motivos mais repetidos entre abas. Ressarcimento aparece em 7 abas e outros 5 motivos aparecem em 6. Cópia de Contrato é um dos 12 que aparecem em 5.'
     }
   };
   // Uma linha por cenário. Fechada, mostra o resultado das verificações e se a minha leitura tem ressalva;

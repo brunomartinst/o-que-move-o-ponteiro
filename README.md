@@ -65,7 +65,7 @@ O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fi
 
 ### Como a base vira conhecimento
 
-A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.046 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. O case pede "RAG simples ou equivalente", e este é o equivalente: em vez de buscar trechos parecidos com a pergunta, o modelo busca linhas exatas pelas funções. Não usei busca por similaridade porque a base cabe no contexto, e numa pergunta de número a busca aproximada pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.
+A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.576 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. O case pede "RAG simples ou equivalente", e este é o equivalente: em vez de buscar trechos parecidos com a pergunta, o modelo busca linhas exatas pelas funções. Não usei busca por similaridade porque a base cabe no contexto, e numa pergunta de número a busca aproximada pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.
 
 ### Onde fica a chave da API
 
@@ -125,9 +125,9 @@ A variável `ORIGENS` do `wrangler.jsonc` lista as páginas que podem usar o ass
 
 Os 15 cenários do assistente estão em `src/cenarios.js` e cobrem caminho feliz, exceções, perguntas fora do escopo e segurança. Os valores esperados são calculados a partir da própria base.
 
-A execução registrada no artefato foi feita em 29/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5. Os 15 cenários passaram nas 49 verificações, em 23 chamadas à API. Também li as respostas uma a uma e conferi os números contra a base. Nenhum número está errado, mas 8 respostas têm imprecisões de texto, que aparecem na coluna "Minha leitura" da etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
+A execução registrada no artefato foi feita em 30/11/2026, pela página publicada e pelo servidor, com o Claude Opus 5.5 e o plano de 90 dias atual no prompt. Os 15 cenários passaram nas 49 verificações, em 24 chamadas à API. Também li as respostas uma a uma e conferi os números com a base. Uma resposta escreveu um valor errado e se corrigiu na mesma frase (C06), e outras 4 têm imprecisões de texto. As 5 ressalvas aparecem em "Minha leitura", na etapa 4. As respostas completas estão na etapa 4 e em `src/resultados.js`.
 
-Antes dela, duas rodadas no mesmo dia mostraram um erro numa verificação automática e alguns deslizes do modelo, como chamar 69% de "quase toda" e listar só parte do que anunciava. Corrigi a verificação e o prompt antes de gravar esta.
+As rodadas anteriores mostraram um erro numa verificação automática e alguns deslizes do modelo, como chamar 69% de "quase toda" e listar só parte do que anunciava. Corrigi a verificação e o prompt antes de gravar as rodadas seguintes.
 
 Para registrar uma execução com a API de verdade:
 
