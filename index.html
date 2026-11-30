@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMKB6J/6wvO2MYQQSou9eyjx18lrm0WN4QNFs6Scsug='; style-src 'sha256-FXmOHEoC2d3rTLyyDw9C5wwSajK+nIT5jA+tqBnrpcU='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HB6K2Y6gl6CwgHZIq0CtZcbUvELluM0l0sb4xwC0LFQ='; style-src 'sha256-z9WYs9deJbdaChogvW2raD4I9ppbZFmYuMNKtU+DpmY='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -134,6 +134,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cartao > h3:not(:first-child) { margin-top: 20px; }
 .cartao > :last-child { margin-bottom: 0; }
 .cartao > :first-child { margin-top: 0; }
+/* blocos empilhados fora das abas ganham o mesmo respiro de dentro delas (.aba-painel > * + *) */
+.vista > :is(.grade, figure, .trajeto, .kpis, .cartao) + :is(.grade, figure, .trajeto, .kpis, .cartao, .abas) { margin-top: 16px; }
 
 /* cartões do resumo */
 .achado .rotulo { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--tinta-2); text-transform: uppercase; }
@@ -188,7 +190,9 @@ a.cartao-link span.d { font-size: 0.88rem; color: var(--tinta-2); display: block
 .heroi .legenda-heroi { color: var(--tinta-2); font-size: 0.98rem; max-width: 16ch; }
 
 /* ---------- figuras e tabelas ---------- */
-figure.viz { margin: 0; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px 20px 16px; min-width: 0; }
+/* margem zerada pelo seletor de elemento, que perde para .aba-painel > * + * e não cola um quadro no bloco de cima */
+figure { margin: 0; }
+figure.viz { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px 20px 16px; min-width: 0; }
 .viz-titulo { font-weight: 650; font-size: 1.06rem; }
 .viz-sub { color: var(--tinta-2); font-size: 0.92rem; margin-top: 3px; }
 .viz-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--tinta-2); margin: 12px 0 6px; }
@@ -211,7 +215,8 @@ table.dados th button { all: unset; cursor: pointer; display: inline-flex; gap: 
 table.dados th button:focus-visible { outline: 2px solid var(--serie-1); outline-offset: 2px; border-radius: 3px; }
 table.dados th[aria-sort="ascending"] button::after { content: "↑"; } table.dados th[aria-sort="descending"] button::after { content: "↓"; }
 table.texto td { vertical-align: top; min-width: 9rem; line-height: 1.45; }
-table.texto td.estreita { min-width: 0; }
+table.texto td.estreita, table.texto td.num { min-width: 0; }
+table.texto td.largo { min-width: 17rem; }
 table.texto td p:first-child { margin-top: 0; } table.texto td p { margin: 0.3rem 0; }
 table.texto td ul { margin: 0; padding-left: 1.05rem; }
 
@@ -338,7 +343,7 @@ svg.bpmn { display: block; margin: 0 auto; }
 .painel-chave .controle.fixo { flex: 0 0 auto; }
 .painel-chave .controle.curto { flex: 0 1 300px; }
 .painel-chave input.campo, .painel-chave select.campo { width: 100%; }
-.mensagens { height: min(60vh, 540px); overflow-y: auto; padding: 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.mensagens { height: min(54vh, 480px); overflow-y: auto; padding: 18px 18px; display: flex; flex-direction: column; gap: 14px; }
 .msg { max-width: min(100%, 780px); font-size: 0.95rem; }
 .msg.usuario { align-self: flex-end; background: var(--tinta); color: var(--pagina); border-radius: 14px 14px 4px 14px; padding: 9px 14px; white-space: pre-wrap; }
 .msg.assistente { align-self: flex-start; width: 100%; }
@@ -369,16 +374,45 @@ svg.bpmn { display: block; margin: 0 auto; }
 .chat-rodape { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; padding: 8px 16px 12px; font-size: 0.76rem; color: var(--tinta-2); }
 .testes-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
 .progresso { font-size: 0.875rem; color: var(--tinta-2); }
-.resultado-cenario summary { cursor: pointer; }
 .transcricao { background: var(--superficie-2); border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 0.86rem; max-width: 900px; }
+
+/* etapa 4: chat com o guia ao lado, barra dos cenários e lista de resultados */
+.guia-chat { font-size: 0.92rem; }
+.guia-chat ul { padding-left: 1.05rem; }
+.guia-chat li { margin: 0.3rem 0; }
+.guia-chat p { color: var(--tinta-2); }
+.barra-cenarios { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 14px 18px; }
+.barra-cenarios p { margin: 0; color: var(--tinta-2); font-size: 0.92rem; flex: 1 1 320px; }
+.barra-cenarios .testes-barra { margin: 0; }
+.vista > .grade.conversa + .abas { margin-top: 28px; }
+.lista-cenarios { margin-top: 12px; border-top: 1px solid var(--fio); }
+.cen-item { border-bottom: 1px solid var(--fio); }
+.cen-item > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.8rem minmax(0, 1fr) auto 14px; gap: 4px 12px; align-items: center; padding: 10px 6px; border-radius: 8px; }
+.cen-item > summary::-webkit-details-marker { display: none; }
+.cen-item > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3); transform: rotate(45deg); justify-self: center; margin-top: -4px; }
+.cen-item[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.cen-item > summary:hover { background: var(--superficie-2); }
+.cen-id { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--tinta-2); }
+.cen-tit b { display: block; font-weight: 600; font-size: 0.93rem; }
+.cen-tit .sub { display: block; color: var(--tinta-2); font-size: 0.78rem; }
+.cen-selos { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.etiqueta.ressalva { border-color: var(--aviso-borda); background: var(--aviso-fundo); color: var(--tinta); }
+.cen-corpo { padding: 2px 6px 18px calc(2.8rem + 18px); }
+.cen-corpo h4 { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tinta-2); margin: 12px 0 6px; }
+.cen-lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 32px; }
+.cen-lados p { font-size: 0.9rem; margin: 0; }
+ul.verif { list-style: none; padding: 0; margin: 0; font-size: 0.86rem; }
+ul.verif li { margin: 5px 0; }
 .transcricao .p { font-weight: 600; margin-top: 6px; } .transcricao .p:first-child { margin-top: 0; }
 
 /* ---------- plano ---------- */
-.fase { border-top: 3px solid var(--serie-1); }
+.fase { border-top: 3px solid var(--serie-1); display: flex; flex-direction: column; }
+.fase ul { margin-bottom: 12px; }
+.fase .marco { margin-top: auto; }
 .fase .dias { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
 .fase h3 { margin: 4px 0 6px; }
 .fase ul { font-size: 0.92rem; }
-.fase .marco { font-size: 0.84rem; color: var(--tinta-2); border-top: 1px solid var(--fio); padding-top: 8px; margin-top: 10px; }
+.fase .marco { font-size: 0.84rem; color: var(--tinta-2); border-top: 1px solid var(--fio); padding-top: 8px; }
 .rodape { margin-top: 36px; color: var(--tinta-3); font-size: 0.8rem; }
 
 @media (max-width: 640px) {
@@ -389,6 +423,10 @@ svg.bpmn { display: block; margin: 0 auto; }
   .marca .txt { display: none; }
   .heroi { flex-direction: column; align-items: flex-start; gap: 4px; }
   .heroi .legenda-heroi { max-width: none; }
+  .cen-item > summary { grid-template-columns: 2.4rem minmax(0, 1fr) 14px; }
+  .cen-selos { grid-column: 2; grid-row: 2; justify-content: flex-start; }
+  .cen-item > summary::after { grid-column: 3; grid-row: 1; }
+  .cen-corpo { padding-left: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .digitando i { animation: none; opacity: 0.6; } .dica, a.cartao-link { transition: none; } }
 @media print {
@@ -456,16 +494,16 @@ svg.bpmn { display: block; margin: 0 auto; }
     <h2 class="titulo-bloco">O que eu faria</h2>
     <div class="grade esticar">
       <div class="cartao passo-plano c3">
-        <div class="quando">Em 2 semanas</div>
-        <p>Conferir como "Solicitação de Empréstimo" é registrada. A checagem é barata e pode mudar os números das 3 BUs (unidades de negócio) de crédito.</p>
+        <div class="quando">Em 1 semana</div>
+        <p>Conferir como "Solicitação de Empréstimo" é registrada, porque isso pode mudar os números das 3 BUs (unidades de negócio) de crédito. Na mesma semana, medir quantos clientes voltam a ligar em cada frente, para ter o ponto de partida.</p>
+      </div>
+      <div class="cartao passo-plano c3">
+        <div class="quando">Em 30 dias</div>
+        <p>As 4 primeiras linhas do ranking com solução no ar: o autoatendimento com IA para Cópia de Contrato, em piloto (desenho na <a href="#etapa-2">etapa 2</a>), e Conta Bloqueada, Erro App e Pix, na Conta Digital.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em 90 dias</div>
-        <p>Pilotar o autoatendimento com IA para Cópia de Contrato, que aparece em <span data-v="copia.abas"></span> abas. O desenho está na <a href="#etapa-2">etapa 2</a>.</p>
-      </div>
-      <div class="cartao passo-plano c3">
-        <div class="quando">Depois do piloto</div>
-        <p>Abrir a segunda onda na Conta Digital, que tem a pior resolução e o pior CSAT entre as abas com mais volume. Primeiro Conta Bloqueada, depois Erro App e Pix, que antes precisam de diagnóstico.</p>
+        <p>As 10 primeiras linhas atacadas, com <span data-v="top10.pct"></span> da oportunidade. Cópia de Contrato nas <span data-v="copia.abas"></span> abas e o ganho de cada frente medido em contatos resolvidos a mais.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">No dia a dia</div>
@@ -529,7 +567,7 @@ svg.bpmn { display: block; margin: 0 auto; }
             <h3>Por que o motivo ficou fora do ranking</h3>
             <p>Se entrasse, ocuparia os 3 primeiros lugares, com <b data-v="anomRank.pct"></b> de toda a oportunidade, só pelo CSAT perto de zero. Como esse CSAT provavelmente está errado, eu acabaria mexendo no atendimento quando o problema parece estar na medição.</p>
             <ol>
-              <li>A primeira ação do plano é conferir essa medição em 2 semanas.</li>
+              <li>A primeira ação do plano é conferir essa medição em 1 semana.</li>
               <li>O ranking usa os outros <b data-v="sem.v"></b> contatos, que chamo de volume de serviço.</li>
               <li>Uma opção no ranking põe o motivo de volta, para ver o efeito.</li>
             </ol>
@@ -543,7 +581,7 @@ svg.bpmn { display: block; margin: 0 auto; }
             <h3>Duas hipóteses</h3>
             <p><span class="etiqueta hip">mais provável</span> Erro de medição: <span data-v="anom.pct"></span> dos contatos sem medida real de qualidade.</p>
             <p><span class="etiqueta hip">menos provável</span> O número é real: <span data-v="anom.naoSat"></span> contatos dados como resolvidos terminaram sem cliente satisfeito.</p>
-            <h3>Como tirar a dúvida em 2 semanas</h3>
+            <h3>Como tirar a dúvida em 1 semana</h3>
             <ol>
               <li>Ler a regra que marca o contato como resolvido.</li>
               <li>Contar as pesquisas enviadas e respondidas.</li>
@@ -577,7 +615,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>As escolhas por trás do índice</h3>
             <ul>
-              <li><b>Meta:</b> o nível que um em cada quatro motivos da aba já atinge (percentil 75, ou P75).</li>
+              <li><b>Meta:</b> a planilha não traz meta, então defini uma. É o nível que um em cada quatro motivos da mesma aba já atinge (percentil 75, ou P75), ou seja, algo que a operação já entrega.</li>
               <li><b>Volume mínimo:</b> só motivos com 100 contatos ou mais definem a meta. Investimentos não tem nenhum e usa a meta da base inteira.</li>
               <li><b>Pesos:</b> resolução e satisfação valem o mesmo. Dá para mudar abaixo.</li>
               <li><b>Fora do índice:</b> a dificuldade de implantar, que entra na escolha da jornada (etapa 2). Custo a base não traz.</li>
@@ -766,11 +804,12 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
             </ul>
           </div>
           <div class="cartao c6">
-            <h3>Por que não as outras, por enquanto</h3>
+            <h3>E as outras linhas do topo</h3>
+            <p>Andam ao mesmo tempo, com soluções mais simples. Esta é a que redesenhei por inteiro.</p>
             <ul>
-              <li><b>Solicitação de Empréstimo:</b> a medição precisa ser conferida antes.</li>
-              <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas depende de regras antifraude que a base não mostra. Fica para a segunda onda.</li>
-              <li><b>Erro App e Pix:</b> antes é preciso saber qual erro aparece no app e o que está por trás dos contatos de Pix.</li>
+              <li><b>Solicitação de Empréstimo:</b> a medição é conferida na 1ª semana, antes de qualquer mudança.</li>
+              <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra. Entra antes pelo apoio ao atendente, que não mexe nessas regras.</li>
+              <li><b>Erro App e Pix:</b> na 1ª semana, a IA separa os contatos em submotivos. A ação vem logo depois, até o dia 30.</li>
             </ul>
           </div>
         </div>
@@ -843,9 +882,9 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
             <ol>
               <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
               <li>Só contratos já digitalizados. O resto vai para o pedido automático.</li>
-              <li>Clientes sorteados: metade no fluxo novo, metade no atual.</li>
-              <li>A mesma medida nos dois grupos: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Também conto quantos resolvem sem atendente.</li>
-              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Se 30 dias não bastarem, o piloto continua até juntar esse número.</li>
+              <li>Clientes sorteados: metade no fluxo novo, metade no atual. Durante o piloto, só correções de defeito, para não mudar o que está sendo medido.</li>
+              <li>A mesma medida nos dois grupos, toda semana: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Também conto quantos resolvem sem atendente.</li>
+              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Se 3 semanas não bastarem, o piloto continua até juntar esse número.</li>
             </ol>
           </div>
           <div class="cartao c6">
@@ -858,8 +897,8 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <!-- próximas jornadas -->
       <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
         <figure class="viz">
-          <div class="viz-titulo">O que viria depois de Cópia de Contrato</div>
-          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking.</div>
+          <div class="viz-titulo">As outras frentes do plano</div>
+          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. Todas entram no plano de 90 dias, que está na <a href="#etapa-5">etapa 5</a>.</div>
           <div class="rolagem"><div id="tabela-proximas"></div></div>
         </figure>
       </div>
@@ -929,7 +968,8 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>Por que a base inteira vai no prompt</h3>
             <p>A base tratada cabe inteira no prompt. Com as regras, o método, o resumo e as decisões do case, são <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções somou <b data-v="k.tokensReais"></b>, a unidade que a API cobra. Como esse bloco se repete igual em toda chamada, a API guarda uma cópia (cache) e cobra menos por ele.</p>
-            <p>Não usei busca por similaridade (embeddings), que serve quando o conteúdo não cabe no contexto. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador. O case pede "RAG simples ou equivalente". RAG é buscar a parte certa da base e entregar ao modelo junto com a pergunta. Aqui a base inteira já vai no contexto, e a busca exata fica com as funções.</p>
+            <p>O case pede "RAG simples ou equivalente". RAG é buscar a parte certa da base e entregar ao modelo junto com a pergunta. Aqui a base inteira já vai no contexto, e a busca fica com as funções, que trazem as linhas exatas. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador.</p>
+            <p>Não usei busca por similaridade (embeddings). Numa pergunta de número, ela pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.</p>
           </div>
           <figure class="viz c6">
             <div class="viz-titulo">As duas funções</div>
@@ -1024,62 +1064,103 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <p class="resposta" id="lead-api"></p>
     </header>
 
-    <div id="assistente-vivo"></div>
-
-    <h2 class="titulo-bloco">Cenários de teste com a API</h2>
-    <p class="intro">Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API.</p>
-    <div class="testes-barra sem-impressao">
-      <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
-      <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
-      <button class="botao sec" type="button" id="btn-baixar" hidden>Baixar resultados (JSON)</button>
-      <button class="botao sec" type="button" id="btn-copiar" hidden>Copiar resultados</button>
-      <span class="progresso" id="progresso-testes" role="status"></span>
-    </div>
-    <figure class="viz" id="fig-resultados-vivos" hidden>
-      <div class="viz-titulo">Execução desta sessão</div>
-      <div class="viz-sub" id="resumo-vivos"></div>
-      <div class="rolagem"><div id="resultados-vivos"></div></div>
-    </figure>
-    <figure class="viz" id="fig-resultados-gravados">
-      <div class="viz-titulo">Execução registrada no artefato</div>
-      <div class="viz-sub" id="resumo-gravados"></div>
-      <div class="rolagem"><div id="resultados-gravados"></div></div>
-    </figure>
-
-    <h2 class="titulo-bloco">Como a integração funciona</h2>
-    <div class="trajeto" id="trajeto-api"></div>
-    <div class="grade esticar" id="bloco-seguranca">
-      <figure class="viz c7">
-        <div class="viz-titulo">Como a chave está protegida</div>
-        <div class="rolagem"><div id="tabela-seguranca"></div></div>
-      </figure>
-      <div class="cartao c5">
-        <h3>Por que a chave fica no servidor</h3>
-        <p>O case sugere guardar a chave num servidor ou pedir a chave na tela. Escolhi o servidor para quem avalia poder testar sem conta na Anthropic. Quem preferir pode usar a própria chave no painel do chat, e ela fica só na memória do navegador.</p>
-      </div>
+    <div class="grade conversa">
+      <div class="c8" id="assistente-vivo"></div>
+      <aside class="cartao c4 guia-chat" aria-label="Como usar o assistente">
+        <h3>O que perguntar</h3>
+        <ul>
+          <li><b>Prioridade:</b> onde está o maior retorno, no total ou numa BU.</li>
+          <li><b>Uma linha:</b> volume, resolução e CSAT de um motivo numa aba.</li>
+          <li><b>Comparação:</b> o mesmo motivo nas abas em que aparece.</li>
+          <li><b>E se:</b> quanto ganhamos se um motivo chegar a um valor.</li>
+          <li><b>Causa:</b> hipóteses e como validar cada uma.</li>
+        </ul>
+        <h3>O que aparece na resposta</h3>
+        <ul>
+          <li>Cada consulta à base. Clique nela para ver a entrada e o resultado.</li>
+          <li>A linha "Fonte:", com a parte da base usada.</li>
+          <li>Modelo, tempo e tokens da resposta. O custo da conversa fica no rodapé.</li>
+        </ul>
+        <h3>O que ele não faz</h3>
+        <p>Não atende cliente, não acessa conta e não usa dado que não esteja na base.</p>
+      </aside>
     </div>
 
-    <details class="dobra"><summary>Decisões da integração</summary><div class="dentro">
-      <div class="rolagem">
-        <table class="dados texto">
-          <thead><tr><th>Decisão</th><th>Por quê</th></tr></thead>
-          <tbody>
-            <tr><td class="forte">Modelo</td><td>Claude Opus 5.5. O modelo é definido no servidor e pode ser trocado em uma variável de configuração, sem mexer no código.</td></tr>
-            <tr><td class="forte">Resposta em streaming</td><td>O texto aparece enquanto é gerado, em vez de chegar de uma vez depois de uma espera longa.</td></tr>
-            <tr><td class="forte">Cache de prompt</td><td>A base é um bloco igual em toda chamada, marcado para cache. Depois da primeira chamada, cada leitura custa uma fração do preço normal.</td></tr>
-            <tr><td class="forte">Funções</td><td>O modelo pede <code>consultar_base</code> ou <code>simular_melhoria</code>. O navegador confere a entrada, executa e devolve o resultado na mesma conversa.</td></tr>
-            <tr><td class="forte">Histórico</td><td>Os turnos anteriores voltam para a API como vieram, inclusive os blocos de raciocínio. Se uma chamada falha, o turno inteiro é desfeito.</td></tr>
-            <tr><td class="forte">Recusa do modelo</td><td>A chamada pede o modelo substituto da própria API caso o filtro de segurança recuse. Se ainda assim houver recusa, a conversa avisa.</td></tr>
-            <tr><td class="forte">Sem biblioteca da Anthropic (SDK)</td><td>A página e o servidor chamam a API direto, por HTTP.</td></tr>
-          </tbody>
-        </table>
+    <div class="abas">
+      <div class="abas-lista" role="tablist" aria-label="Partes da integração">
+        <button type="button" role="tab" data-aba="i-cenarios">Cenários com a API</button>
+        <button type="button" role="tab" data-aba="i-fluxo">Como funciona</button>
+        <button type="button" role="tab" data-aba="i-seguranca">Segurança da chave</button>
       </div>
-    </div></details>
-    <details class="dobra"><summary>A requisição enviada à API</summary><div class="dentro"><pre id="exemplo-requisicao"></pre></div></details>
-    <details class="dobra"><summary>Política de segurança desta página</summary><div class="dentro">
-      <p class="mudo">Lida do próprio documento. Só o script deste arquivo executa, e a página só pode se conectar aos servidores listados em <code>connect-src</code>.</p>
-      <pre id="csp-ativa"></pre>
-    </div></details>
+
+      <!-- cenários -->
+      <div class="aba-painel" id="i-cenarios" role="tabpanel">
+        <div class="kpis" id="kpis-cenarios"></div>
+        <div class="cartao barra-cenarios sem-impressao">
+          <p>Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API, com custo perto de US$&nbsp;0,70.</p>
+          <div class="testes-barra">
+            <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
+            <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
+            <button class="botao sec" type="button" id="btn-baixar" hidden>Baixar resultados (JSON)</button>
+            <button class="botao sec" type="button" id="btn-copiar" hidden>Copiar resultados</button>
+            <span class="progresso" id="progresso-testes" role="status"></span>
+          </div>
+        </div>
+        <figure class="viz" id="fig-resultados-vivos" hidden>
+          <div class="viz-titulo">Execução desta sessão</div>
+          <div class="viz-sub" id="resumo-vivos"></div>
+          <div id="resultados-vivos"></div>
+        </figure>
+        <figure class="viz" id="fig-resultados-gravados">
+          <div class="viz-titulo">Execução registrada no artefato</div>
+          <div class="viz-sub" id="resumo-gravados"></div>
+          <div id="resultados-gravados"></div>
+        </figure>
+      </div>
+
+      <!-- como funciona -->
+      <div class="aba-painel" id="i-fluxo" role="tabpanel" hidden>
+        <div class="trajeto" id="trajeto-api"></div>
+        <figure class="viz">
+          <div class="viz-titulo">Decisões da integração</div>
+          <div class="rolagem">
+            <table class="dados texto">
+              <thead><tr><th>Decisão</th><th>Por quê</th></tr></thead>
+              <tbody>
+                <tr><td class="forte">Modelo</td><td>Claude Opus 5.5. O modelo é definido no servidor e pode ser trocado em uma variável de configuração, sem mexer no código.</td></tr>
+                <tr><td class="forte">Resposta em streaming</td><td>O texto aparece enquanto é gerado, em vez de chegar de uma vez depois de uma espera longa.</td></tr>
+                <tr><td class="forte">Cache de prompt</td><td>A base é um bloco igual em toda chamada, marcado para cache. Depois da primeira chamada, cada leitura custa uma fração do preço normal.</td></tr>
+                <tr><td class="forte">Funções</td><td>O modelo pede <code>consultar_base</code> ou <code>simular_melhoria</code>. O navegador confere a entrada, executa e devolve o resultado na mesma conversa.</td></tr>
+                <tr><td class="forte">Histórico</td><td>Os turnos anteriores voltam para a API como vieram, inclusive os blocos de raciocínio. Se uma chamada falha, o turno inteiro é desfeito.</td></tr>
+                <tr><td class="forte">Recusa do modelo</td><td>A chamada pede o modelo substituto da própria API caso o filtro de segurança recuse. Se ainda assim houver recusa, a conversa avisa.</td></tr>
+                <tr><td class="forte">Sem biblioteca da Anthropic (SDK)</td><td>A página e o servidor chamam a API direto, por HTTP.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <details class="dobra"><summary>A requisição enviada à API</summary><div class="dentro"><pre id="exemplo-requisicao"></pre></div></details>
+      </div>
+
+      <!-- segurança -->
+      <div class="aba-painel" id="i-seguranca" role="tabpanel" hidden>
+        <div class="grade esticar" id="bloco-seguranca">
+          <figure class="viz c7">
+            <div class="viz-titulo">Como a chave está protegida</div>
+            <div class="rolagem"><div id="tabela-seguranca"></div></div>
+          </figure>
+          <div class="cartao c5">
+            <h3>Por que a chave fica no servidor</h3>
+            <p>O case sugere guardar a chave num servidor ou pedir a chave na tela. Escolhi o servidor para quem avalia poder testar sem conta na Anthropic.</p>
+            <h3>Quem usa a própria chave</h3>
+            <p>Basta clicar em "Usar outra chave" no topo do chat. A chamada sai direto do navegador para a API, sem passar pelo servidor. A chave fica só na memória da página: não vai para o armazenamento do navegador, para a URL nem para o console, e some quando a página é recarregada.</p>
+          </div>
+        </div>
+        <details class="dobra"><summary>Política de segurança desta página</summary><div class="dentro">
+          <p class="mudo">Lida do próprio documento. Só o script deste arquivo executa, e a página só pode se conectar aos servidores listados em <code>connect-src</code>.</p>
+          <pre id="csp-ativa"></pre>
+        </div></details>
+      </div>
+    </div>
   </section>
   <section class="vista" id="etapa-5" hidden>
     <header class="cabeca">
@@ -1119,46 +1200,50 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     <p class="nota">A página é HTML, CSS e JavaScript padrão. Roda em qualquer servidor estático (GitHub Pages, Codeberg Pages, nginx, Caddy) e até direto do computador. Só o servidor da chave fica no Cloudflare Workers, cujo motor de execução (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
+    <p class="intro">Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas, a revisão começa no 1º dia e cada solução entra no ar assim que fica pronta, com medição desde o primeiro dia.</p>
     <div class="grade esticar">
       <div class="cartao fase c3">
-        <div class="dias">Dias 1 a 15</div>
-        <h3>Validar</h3>
+        <div class="dias">Semana 1</div>
+        <h3>Conferir e medir</h3>
         <ul>
           <li>Conferir a medição de "Solicitação de Empréstimo".</li>
-          <li>Acompanhar o atendimento e ouvir 50 contatos de Cópia de Contrato.</li>
-          <li>Medir quantos voltam a ligar em 7 dias.</li>
+          <li>Medir, pelo histórico, quantos voltam a ligar em 7 dias nas 10 primeiras linhas.</li>
+          <li>Ouvir contatos. A IA separa Erro App e Pix em submotivos, com conferência de uma pessoa.</li>
+          <li>Pedir acesso aos sistemas e abrir a revisão de segurança e LGPD.</li>
         </ul>
-        <div class="marco">Marco: dúvida da medição resolvida e AS IS confirmado.</div>
+        <div class="marco">Marco: medição conferida e ponto de partida de cada frente.</div>
       </div>
       <div class="cartao fase c3">
-        <div class="dias">Dias 16 a 45</div>
-        <h3>Construir o piloto</h3>
+        <div class="dias">Dias 8 a 30</div>
+        <h3>Pôr no ar as 4 primeiras</h3>
         <ul>
-          <li>Busca de contratos por CPF.</li>
-          <li>Fluxo do assistente, resumo do contrato e apoio ao atendente.</li>
-          <li>Revisão de segurança, sigilo e LGPD.</li>
+          <li>Cópia de Contrato: construir e começar o piloto com grupo de controle em Crédito Pessoal.</li>
+          <li>Conta Bloqueada: apoio ao atendente, sem mexer nas regras antifraude.</li>
+          <li>Erro App: relatos agrupados por erro e aviso ao cliente durante a queda.</li>
+          <li>Pix: resposta pronta para as dúvidas e encaminhamento dos problemas.</li>
         </ul>
-        <div class="marco">Marco: piloto aprovado em homologação, com critérios de sucesso escritos.</div>
+        <div class="marco">Marco: as 4 primeiras linhas do ranking com solução no ar.</div>
       </div>
       <div class="cartao fase c3">
-        <div class="dias">Dias 46 a 75</div>
-        <h3>Pilotar com grupo de controle</h3>
+        <div class="dias">Dias 31 a 60</div>
+        <h3>Ampliar o que funcionou</h3>
         <ul>
-          <li>Crédito Pessoal, com metade dos clientes sorteada para o fluxo novo.</li>
-          <li>Medir toda semana a parte dos pedidos que não volta a ligar em 7 dias, o CSAT e os pedidos sem atendente.</li>
-          <li>Só correções de defeito durante o piloto, para não mudar o que está sendo medido.</li>
+          <li>Decidir o piloto e levar Cópia de Contrato às outras <span data-v="copia.outrasAbas"></span> abas.</li>
+          <li>O mesmo assistente para Extrato e Valores debitados.</li>
+          <li>Conta Bloqueada: aviso na hora do bloqueio e documentos pelo app, com a área de fraude.</li>
+          <li>Contestação de Compras: triagem com IA e coleta guiada.</li>
         </ul>
-        <div class="marco">Marco: ganho medido em comparação com o grupo de controle.</div>
+        <div class="marco">Marco: 7 das 10 primeiras linhas com solução no ar.</div>
       </div>
       <div class="cartao fase c3">
-        <div class="dias">Dias 76 a 90</div>
-        <h3>Decidir e ampliar</h3>
+        <div class="dias">Dias 61 a 90</div>
+        <h3>Completar e medir</h3>
         <ul>
-          <li>Levar o fluxo às outras abas que têm o motivo.</li>
-          <li>Relatório à diretoria com o ganho medido.</li>
-          <li>Abrir a próxima jornada, Conta Bloqueada.</li>
+          <li>Encerramento de Conta, Como solicitar um cartão e Acordo.</li>
+          <li>Ganho de cada frente em contatos resolvidos e satisfeitos a mais, comparado com o ponto de partida ou com o grupo de controle.</li>
+          <li>Relatório à diretoria e backlog das 20 linhas seguintes.</li>
         </ul>
-        <div class="marco">Marco: decisão de ampliar e backlog da segunda onda.</div>
+        <div class="marco">Marco: as 10 primeiras linhas atacadas, com <span data-v="top10.pct"></span> da oportunidade, e o ganho medido.</div>
       </div>
     </div>
 
@@ -1176,9 +1261,10 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <thead><tr><th>Frente</th><th>Cartões</th><th>Critério de pronto</th></tr></thead>
           <tbody>
             <tr><td class="forte">Case</td><td>Tratar a base · Definir o critério · Testar o ranking · Desenhar AS IS e TO BE · Desenhar o assistente · Integrar a API · Publicar a página · Publicar o servidor · Rodar os cenários · Revisão final · Enviar a entrega</td><td>Etapa visível no artefato, com teste automatizado quando há cálculo.</td></tr>
-            <tr><td class="forte">Validar, dias 1 a 15</td><td>Conferir a medição · Acompanhar o atendimento · Medir o recontato em 7 dias</td><td>Hipótese confirmada ou descartada, por escrito.</td></tr>
-            <tr><td class="forte">Piloto, dias 16 a 75</td><td>Busca de contratos por CPF · Fluxo do assistente e apoio ao atendente · Revisão de segurança · Piloto com grupo de controle</td><td>Indicador comparado com o grupo de controle.</td></tr>
-            <tr><td class="forte">Ampliação, dias 76 a 90</td><td>Outras abas e relatório à diretoria · Segunda onda, Conta Bloqueada</td><td>Decisão registrada.</td></tr>
+            <tr><td class="forte">Semana 1</td><td>Conferir a medição · Medir o ponto de partida · Ouvir contatos e separar submotivos · Acessos e revisão de segurança</td><td>Hipótese confirmada ou descartada e ponto de partida medido, por escrito.</td></tr>
+            <tr><td class="forte">Dias 8 a 30</td><td>Cópia de Contrato: construir e pilotar · Conta Bloqueada: apoio ao atendente · Erro App: relatos por erro e aviso · Pix: respostas e encaminhamento</td><td>Solução no ar e medida desde o primeiro dia.</td></tr>
+            <tr><td class="forte">Dias 31 a 60</td><td>Cópia de Contrato nas 5 abas · Extrato e Valores debitados · Conta Bloqueada: aviso e documentos pelo app · Contestação de Compras</td><td>Indicador comparado com o ponto de partida ou com o grupo de controle.</td></tr>
+            <tr><td class="forte">Dias 61 a 90</td><td>Encerramento de Conta, cartão e Acordo · Ganho medido e relatório à diretoria</td><td>Decisão registrada.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1200,7 +1286,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
   <nav class="passos sem-impressao" id="passos" aria-label="Etapa anterior e próxima"></nav>
 
   <footer class="rodape">
-    <p>A base de dados é sintética e foi fornecida pelo case. Nenhum número representa uma operação real. Artefato gerado em 29/11/2026, em um único arquivo HTML.</p>
+    <p>A base de dados é sintética e foi fornecida pelo case. Nenhum número representa uma operação real. Artefato gerado em 30/11/2026, em um único arquivo HTML.</p>
   </footer>
 </main>
 
@@ -3036,14 +3122,14 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     return [
       '## DECISÕES DO CASE (escolhas e premissas do autor, não dados da base)',
       '',
-      '- Primeira ação, em 2 semanas: conferir como "Solicitação de Empréstimo" é registrada. A checagem é barata e pode mudar os números das 3 BUs de crédito. Depois dela: se a demanda se confirmar, vira uma jornada de venda, medida por conversão; se o CSAT perto de zero for real, vira a maior prioridade de satisfação da base.',
+      '- Primeira ação, em 1 semana: conferir como "Solicitação de Empréstimo" é registrada. A checagem é barata e pode mudar os números das 3 BUs de crédito. Depois dela: se a demanda se confirmar, vira uma jornada de venda, medida por conversão; se o CSAT perto de zero for real, vira a maior prioridade de satisfação da base.',
       '- Jornada escolhida para redesenho e piloto: ' + ex.motivo + '. É a 1ª linha do ranking na meta padrão (' + ex.aba + ', índice ' + d2(ex.indice) + '; entre as 3 primeiras em ' + (ctx.est3.frequencia[ex.id] || 0) + ' e entre as 10 primeiras em ' + (ctx.estabilidade.frequencia[ex.id] || 0) + ' das ' + ctx.estabilidade.cenarios + ' combinações). Aparece em ' + copia.abas + ' abas, com ' + int(copia.v) + ' contatos, e a mesma solução serve para todas. É pedido de documento, que não depende de política nem de regra de crédito. Pode servir de base para os outros pedidos de informação e documento (' + int(inf.v - copia.v) + ' contatos).',
-      '- Ficaram para depois: Conta Bloqueada, ainda mais estável no ranking, mas dependente de regras antifraude que a base não mostra (segunda onda); Erro App e Pix, que antes precisam de diagnóstico (qual erro aparece no app e o que está por trás dos contatos de Pix).',
+      '- As outras linhas do topo andam ao mesmo tempo, com soluções mais simples; só ' + ex.motivo + ' foi redesenhada por inteiro (AS IS e TO BE). Conta Bloqueada é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra: entra até o dia 30 pelo apoio ao atendente, que não mexe nessas regras, e de 31 a 60 com aviso na hora do bloqueio e envio de documentos pelo app, junto com a área de fraude. Erro App e Pix: na 1ª semana a IA separa os contatos em submotivos (qual erro aparece no app, o que está por trás dos contatos de Pix), e a ação entra até o dia 30.',
       '- Estimativa de ganho de ' + ex.motivo + ' nas ' + copia.abas + ' abas, no período da base, com duas premissas do autor: a parte da distância até a meta que o projeto fecha e a parte dos pedidos resolvidos sem atendente. ' +
         cen('Conservador', 0.3, 0.2, gfC, gsC, copia.v) + '. ' + cen('Base', 0.5, 0.4, gfC, gsC, copia.v) + '. ' + cen('Otimista', 1, 0.6, gfC, gsC, copia.v) + '. ' +
         cen('Só ' + ex.aba + ', cenário base', 0.5, 0.4, gfE, gsE, ex.v) + '. Recontatos evitados supõem um recontato para cada contato não resolvido. A base não traz custo; a etapa 2 da página tem um campo para informar o custo por contato.',
-      '- Piloto: ' + ex.aba + ', só contratos já digitalizados, clientes sorteados (metade no fluxo novo, metade no atual). Medida principal, igual nos dois grupos: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Para ampliar: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de ' + int(100 * (ex.metaFcr - ex.fcr) / 2) + ' p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos ' + pct(ex.fcr) + ' de hoje; se 30 dias não bastarem, o piloto continua até juntar esse número.',
-      '- Plano de 90 dias: dias 1 a 15, validar a medição e o fluxo atual; 16 a 45, construir o piloto; 46 a 75, pilotar com grupo de controle; 76 a 90, decidir, levar às outras abas e abrir a segunda onda (Conta Bloqueada).'
+      '- Piloto: ' + ex.aba + ', só contratos já digitalizados, clientes sorteados (metade no fluxo novo, metade no atual). Medida principal, igual nos dois grupos: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Para ampliar: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de ' + int(100 * (ex.metaFcr - ex.fcr) / 2) + ' p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos ' + pct(ex.fcr) + ' de hoje; se 3 semanas não bastarem, o piloto continua até juntar esse número.',
+      '- Plano de 90 dias, com as frentes em paralelo (construir com IA é rápido; o que segura o ritmo é acesso aos sistemas, revisão de segurança e o tempo de medir). Semana 1: conferir a medição de "Solicitação de Empréstimo", medir pelo histórico quantos voltam a ligar em 7 dias nas 10 primeiras linhas, separar Erro App e Pix em submotivos e abrir a revisão de segurança e LGPD. Dias 8 a 30: as 4 primeiras linhas do ranking com solução no ar (piloto de ' + ex.motivo + ' em ' + ex.aba + ', apoio ao atendente em Conta Bloqueada, relatos de Erro App agrupados por erro com aviso durante a queda, respostas e encaminhamento em Pix). Dias 31 a 60: decidir o piloto e levar ' + ex.motivo + ' às ' + copia.abas + ' abas; o mesmo assistente para Extrato e Valores debitados; Conta Bloqueada com aviso e documentos pelo app; triagem de Contestação de Compras (7 das 10 primeiras linhas no ar). Dias 61 a 90: Encerramento de Conta, Como solicitar um cartão e Acordo, ganho de cada frente comparado com o ponto de partida ou com o grupo de controle, e relatório à diretoria (as 10 primeiras linhas atacadas).'
     ].join('\n');
   }
 
@@ -5421,26 +5507,32 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       ['O ganho não aparecer', 'Grupo de controle sorteado e critério para ampliar combinados antes do piloto.']
     ]));
 
+    // as outras 9 das 10 primeiras linhas do ranking, na ordem do plano de 90 dias (etapa 5)
     var prox = [
-      [bloq, 'Avisar o cliente na hora do bloqueio, com o próximo passo. O cliente envia os documentos pelo app. A IA explica o tipo de bloqueio ao atendente.'],
-      [erroApp, 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
-      [pix, 'Primeiro abrir o motivo: a IA classifica as conversas em submotivos, com conferência de uma pessoa. Só depois escolher o que fazer.'],
-      [vd, 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
-      [achar('APP Cartões', 'Contestação de Compras'), 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.']
+      [bloq, 'Até o dia 30', 'A IA explica ao atendente o tipo de bloqueio e o próximo passo. Depois, com a área de fraude, aviso ao cliente na hora do bloqueio e envio dos documentos pelo app.'],
+      [erroApp, 'Até o dia 30', 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
+      [pix, 'Até o dia 30', 'Na 1ª semana, a IA classifica as conversas em submotivos, com conferência de uma pessoa. Em seguida, resposta pronta para as dúvidas e encaminhamento dos problemas.'],
+      [achar('BU Conta Digital', 'Extrato'), 'Dias 31 a 60', 'O mesmo assistente de Cópia de Contrato entrega o extrato na conversa.'],
+      [vd, 'Dias 31 a 60', 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
+      [achar('APP Cartões', 'Contestação de Compras'), 'Dias 31 a 60', 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.'],
+      [achar('BU Conta Digital', 'Encerramento de Conta'), 'Dias 61 a 90', 'A IA pergunta o motivo e, quando há solução, oferece antes de encerrar. Quem quer sair encerra sem atrito.'],
+      [achar('APP Cartões', 'Como solicitar um cartão'), 'Dias 61 a 90', 'O assistente explica as condições e já abre o pedido na conversa.'],
+      [achar('APP Cartões', 'Acordo'), 'Dias 61 a 90', 'Simulação e proposta de acordo no autoatendimento. O atendente fica com os casos fora da regra.']
     ];
-    var dados = prox.map(function (p) {
+    var dados = [{ motivo: 'Solicitação de Empréstimo', onde: '3 abas de crédito', natureza: A.NATUREZAS.VEN.nome, quando: 'Semana 1', v: vAnom, fcr: null, csat: null, gf: null, gs: null, ia: 'Validar a medição. Se a demanda se confirmar, desenhar a contratação digital e medir a conversão. Se o CSAT perto de zero for real, vira a maior prioridade de satisfação.' }];
+    prox.forEach(function (p) {
       var x = p[0], t = Boolean(x.linhas);
-      return { motivo: x.motivo, onde: t ? x.abas + ' abas' : F.abaCurta(x.aba), natureza: A.NATUREZAS[x.natureza].nome, v: x.v, fcr: x.fcr, csat: x.csat, gf: x.ganhoFcr, gs: x.ganhoCsat, ia: p[1] };
+      dados.push({ motivo: x.motivo, onde: t ? x.abas + ' abas' : F.abaCurta(x.aba), natureza: A.NATUREZAS[x.natureza].nome, quando: p[1], v: x.v, fcr: x.fcr, csat: x.csat, gf: x.ganhoFcr, gs: x.ganhoCsat, ia: p[2] });
     });
-    dados.push({ motivo: 'Solicitação de Empréstimo', onde: '3 abas de crédito', natureza: A.NATUREZAS.VEN.nome, v: vAnom, fcr: null, csat: null, gf: null, gs: null, ia: 'Validar a medição. Se a demanda se confirmar, desenhar a contratação digital e medir a conversão. Se o CSAT perto de zero for real, vira a maior prioridade de satisfação.' });
     $('tabela-proximas').appendChild(G.tabela([
       { titulo: 'Motivo', celula: function (d) { return titulo(d.motivo, d.onde + ' · ' + d.natureza); }, classe: 'forte' },
+      { titulo: 'Quando', celula: function (d) { return d.quando; }, classe: 'num' },
       { titulo: 'Contatos', dir: true, celula: function (d) { return F.int(d.v); } },
       { titulo: 'FCR', dir: true, celula: function (d) { return d.fcr === null ? 'a validar' : F.pct(d.fcr); } },
       { titulo: 'CSAT', dir: true, celula: function (d) { return d.csat === null ? 'a validar' : F.pct(d.csat); } },
       { titulo: 'Resolvidos a mais', dir: true, celula: function (d) { return d.gf === null ? 'a medir' : F.int(d.gf); } },
       { titulo: 'Satisfeitos a mais', dir: true, celula: function (d) { return d.gs === null ? 'a medir' : F.int(d.gs); } },
-      { titulo: 'O que fazer e onde a IA entra (hipótese)', celula: function (d) { return d.ia; } }
+      { titulo: 'O que fazer e onde a IA entra (hipótese)', celula: function (d) { return d.ia; }, classe: 'largo' }
     ], dados, { classe: 'texto', legenda: 'Próximas jornadas' }));
 
     var captura = $('ctl-captura'), adocao = $('ctl-adocao'), custo = $('ctl-custo');
@@ -5502,26 +5594,49 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       C15: 'Diz que cada linha da base traz volume, FCR e CSAT. As 87 linhas de Cartões Múltiplos não têm CSAT.'
     }
   };
-  function tabelaResultados(alvo, itens, leitura) {
-    var colunaLeitura = leitura ? [['Minha leitura', function (it) { return leitura[it.id] || 'Sem ressalva.'; }]] : [];
-    limpar(alvo).appendChild(texto([
-      ['Cenário', function (it) { return titulo(it.id + ' ' + it.titulo, it.grupo); }, 'forte'],
-      ['Verificações', function (it) {
-        return [it.erro ? el('p', null, [el('span', { class: 'etiqueta falha', text: 'erro' }), ' ' + it.erro]) : null].concat(it.verificacoes.map(function (v) {
-          return el('p', null, [el('span', { class: 'etiqueta ' + (v.passou ? 'ok' : 'falha'), text: v.passou ? 'passou' : 'falhou' }), ' ' + v.nome]);
-        }));
-      }]
-    ].concat(colunaLeitura).concat([
-      ['Conversa', function (it) {
-        var d = el('details', { class: 'resultado-cenario' }, [el('summary', { text: 'Ver pergunta e resposta' })]), tr = el('div', { class: 'transcricao' });
-        it.perguntas.forEach(function (p, i) {
-          tr.appendChild(el('div', { class: 'p', text: 'Pergunta: ' + p }));
-          if (it.respostas[i] !== undefined) tr.appendChild(root.Markdown.renderizar(it.respostas[i]));
-        });
-        if (it.chamadas && it.chamadas.length) tr.appendChild(el('div', { class: 'pequeno mudo', text: 'Funções usadas: ' + it.chamadas.map(function (c) { return c.nome + ' ' + JSON.stringify(c.input); }).join(' · ') }));
-        d.appendChild(tr); return d;
-      }]
-    ]), itens));
+  // Uma linha por cenário. Fechada, mostra o resultado das verificações e se a minha leitura tem ressalva;
+  // aberta, mostra cada verificação, a ressalva e a conversa inteira. Cenário com falha já vem aberto.
+  function listaResultados(alvo, itens, leitura) {
+    var lista = el('div', { class: 'lista-cenarios' });
+    itens.forEach(function (it) {
+      var n = it.verificacoes.length, ok = it.verificacoes.filter(function (v) { return v.passou; }).length, tudoOk = ok === n && !it.erro;
+      var nota = leitura ? leitura[it.id] : null;
+      var resumo = el('summary', null, [
+        el('span', { class: 'cen-id', text: it.id }),
+        el('span', { class: 'cen-tit' }, [el('b', { text: it.titulo }), el('span', { class: 'sub', text: it.grupo })]),
+        el('span', { class: 'cen-selos' }, [
+          el('span', { class: 'etiqueta ' + (tudoOk ? 'ok' : 'falha'), text: it.erro ? 'erro na chamada' : ok + ' de ' + n + (n > 1 ? ' verificações' : ' verificação') }),
+          leitura ? el('span', { class: 'etiqueta' + (nota ? ' ressalva' : ''), text: nota ? 'com ressalva' : 'sem ressalva' }) : null
+        ])
+      ]);
+      var verif = el('div', null, [
+        el('h4', { text: 'Verificações automáticas' }),
+        it.erro ? el('p', null, [el('span', { class: 'etiqueta falha', text: 'erro' }), ' ' + it.erro]) : null,
+        el('ul', { class: 'verif' }, it.verificacoes.map(function (v) {
+          return el('li', null, [el('span', { class: 'etiqueta ' + (v.passou ? 'ok' : 'falha'), text: v.passou ? 'passou' : 'falhou' }), ' ' + v.nome]);
+        }))
+      ]);
+      var minha = leitura ? el('div', null, [el('h4', { text: 'Minha leitura' }), el('p', { text: nota || 'Sem ressalva.' })]) : null;
+      var tr = el('div', { class: 'transcricao' });
+      it.perguntas.forEach(function (p, i) {
+        tr.appendChild(el('div', { class: 'p', text: 'Pergunta: ' + p }));
+        if (it.respostas[i] !== undefined) tr.appendChild(root.Markdown.renderizar(it.respostas[i]));
+      });
+      if (it.chamadas && it.chamadas.length) tr.appendChild(el('div', { class: 'pequeno mudo', text: 'Funções usadas: ' + it.chamadas.map(function (c) { return c.nome + ' ' + JSON.stringify(c.input); }).join(' · ') }));
+      lista.appendChild(el('details', { class: 'cen-item', open: !tudoOk }, [resumo, el('div', { class: 'cen-corpo' }, [
+        el('div', { class: 'cen-lados' }, [verif, minha]), el('h4', { text: 'Conversa' }), tr
+      ])]));
+    });
+    limpar(alvo).appendChild(lista);
+  }
+  function kpisExecucao(e, leitura) {
+    var r = e.resumo, comNota = leitura ? e.itens.filter(function (it) { return leitura[it.id]; }).length : 0;
+    G.kpis($('kpis-cenarios'), [
+      { rotulo: 'Cenários aprovados', valor: r.cenariosAprovados + ' de ' + r.cenarios, apoio: 'caminho feliz, exceções, fora do escopo e segurança' },
+      { rotulo: 'Verificações automáticas', valor: r.verificacoesAprovadas + ' de ' + r.verificacoes, apoio: 'com os valores esperados calculados a partir da base' },
+      leitura ? { rotulo: 'Respostas com ressalva', valor: comNota + ' de ' + r.cenarios, apoio: 'o que as verificações não pegam, na minha leitura' } : null,
+      { rotulo: 'Custo da execução', valor: 'US$ ' + F.dec(r.custoEstimadoUsd, 2), apoio: r.uso.requisicoes + ' chamadas à API, em ' + r.segundos + ' s' }
+    ].filter(Boolean));
   }
   function resumoExecucao(e) {
     var r = e.resumo, data = String(e.geradoEm).slice(0, 10).split('-').reverse().join('/');
@@ -5540,7 +5655,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       chat.rodarCenarios({
         status: function (t) { prog.textContent = t; },
         inicio: function () { itens = []; fig.hidden = false; parar.hidden = false; baixar.hidden = true; copiar.hidden = true; $('resumo-vivos').textContent = 'Em andamento.'; limpar($('resultados-vivos')); },
-        item: function (it) { itens.push(it); tabelaResultados($('resultados-vivos'), itens); },
+        item: function (it) { itens.push(it); listaResultados($('resultados-vivos'), itens); },
         fim: function (e, cancelado) { parar.hidden = true; baixar.hidden = false; copiar.hidden = false; prog.textContent = cancelado ? 'Interrompido.' : 'Concluído.'; $('resumo-vivos').textContent = resumoExecucao(e); }
       });
     });
@@ -5558,11 +5673,12 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
 
     if (root.RESULTADOS && root.RESULTADOS.itens) {
       var leitura = LEITURA_HUMANA[root.RESULTADOS.geradoEm];
-      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Minha leitura" aponta o que as verificações automáticas não pegam.' : '') +
-        ' As distâncias até a meta usam os valores exatos e podem diferir em 0,1 p.p. da conta feita com os números arredondados.';
-      tabelaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
+      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma, e "Minha leitura" aponta o que as verificações automáticas não pegam.' : '') +
+        ' As distâncias até a meta usam os valores exatos e podem diferir em 0,1 p.p. da conta feita com os números arredondados. Clique num cenário para ver a conversa.';
+      kpisExecucao(root.RESULTADOS, leitura);
+      listaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
     }
-    else { $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
+    else { $('kpis-cenarios').hidden = true; $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
 
     var passos = temServidor ? [
       ['Você pergunta', 'A página envia só a conversa.'],

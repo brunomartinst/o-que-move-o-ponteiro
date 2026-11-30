@@ -7,60 +7,101 @@
       <p class="resposta" id="lead-api"></p>
     </header>
 
-    <div id="assistente-vivo"></div>
-
-    <h2 class="titulo-bloco">Cenários de teste com a API</h2>
-    <p class="intro">Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API.</p>
-    <div class="testes-barra sem-impressao">
-      <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
-      <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
-      <button class="botao sec" type="button" id="btn-baixar" hidden>Baixar resultados (JSON)</button>
-      <button class="botao sec" type="button" id="btn-copiar" hidden>Copiar resultados</button>
-      <span class="progresso" id="progresso-testes" role="status"></span>
-    </div>
-    <figure class="viz" id="fig-resultados-vivos" hidden>
-      <div class="viz-titulo">Execução desta sessão</div>
-      <div class="viz-sub" id="resumo-vivos"></div>
-      <div class="rolagem"><div id="resultados-vivos"></div></div>
-    </figure>
-    <figure class="viz" id="fig-resultados-gravados">
-      <div class="viz-titulo">Execução registrada no artefato</div>
-      <div class="viz-sub" id="resumo-gravados"></div>
-      <div class="rolagem"><div id="resultados-gravados"></div></div>
-    </figure>
-
-    <h2 class="titulo-bloco">Como a integração funciona</h2>
-    <div class="trajeto" id="trajeto-api"></div>
-    <div class="grade esticar" id="bloco-seguranca">
-      <figure class="viz c7">
-        <div class="viz-titulo">Como a chave está protegida</div>
-        <div class="rolagem"><div id="tabela-seguranca"></div></div>
-      </figure>
-      <div class="cartao c5">
-        <h3>Por que a chave fica no servidor</h3>
-        <p>O case sugere guardar a chave num servidor ou pedir a chave na tela. Escolhi o servidor para quem avalia poder testar sem conta na Anthropic. Quem preferir pode usar a própria chave no painel do chat, e ela fica só na memória do navegador.</p>
-      </div>
+    <div class="grade conversa">
+      <div class="c8" id="assistente-vivo"></div>
+      <aside class="cartao c4 guia-chat" aria-label="Como usar o assistente">
+        <h3>O que perguntar</h3>
+        <ul>
+          <li><b>Prioridade:</b> onde está o maior retorno, no total ou numa BU.</li>
+          <li><b>Uma linha:</b> volume, resolução e CSAT de um motivo numa aba.</li>
+          <li><b>Comparação:</b> o mesmo motivo nas abas em que aparece.</li>
+          <li><b>E se:</b> quanto ganhamos se um motivo chegar a um valor.</li>
+          <li><b>Causa:</b> hipóteses e como validar cada uma.</li>
+        </ul>
+        <h3>O que aparece na resposta</h3>
+        <ul>
+          <li>Cada consulta à base. Clique nela para ver a entrada e o resultado.</li>
+          <li>A linha "Fonte:", com a parte da base usada.</li>
+          <li>Modelo, tempo e tokens da resposta. O custo da conversa fica no rodapé.</li>
+        </ul>
+        <h3>O que ele não faz</h3>
+        <p>Não atende cliente, não acessa conta e não usa dado que não esteja na base.</p>
+      </aside>
     </div>
 
-    <details class="dobra"><summary>Decisões da integração</summary><div class="dentro">
-      <div class="rolagem">
-        <table class="dados texto">
-          <thead><tr><th>Decisão</th><th>Por quê</th></tr></thead>
-          <tbody>
-            <tr><td class="forte">Modelo</td><td>Claude Opus 5.5. O modelo é definido no servidor e pode ser trocado em uma variável de configuração, sem mexer no código.</td></tr>
-            <tr><td class="forte">Resposta em streaming</td><td>O texto aparece enquanto é gerado, em vez de chegar de uma vez depois de uma espera longa.</td></tr>
-            <tr><td class="forte">Cache de prompt</td><td>A base é um bloco igual em toda chamada, marcado para cache. Depois da primeira chamada, cada leitura custa uma fração do preço normal.</td></tr>
-            <tr><td class="forte">Funções</td><td>O modelo pede <code>consultar_base</code> ou <code>simular_melhoria</code>. O navegador confere a entrada, executa e devolve o resultado na mesma conversa.</td></tr>
-            <tr><td class="forte">Histórico</td><td>Os turnos anteriores voltam para a API como vieram, inclusive os blocos de raciocínio. Se uma chamada falha, o turno inteiro é desfeito.</td></tr>
-            <tr><td class="forte">Recusa do modelo</td><td>A chamada pede o modelo substituto da própria API caso o filtro de segurança recuse. Se ainda assim houver recusa, a conversa avisa.</td></tr>
-            <tr><td class="forte">Sem biblioteca da Anthropic (SDK)</td><td>A página e o servidor chamam a API direto, por HTTP.</td></tr>
-          </tbody>
-        </table>
+    <div class="abas">
+      <div class="abas-lista" role="tablist" aria-label="Partes da integração">
+        <button type="button" role="tab" data-aba="i-cenarios">Cenários com a API</button>
+        <button type="button" role="tab" data-aba="i-fluxo">Como funciona</button>
+        <button type="button" role="tab" data-aba="i-seguranca">Segurança da chave</button>
       </div>
-    </div></details>
-    <details class="dobra"><summary>A requisição enviada à API</summary><div class="dentro"><pre id="exemplo-requisicao"></pre></div></details>
-    <details class="dobra"><summary>Política de segurança desta página</summary><div class="dentro">
-      <p class="mudo">Lida do próprio documento. Só o script deste arquivo executa, e a página só pode se conectar aos servidores listados em <code>connect-src</code>.</p>
-      <pre id="csp-ativa"></pre>
-    </div></details>
+
+      <!-- cenários -->
+      <div class="aba-painel" id="i-cenarios" role="tabpanel">
+        <div class="kpis" id="kpis-cenarios"></div>
+        <div class="cartao barra-cenarios sem-impressao">
+          <p>Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API, com custo perto de US$&nbsp;0,70.</p>
+          <div class="testes-barra">
+            <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
+            <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
+            <button class="botao sec" type="button" id="btn-baixar" hidden>Baixar resultados (JSON)</button>
+            <button class="botao sec" type="button" id="btn-copiar" hidden>Copiar resultados</button>
+            <span class="progresso" id="progresso-testes" role="status"></span>
+          </div>
+        </div>
+        <figure class="viz" id="fig-resultados-vivos" hidden>
+          <div class="viz-titulo">Execução desta sessão</div>
+          <div class="viz-sub" id="resumo-vivos"></div>
+          <div id="resultados-vivos"></div>
+        </figure>
+        <figure class="viz" id="fig-resultados-gravados">
+          <div class="viz-titulo">Execução registrada no artefato</div>
+          <div class="viz-sub" id="resumo-gravados"></div>
+          <div id="resultados-gravados"></div>
+        </figure>
+      </div>
+
+      <!-- como funciona -->
+      <div class="aba-painel" id="i-fluxo" role="tabpanel" hidden>
+        <div class="trajeto" id="trajeto-api"></div>
+        <figure class="viz">
+          <div class="viz-titulo">Decisões da integração</div>
+          <div class="rolagem">
+            <table class="dados texto">
+              <thead><tr><th>Decisão</th><th>Por quê</th></tr></thead>
+              <tbody>
+                <tr><td class="forte">Modelo</td><td>Claude Opus 5.5. O modelo é definido no servidor e pode ser trocado em uma variável de configuração, sem mexer no código.</td></tr>
+                <tr><td class="forte">Resposta em streaming</td><td>O texto aparece enquanto é gerado, em vez de chegar de uma vez depois de uma espera longa.</td></tr>
+                <tr><td class="forte">Cache de prompt</td><td>A base é um bloco igual em toda chamada, marcado para cache. Depois da primeira chamada, cada leitura custa uma fração do preço normal.</td></tr>
+                <tr><td class="forte">Funções</td><td>O modelo pede <code>consultar_base</code> ou <code>simular_melhoria</code>. O navegador confere a entrada, executa e devolve o resultado na mesma conversa.</td></tr>
+                <tr><td class="forte">Histórico</td><td>Os turnos anteriores voltam para a API como vieram, inclusive os blocos de raciocínio. Se uma chamada falha, o turno inteiro é desfeito.</td></tr>
+                <tr><td class="forte">Recusa do modelo</td><td>A chamada pede o modelo substituto da própria API caso o filtro de segurança recuse. Se ainda assim houver recusa, a conversa avisa.</td></tr>
+                <tr><td class="forte">Sem biblioteca da Anthropic (SDK)</td><td>A página e o servidor chamam a API direto, por HTTP.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <details class="dobra"><summary>A requisição enviada à API</summary><div class="dentro"><pre id="exemplo-requisicao"></pre></div></details>
+      </div>
+
+      <!-- segurança -->
+      <div class="aba-painel" id="i-seguranca" role="tabpanel" hidden>
+        <div class="grade esticar" id="bloco-seguranca">
+          <figure class="viz c7">
+            <div class="viz-titulo">Como a chave está protegida</div>
+            <div class="rolagem"><div id="tabela-seguranca"></div></div>
+          </figure>
+          <div class="cartao c5">
+            <h3>Por que a chave fica no servidor</h3>
+            <p>O case sugere guardar a chave num servidor ou pedir a chave na tela. Escolhi o servidor para quem avalia poder testar sem conta na Anthropic.</p>
+            <h3>Quem usa a própria chave</h3>
+            <p>Basta clicar em "Usar outra chave" no topo do chat. A chamada sai direto do navegador para a API, sem passar pelo servidor. A chave fica só na memória da página: não vai para o armazenamento do navegador, para a URL nem para o console, e some quando a página é recarregada.</p>
+          </div>
+        </div>
+        <details class="dobra"><summary>Política de segurança desta página</summary><div class="dentro">
+          <p class="mudo">Lida do próprio documento. Só o script deste arquivo executa, e a página só pode se conectar aos servidores listados em <code>connect-src</code>.</p>
+          <pre id="csp-ativa"></pre>
+        </div></details>
+      </div>
+    </div>
   </section>

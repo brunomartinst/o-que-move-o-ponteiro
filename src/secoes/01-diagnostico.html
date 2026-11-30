@@ -45,7 +45,7 @@
             <h3>Por que o motivo ficou fora do ranking</h3>
             <p>Se entrasse, ocuparia os 3 primeiros lugares, com <b data-v="anomRank.pct"></b> de toda a oportunidade, só pelo CSAT perto de zero. Como esse CSAT provavelmente está errado, eu acabaria mexendo no atendimento quando o problema parece estar na medição.</p>
             <ol>
-              <li>A primeira ação do plano é conferir essa medição em 2 semanas.</li>
+              <li>A primeira ação do plano é conferir essa medição em 1 semana.</li>
               <li>O ranking usa os outros <b data-v="sem.v"></b> contatos, que chamo de volume de serviço.</li>
               <li>Uma opção no ranking põe o motivo de volta, para ver o efeito.</li>
             </ol>
@@ -59,7 +59,7 @@
             <h3>Duas hipóteses</h3>
             <p><span class="etiqueta hip">mais provável</span> Erro de medição: <span data-v="anom.pct"></span> dos contatos sem medida real de qualidade.</p>
             <p><span class="etiqueta hip">menos provável</span> O número é real: <span data-v="anom.naoSat"></span> contatos dados como resolvidos terminaram sem cliente satisfeito.</p>
-            <h3>Como tirar a dúvida em 2 semanas</h3>
+            <h3>Como tirar a dúvida em 1 semana</h3>
             <ol>
               <li>Ler a regra que marca o contato como resolvido.</li>
               <li>Contar as pesquisas enviadas e respondidas.</li>
@@ -93,7 +93,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>As escolhas por trás do índice</h3>
             <ul>
-              <li><b>Meta:</b> o nível que um em cada quatro motivos da aba já atinge (percentil 75, ou P75).</li>
+              <li><b>Meta:</b> a planilha não traz meta, então defini uma. É o nível que um em cada quatro motivos da mesma aba já atinge (percentil 75, ou P75), ou seja, algo que a operação já entrega.</li>
               <li><b>Volume mínimo:</b> só motivos com 100 contatos ou mais definem a meta. Investimentos não tem nenhum e usa a meta da base inteira.</li>
               <li><b>Pesos:</b> resolução e satisfação valem o mesmo. Dá para mudar abaixo.</li>
               <li><b>Fora do índice:</b> a dificuldade de implantar, que entra na escolha da jornada (etapa 2). Custo a base não traz.</li>

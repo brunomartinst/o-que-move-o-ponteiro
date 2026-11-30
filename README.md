@@ -36,15 +36,28 @@ O artefato abre em um resumo e tem uma tela para cada etapa do case.
 
 Se eu ordenasse por volume, o topo teria motivos que já funcionam bem. Pela pior taxa, subiriam motivos com um contato e 0% de resolução. O índice junta as duas coisas: quanto contato existe e quanto falta para chegar a uma meta possível.
 
-A meta é o percentil 75 da própria aba porque é um nível que a mesma operação já entrega em outros motivos. Motivos com menos de 100 contatos não entram no cálculo da meta. Resolução e satisfação pesam metade cada uma, e o artefato deixa mudar esses pesos.
+A planilha não traz meta, então defini uma. É o percentil 75 da própria aba, porque é um nível que a mesma operação já entrega em outros motivos. Motivos com menos de 100 contatos não entram no cálculo da meta. Resolução e satisfação pesam metade cada uma, e o artefato deixa mudar esses pesos.
 
 ### Jornada escolhida
 
-Cópia de Contrato é a 1ª linha do índice na meta padrão, fica no top 3 em 51 das 60 combinações e aparece em 5 abas, com 34.548 contatos e resolução entre 59,4% e 78,4%. É pedido de documento, então a melhoria não depende de mudar política nem regra de crédito. Conta Bloqueada é ainda mais estável no ranking, mas depende de regras antifraude que a base não mostra.
+Cópia de Contrato é a 1ª linha do índice na meta padrão, fica no top 3 em 51 das 60 combinações e aparece em 5 abas, com 34.548 contatos e resolução entre 59,4% e 78,4%. É pedido de documento, então a melhoria não depende de mudar política nem regra de crédito. Conta Bloqueada é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra. Por isso ela entra primeiro pelo apoio ao atendente, que não mexe nessas regras.
 
 A planilha mostra o resultado, mas não mostra o processo. O fluxo atual é, então, uma hipótese, e o artefato diz isso. Antes de mudar qualquer coisa eu acompanharia o atendimento e ouviria contatos.
 
 O piloto começa em Crédito Pessoal, com os clientes sorteados entre o fluxo novo e o atual. Os dois grupos são medidos do mesmo jeito: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. A ampliação só acontece se essa parte for pelo menos 3 pontos percentuais (p.p.) maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e sem queda de CSAT maior que 2 p.p.
+
+### Plano de 90 dias
+
+Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas, e cada solução entra no ar assim que fica pronta.
+
+| Quando | O que entra |
+|---|---|
+| Semana 1 | Conferir a medição de "Solicitação de Empréstimo", medir pelo histórico quantos voltam a ligar em 7 dias, separar Erro App e Pix em submotivos e abrir a revisão de segurança |
+| Dias 8 a 30 | As 4 primeiras linhas do ranking no ar: piloto de Cópia de Contrato, apoio ao atendente em Conta Bloqueada, Erro App e Pix |
+| Dias 31 a 60 | Cópia de Contrato nas 5 abas, Extrato, Valores debitados, Contestação de Compras e o fluxo do cliente em Conta Bloqueada |
+| Dias 61 a 90 | Encerramento de Conta, Como solicitar um cartão e Acordo, com o ganho de cada frente medido e o relatório à diretoria |
+
+No dia 90, as 10 primeiras linhas do ranking, com 34,5% da oportunidade, têm solução no ar.
 
 ### Assistente de priorização
 
@@ -52,7 +65,7 @@ O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fi
 
 ### Como a base vira conhecimento
 
-A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.046 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. Não usei busca por similaridade porque a base cabe no contexto, e busca exata erra menos do que busca aproximada.
+A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.046 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. O case pede "RAG simples ou equivalente", e este é o equivalente: em vez de buscar trechos parecidos com a pergunta, o modelo busca linhas exatas pelas funções. Não usei busca por similaridade porque a base cabe no contexto, e numa pergunta de número a busca aproximada pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.
 
 ### Onde fica a chave da API
 

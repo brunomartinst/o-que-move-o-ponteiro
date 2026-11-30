@@ -431,26 +431,32 @@
       ['O ganho não aparecer', 'Grupo de controle sorteado e critério para ampliar combinados antes do piloto.']
     ]));
 
+    // as outras 9 das 10 primeiras linhas do ranking, na ordem do plano de 90 dias (etapa 5)
     var prox = [
-      [bloq, 'Avisar o cliente na hora do bloqueio, com o próximo passo. O cliente envia os documentos pelo app. A IA explica o tipo de bloqueio ao atendente.'],
-      [erroApp, 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
-      [pix, 'Primeiro abrir o motivo: a IA classifica as conversas em submotivos, com conferência de uma pessoa. Só depois escolher o que fazer.'],
-      [vd, 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
-      [achar('APP Cartões', 'Contestação de Compras'), 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.']
+      [bloq, 'Até o dia 30', 'A IA explica ao atendente o tipo de bloqueio e o próximo passo. Depois, com a área de fraude, aviso ao cliente na hora do bloqueio e envio dos documentos pelo app.'],
+      [erroApp, 'Até o dia 30', 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
+      [pix, 'Até o dia 30', 'Na 1ª semana, a IA classifica as conversas em submotivos, com conferência de uma pessoa. Em seguida, resposta pronta para as dúvidas e encaminhamento dos problemas.'],
+      [achar('BU Conta Digital', 'Extrato'), 'Dias 31 a 60', 'O mesmo assistente de Cópia de Contrato entrega o extrato na conversa.'],
+      [vd, 'Dias 31 a 60', 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
+      [achar('APP Cartões', 'Contestação de Compras'), 'Dias 31 a 60', 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.'],
+      [achar('BU Conta Digital', 'Encerramento de Conta'), 'Dias 61 a 90', 'A IA pergunta o motivo e, quando há solução, oferece antes de encerrar. Quem quer sair encerra sem atrito.'],
+      [achar('APP Cartões', 'Como solicitar um cartão'), 'Dias 61 a 90', 'O assistente explica as condições e já abre o pedido na conversa.'],
+      [achar('APP Cartões', 'Acordo'), 'Dias 61 a 90', 'Simulação e proposta de acordo no autoatendimento. O atendente fica com os casos fora da regra.']
     ];
-    var dados = prox.map(function (p) {
+    var dados = [{ motivo: 'Solicitação de Empréstimo', onde: '3 abas de crédito', natureza: A.NATUREZAS.VEN.nome, quando: 'Semana 1', v: vAnom, fcr: null, csat: null, gf: null, gs: null, ia: 'Validar a medição. Se a demanda se confirmar, desenhar a contratação digital e medir a conversão. Se o CSAT perto de zero for real, vira a maior prioridade de satisfação.' }];
+    prox.forEach(function (p) {
       var x = p[0], t = Boolean(x.linhas);
-      return { motivo: x.motivo, onde: t ? x.abas + ' abas' : F.abaCurta(x.aba), natureza: A.NATUREZAS[x.natureza].nome, v: x.v, fcr: x.fcr, csat: x.csat, gf: x.ganhoFcr, gs: x.ganhoCsat, ia: p[1] };
+      dados.push({ motivo: x.motivo, onde: t ? x.abas + ' abas' : F.abaCurta(x.aba), natureza: A.NATUREZAS[x.natureza].nome, quando: p[1], v: x.v, fcr: x.fcr, csat: x.csat, gf: x.ganhoFcr, gs: x.ganhoCsat, ia: p[2] });
     });
-    dados.push({ motivo: 'Solicitação de Empréstimo', onde: '3 abas de crédito', natureza: A.NATUREZAS.VEN.nome, v: vAnom, fcr: null, csat: null, gf: null, gs: null, ia: 'Validar a medição. Se a demanda se confirmar, desenhar a contratação digital e medir a conversão. Se o CSAT perto de zero for real, vira a maior prioridade de satisfação.' });
     $('tabela-proximas').appendChild(G.tabela([
       { titulo: 'Motivo', celula: function (d) { return titulo(d.motivo, d.onde + ' · ' + d.natureza); }, classe: 'forte' },
+      { titulo: 'Quando', celula: function (d) { return d.quando; }, classe: 'num' },
       { titulo: 'Contatos', dir: true, celula: function (d) { return F.int(d.v); } },
       { titulo: 'FCR', dir: true, celula: function (d) { return d.fcr === null ? 'a validar' : F.pct(d.fcr); } },
       { titulo: 'CSAT', dir: true, celula: function (d) { return d.csat === null ? 'a validar' : F.pct(d.csat); } },
       { titulo: 'Resolvidos a mais', dir: true, celula: function (d) { return d.gf === null ? 'a medir' : F.int(d.gf); } },
       { titulo: 'Satisfeitos a mais', dir: true, celula: function (d) { return d.gs === null ? 'a medir' : F.int(d.gs); } },
-      { titulo: 'O que fazer e onde a IA entra (hipótese)', celula: function (d) { return d.ia; } }
+      { titulo: 'O que fazer e onde a IA entra (hipótese)', celula: function (d) { return d.ia; }, classe: 'largo' }
     ], dados, { classe: 'texto', legenda: 'Próximas jornadas' }));
 
     var captura = $('ctl-captura'), adocao = $('ctl-adocao'), custo = $('ctl-custo');
@@ -512,26 +518,49 @@
       C15: 'Diz que cada linha da base traz volume, FCR e CSAT. As 87 linhas de Cartões Múltiplos não têm CSAT.'
     }
   };
-  function tabelaResultados(alvo, itens, leitura) {
-    var colunaLeitura = leitura ? [['Minha leitura', function (it) { return leitura[it.id] || 'Sem ressalva.'; }]] : [];
-    limpar(alvo).appendChild(texto([
-      ['Cenário', function (it) { return titulo(it.id + ' ' + it.titulo, it.grupo); }, 'forte'],
-      ['Verificações', function (it) {
-        return [it.erro ? el('p', null, [el('span', { class: 'etiqueta falha', text: 'erro' }), ' ' + it.erro]) : null].concat(it.verificacoes.map(function (v) {
-          return el('p', null, [el('span', { class: 'etiqueta ' + (v.passou ? 'ok' : 'falha'), text: v.passou ? 'passou' : 'falhou' }), ' ' + v.nome]);
-        }));
-      }]
-    ].concat(colunaLeitura).concat([
-      ['Conversa', function (it) {
-        var d = el('details', { class: 'resultado-cenario' }, [el('summary', { text: 'Ver pergunta e resposta' })]), tr = el('div', { class: 'transcricao' });
-        it.perguntas.forEach(function (p, i) {
-          tr.appendChild(el('div', { class: 'p', text: 'Pergunta: ' + p }));
-          if (it.respostas[i] !== undefined) tr.appendChild(root.Markdown.renderizar(it.respostas[i]));
-        });
-        if (it.chamadas && it.chamadas.length) tr.appendChild(el('div', { class: 'pequeno mudo', text: 'Funções usadas: ' + it.chamadas.map(function (c) { return c.nome + ' ' + JSON.stringify(c.input); }).join(' · ') }));
-        d.appendChild(tr); return d;
-      }]
-    ]), itens));
+  // Uma linha por cenário. Fechada, mostra o resultado das verificações e se a minha leitura tem ressalva;
+  // aberta, mostra cada verificação, a ressalva e a conversa inteira. Cenário com falha já vem aberto.
+  function listaResultados(alvo, itens, leitura) {
+    var lista = el('div', { class: 'lista-cenarios' });
+    itens.forEach(function (it) {
+      var n = it.verificacoes.length, ok = it.verificacoes.filter(function (v) { return v.passou; }).length, tudoOk = ok === n && !it.erro;
+      var nota = leitura ? leitura[it.id] : null;
+      var resumo = el('summary', null, [
+        el('span', { class: 'cen-id', text: it.id }),
+        el('span', { class: 'cen-tit' }, [el('b', { text: it.titulo }), el('span', { class: 'sub', text: it.grupo })]),
+        el('span', { class: 'cen-selos' }, [
+          el('span', { class: 'etiqueta ' + (tudoOk ? 'ok' : 'falha'), text: it.erro ? 'erro na chamada' : ok + ' de ' + n + (n > 1 ? ' verificações' : ' verificação') }),
+          leitura ? el('span', { class: 'etiqueta' + (nota ? ' ressalva' : ''), text: nota ? 'com ressalva' : 'sem ressalva' }) : null
+        ])
+      ]);
+      var verif = el('div', null, [
+        el('h4', { text: 'Verificações automáticas' }),
+        it.erro ? el('p', null, [el('span', { class: 'etiqueta falha', text: 'erro' }), ' ' + it.erro]) : null,
+        el('ul', { class: 'verif' }, it.verificacoes.map(function (v) {
+          return el('li', null, [el('span', { class: 'etiqueta ' + (v.passou ? 'ok' : 'falha'), text: v.passou ? 'passou' : 'falhou' }), ' ' + v.nome]);
+        }))
+      ]);
+      var minha = leitura ? el('div', null, [el('h4', { text: 'Minha leitura' }), el('p', { text: nota || 'Sem ressalva.' })]) : null;
+      var tr = el('div', { class: 'transcricao' });
+      it.perguntas.forEach(function (p, i) {
+        tr.appendChild(el('div', { class: 'p', text: 'Pergunta: ' + p }));
+        if (it.respostas[i] !== undefined) tr.appendChild(root.Markdown.renderizar(it.respostas[i]));
+      });
+      if (it.chamadas && it.chamadas.length) tr.appendChild(el('div', { class: 'pequeno mudo', text: 'Funções usadas: ' + it.chamadas.map(function (c) { return c.nome + ' ' + JSON.stringify(c.input); }).join(' · ') }));
+      lista.appendChild(el('details', { class: 'cen-item', open: !tudoOk }, [resumo, el('div', { class: 'cen-corpo' }, [
+        el('div', { class: 'cen-lados' }, [verif, minha]), el('h4', { text: 'Conversa' }), tr
+      ])]));
+    });
+    limpar(alvo).appendChild(lista);
+  }
+  function kpisExecucao(e, leitura) {
+    var r = e.resumo, comNota = leitura ? e.itens.filter(function (it) { return leitura[it.id]; }).length : 0;
+    G.kpis($('kpis-cenarios'), [
+      { rotulo: 'Cenários aprovados', valor: r.cenariosAprovados + ' de ' + r.cenarios, apoio: 'caminho feliz, exceções, fora do escopo e segurança' },
+      { rotulo: 'Verificações automáticas', valor: r.verificacoesAprovadas + ' de ' + r.verificacoes, apoio: 'com os valores esperados calculados a partir da base' },
+      leitura ? { rotulo: 'Respostas com ressalva', valor: comNota + ' de ' + r.cenarios, apoio: 'o que as verificações não pegam, na minha leitura' } : null,
+      { rotulo: 'Custo da execução', valor: 'US$ ' + F.dec(r.custoEstimadoUsd, 2), apoio: r.uso.requisicoes + ' chamadas à API, em ' + r.segundos + ' s' }
+    ].filter(Boolean));
   }
   function resumoExecucao(e) {
     var r = e.resumo, data = String(e.geradoEm).slice(0, 10).split('-').reverse().join('/');
@@ -550,7 +579,7 @@
       chat.rodarCenarios({
         status: function (t) { prog.textContent = t; },
         inicio: function () { itens = []; fig.hidden = false; parar.hidden = false; baixar.hidden = true; copiar.hidden = true; $('resumo-vivos').textContent = 'Em andamento.'; limpar($('resultados-vivos')); },
-        item: function (it) { itens.push(it); tabelaResultados($('resultados-vivos'), itens); },
+        item: function (it) { itens.push(it); listaResultados($('resultados-vivos'), itens); },
         fim: function (e, cancelado) { parar.hidden = true; baixar.hidden = false; copiar.hidden = false; prog.textContent = cancelado ? 'Interrompido.' : 'Concluído.'; $('resumo-vivos').textContent = resumoExecucao(e); }
       });
     });
@@ -568,11 +597,12 @@
 
     if (root.RESULTADOS && root.RESULTADOS.itens) {
       var leitura = LEITURA_HUMANA[root.RESULTADOS.geradoEm];
-      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma. A coluna "Minha leitura" aponta o que as verificações automáticas não pegam.' : '') +
-        ' As distâncias até a meta usam os valores exatos e podem diferir em 0,1 p.p. da conta feita com os números arredondados.';
-      tabelaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
+      $('resumo-gravados').textContent = resumoExecucao(root.RESULTADOS) + (leitura ? ' Li as respostas uma a uma, e "Minha leitura" aponta o que as verificações automáticas não pegam.' : '') +
+        ' As distâncias até a meta usam os valores exatos e podem diferir em 0,1 p.p. da conta feita com os números arredondados. Clique num cenário para ver a conversa.';
+      kpisExecucao(root.RESULTADOS, leitura);
+      listaResultados($('resultados-gravados'), root.RESULTADOS.itens, leitura);
     }
-    else { $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
+    else { $('kpis-cenarios').hidden = true; $('resumo-gravados').textContent = 'Ainda não há execução registrada nesta versão do artefato. Nenhum resultado foi inventado. Rode os cenários acima para ver as respostas reais.'; }
 
     var passos = temServidor ? [
       ['Você pergunta', 'A página envia só a conversa.'],
