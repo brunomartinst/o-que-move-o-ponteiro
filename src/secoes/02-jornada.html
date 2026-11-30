@@ -13,7 +13,7 @@
         <button type="button" role="tab" data-aba="j-asis">Hoje (AS IS)</button>
         <button type="button" role="tab" data-aba="j-tobe">Proposto (TO BE)</button>
         <button type="button" role="tab" data-aba="j-ganho">Ganho e implantação</button>
-        <button type="button" role="tab" data-aba="j-proximas">Próximas jornadas</button>
+        <button type="button" role="tab" data-aba="j-proximas">Outras frentes</button>
       </div>
 
       <!-- a escolha -->
@@ -32,8 +32,8 @@
             <h3>E as outras linhas do topo</h3>
             <p>Andam ao mesmo tempo, com soluções mais simples. Esta é a que redesenhei por inteiro.</p>
             <ul>
-              <li><b>Solicitação de Empréstimo:</b> a medição é conferida na 1ª semana, antes de qualquer mudança.</li>
-              <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra. Entra antes pelo apoio ao atendente, que não mexe nessas regras.</li>
+              <li><b>Solicitação de Empréstimo:</b> está fora do ranking. A medição é conferida na 1ª semana, antes de qualquer mudança.</li>
+              <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra. Entra até o dia 30 pelo apoio ao atendente, que não mexe nessas regras. O aviso e os documentos pelo app vêm de 31 a 60, com a área de fraude.</li>
               <li><b>Erro App e Pix:</b> na 1ª semana, a IA separa os contatos em submotivos. A ação vem logo depois, até o dia 30.</li>
             </ul>
           </div>
@@ -105,11 +105,11 @@
           <div class="cartao c6">
             <h3>Piloto antes de ampliar</h3>
             <ol>
-              <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
+              <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos), com o piloto no ar até o dia 20.</li>
               <li>Só contratos já digitalizados. O resto vai para o pedido automático.</li>
               <li>Clientes sorteados: metade no fluxo novo, metade no atual. Durante o piloto, só correções de defeito, para não mudar o que está sendo medido.</li>
               <li>A mesma medida nos dois grupos, toda semana: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Também conto quantos resolvem sem atendente.</li>
-              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Se 3 semanas não bastarem, o piloto continua até juntar esse número.</li>
+              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Com 3 semanas de piloto e a janela de 7 dias, a decisão sai por volta do dia 50. Se 3 semanas não bastarem, o piloto continua até juntar esse número, e a ampliação passa para os dias 61 a 90.</li>
             </ol>
           </div>
           <div class="cartao c6">
@@ -123,7 +123,7 @@
       <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">As outras frentes do plano</div>
-          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. Todas entram no plano de 90 dias, que está na <a href="#etapa-5">etapa 5</a>.</div>
+          <div class="viz-sub">A mesma lógica aplicada às outras 9 linhas do top 10, mais a conferência de "Solicitação de Empréstimo". Todas entram no plano de 90 dias, que está na <a href="#etapa-5">etapa 5</a>.</div>
           <div class="rolagem"><div id="tabela-proximas"></div></div>
         </figure>
       </div>

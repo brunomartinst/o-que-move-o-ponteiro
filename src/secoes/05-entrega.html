@@ -36,16 +36,16 @@
     <p class="nota">A página é HTML, CSS e JavaScript padrão. Roda em qualquer servidor estático (GitHub Pages, Codeberg Pages, nginx, Caddy) e até direto do computador. Só o servidor da chave fica no Cloudflare Workers, cujo motor de execução (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
-    <p class="intro">Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas, a revisão começa no 1º dia e cada solução entra no ar assim que fica pronta, com medição desde o primeiro dia.</p>
+    <p class="intro">Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas e a revisão começa no 1º dia. Cada solução entra no ar assim que fica pronta e é medida desde a estreia. O plano supõe acesso de leitura ao histórico de contatos, às gravações e à pesquisa de satisfação, pedido antes do dia 1.</p>
     <div class="grade esticar">
       <div class="cartao fase c3">
         <div class="dias">Semana 1</div>
         <h3>Conferir e medir</h3>
         <ul>
-          <li>Conferir a medição de "Solicitação de Empréstimo".</li>
-          <li>Medir, pelo histórico, quantos voltam a ligar em 7 dias nas 10 primeiras linhas.</li>
-          <li>Ouvir contatos. A IA separa Erro App e Pix em submotivos, com conferência de uma pessoa.</li>
-          <li>Pedir acesso aos sistemas e abrir a revisão de segurança e LGPD.</li>
+          <li>Conferir a medição de "Solicitação de Empréstimo" e decidir o próximo passo.</li>
+          <li>Medir, pelo histórico, quantos voltam a ligar pelo mesmo motivo em 7 dias nas 10 primeiras linhas.</li>
+          <li>Ouvir 50 contatos de Cópia de Contrato para confirmar o AS IS. A IA separa Conta Bloqueada, Erro App e Pix em submotivos, com conferência de uma pessoa.</li>
+          <li>Abrir a revisão de segurança e LGPD e pedir os acessos de integração.</li>
         </ul>
         <div class="marco">Marco: medição conferida e ponto de partida de cada frente.</div>
       </div>
@@ -53,7 +53,7 @@
         <div class="dias">Dias 8 a 30</div>
         <h3>Pôr no ar as 4 primeiras</h3>
         <ul>
-          <li>Cópia de Contrato: construir e começar o piloto com grupo de controle em Crédito Pessoal.</li>
+          <li>Cópia de Contrato: construir e pôr o piloto no ar até o dia 20, em Crédito Pessoal, com grupo de controle.</li>
           <li>Conta Bloqueada: apoio ao atendente, sem mexer nas regras antifraude.</li>
           <li>Erro App: relatos agrupados por erro e aviso ao cliente durante a queda.</li>
           <li>Pix: resposta pronta para as dúvidas e encaminhamento dos problemas.</li>
@@ -62,24 +62,24 @@
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 31 a 60</div>
-        <h3>Ampliar o que funcionou</h3>
+        <h3>Decidir o piloto e pôr mais 3 no ar</h3>
         <ul>
-          <li>Decidir o piloto e levar Cópia de Contrato às outras <span data-v="copia.outrasAbas"></span> abas.</li>
-          <li>O mesmo assistente para Extrato e Valores debitados.</li>
-          <li>Conta Bloqueada: aviso na hora do bloqueio e documentos pelo app, com a área de fraude.</li>
+          <li>Decidir o piloto por volta do dia 50. Se ele passar no critério, levar Cópia de Contrato às outras <span data-v="copia.outrasAbas"></span> abas.</li>
+          <li>Extrato e Valores debitados com o mesmo assistente, num fluxo separado do piloto.</li>
+          <li>Conta Bloqueada: aviso na hora do bloqueio e documentos pelo app, aprovados pela área de fraude e testados com grupo de controle.</li>
           <li>Contestação de Compras: triagem com IA e coleta guiada.</li>
         </ul>
-        <div class="marco">Marco: 7 das 10 primeiras linhas com solução no ar.</div>
+        <div class="marco">Marco: piloto decidido e 7 das 10 primeiras linhas com solução no ar.</div>
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 61 a 90</div>
         <h3>Completar e medir</h3>
         <ul>
           <li>Encerramento de Conta, Como solicitar um cartão e Acordo.</li>
-          <li>Ganho de cada frente em contatos resolvidos e satisfeitos a mais, comparado com o ponto de partida ou com o grupo de controle.</li>
+          <li>Medir as frentes que entraram até o dia 60 pelo recontato em 7 dias e pelo CSAT, com grupo de controle onde houver e comparando com o ponto de partida nas outras. Das três últimas, sai a primeira leitura.</li>
           <li>Relatório à diretoria e backlog das 20 linhas seguintes.</li>
         </ul>
-        <div class="marco">Marco: as 10 primeiras linhas atacadas, com <span data-v="top10.pct"></span> da oportunidade, e o ganho medido.</div>
+        <div class="marco">Marco: as 10 primeiras linhas, com <span data-v="top10.pct"></span> da oportunidade, com solução no ar.</div>
       </div>
     </div>
 
@@ -94,13 +94,13 @@
       <div class="viz-sub" id="texto-kanban"></div>
       <div class="rolagem">
         <table class="dados texto">
-          <thead><tr><th>Frente</th><th>Cartões</th><th>Critério de pronto</th></tr></thead>
+          <thead><tr><th>Fase</th><th>Cartões</th><th>Critério de pronto</th></tr></thead>
           <tbody>
             <tr><td class="forte">Case</td><td>Tratar a base · Definir o critério · Testar o ranking · Desenhar AS IS e TO BE · Desenhar o assistente · Integrar a API · Publicar a página · Publicar o servidor · Rodar os cenários · Revisão final · Enviar a entrega</td><td>Etapa visível no artefato, com teste automatizado quando há cálculo.</td></tr>
             <tr><td class="forte">Semana 1</td><td>Conferir a medição · Medir o ponto de partida · Ouvir contatos e separar submotivos · Acessos e revisão de segurança</td><td>Hipótese confirmada ou descartada e ponto de partida medido, por escrito.</td></tr>
-            <tr><td class="forte">Dias 8 a 30</td><td>Cópia de Contrato: construir e pilotar · Conta Bloqueada: apoio ao atendente · Erro App: relatos por erro e aviso · Pix: respostas e encaminhamento</td><td>Solução no ar e medida desde o primeiro dia.</td></tr>
-            <tr><td class="forte">Dias 31 a 60</td><td>Cópia de Contrato nas 5 abas · Extrato e Valores debitados · Conta Bloqueada: aviso e documentos pelo app · Contestação de Compras</td><td>Indicador comparado com o ponto de partida ou com o grupo de controle.</td></tr>
-            <tr><td class="forte">Dias 61 a 90</td><td>Encerramento de Conta, cartão e Acordo · Ganho medido e relatório à diretoria</td><td>Decisão registrada.</td></tr>
+            <tr><td class="forte">Dias 8 a 30</td><td>Cópia de Contrato: construir e pilotar · Conta Bloqueada: apoio ao atendente · Erro App: relatos por erro e aviso · Pix: respostas e encaminhamento</td><td>Solução no ar e medida desde a estreia.</td></tr>
+            <tr><td class="forte">Dias 31 a 60</td><td>Decidir o piloto e, se passar, ampliar às 5 abas · Extrato e Valores debitados · Conta Bloqueada: aviso e documentos pelo app · Contestação de Compras</td><td>Indicador comparado com o ponto de partida ou com o grupo de controle.</td></tr>
+            <tr><td class="forte">Dias 61 a 90</td><td>Encerramento de Conta, cartão e Acordo · Ganho medido e relatório à diretoria</td><td>Solução no ar e comparada com o ponto de partida. Relatório entregue e próxima rodada decidida.</td></tr>
           </tbody>
         </table>
       </div>

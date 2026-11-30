@@ -433,11 +433,11 @@
 
     // as outras 9 das 10 primeiras linhas do ranking, na ordem do plano de 90 dias (etapa 5)
     var prox = [
-      [bloq, 'Até o dia 30', 'A IA explica ao atendente o tipo de bloqueio e o próximo passo. Depois, com a área de fraude, aviso ao cliente na hora do bloqueio e envio dos documentos pelo app.'],
+      [bloq, 'Até o dia 30 e de 31 a 60', 'Até o dia 30, a IA explica ao atendente o tipo de bloqueio e o próximo passo. De 31 a 60, com a área de fraude, aviso ao cliente na hora do bloqueio e envio dos documentos pelo app, testados com grupo de controle.'],
       [erroApp, 'Até o dia 30', 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
       [pix, 'Até o dia 30', 'Na 1ª semana, a IA classifica as conversas em submotivos, com conferência de uma pessoa. Em seguida, resposta pronta para as dúvidas e encaminhamento dos problemas.'],
       [achar('BU Conta Digital', 'Extrato'), 'Dias 31 a 60', 'O mesmo assistente de Cópia de Contrato entrega o extrato na conversa.'],
-      [vd, 'Dias 31 a 60', 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
+      [achar('BU Crédito Pessoal', 'Valores debitados'), 'Dias 31 a 60', 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação, num fluxo separado do piloto. A mesma solução serve às outras ' + (vd.abas - 1) + ' abas com o motivo.'],
       [achar('APP Cartões', 'Contestação de Compras'), 'Dias 31 a 60', 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.'],
       [achar('BU Conta Digital', 'Encerramento de Conta'), 'Dias 61 a 90', 'A IA pergunta o motivo e, quando há solução, oferece antes de encerrar. Quem quer sair encerra sem atrito.'],
       [achar('APP Cartões', 'Como solicitar um cartão'), 'Dias 61 a 90', 'O assistente explica as condições e já abre o pedido na conversa.'],
@@ -457,7 +457,7 @@
       { titulo: 'Resolvidos a mais', dir: true, celula: function (d) { return d.gf === null ? 'a medir' : F.int(d.gf); } },
       { titulo: 'Satisfeitos a mais', dir: true, celula: function (d) { return d.gs === null ? 'a medir' : F.int(d.gs); } },
       { titulo: 'O que fazer e onde a IA entra (hipótese)', celula: function (d) { return d.ia; }, classe: 'largo' }
-    ], dados, { classe: 'texto', legenda: 'Próximas jornadas' }));
+    ], dados, { classe: 'texto', legenda: 'Outras frentes do plano' }));
 
     var captura = $('ctl-captura'), adocao = $('ctl-adocao'), custo = $('ctl-custo');
     var copiaGF = A.arredondar(copia.ganhoFcr, 0), copiaGS = A.arredondar(copia.ganhoCsat, 0);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oQdciBHmM5TJHGxNkirK6B3xtBi0SXJAwzf7p1NYEzI='; style-src 'sha256-z9WYs9deJbdaChogvW2raD4I9ppbZFmYuMNKtU+DpmY='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yo3tbmJ75B4yTrafO2DiEcQFhNFFtg8sRw+RK3RuTHM='; style-src 'sha256-z9WYs9deJbdaChogvW2raD4I9ppbZFmYuMNKtU+DpmY='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -495,7 +495,7 @@ ul.verif li { margin: 5px 0; }
     <div class="grade esticar">
       <div class="cartao passo-plano c3">
         <div class="quando">Em 1 semana</div>
-        <p>Conferir como "Solicitação de Empréstimo" é registrada, porque isso pode mudar os números das 3 BUs (unidades de negócio) de crédito. Na mesma semana, medir quantos clientes voltam a ligar em cada frente, para ter o ponto de partida.</p>
+        <p>Conferir como "Solicitação de Empréstimo" é registrada, porque isso pode mudar os números das 3 BUs (unidades de negócio) de crédito. Na mesma semana, medir pelo histórico quantos clientes voltam a ligar em 7 dias nas 10 primeiras linhas, para ter o ponto de partida.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em 30 dias</div>
@@ -503,7 +503,7 @@ ul.verif li { margin: 5px 0; }
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em 90 dias</div>
-        <p>As 10 primeiras linhas atacadas, com <span data-v="top10.pct"></span> da oportunidade. Cópia de Contrato nas <span data-v="copia.abas"></span> abas e o ganho de cada frente medido em contatos resolvidos a mais.</p>
+        <p>As 10 primeiras linhas, com <span data-v="top10.pct"></span> da oportunidade, com solução no ar. Cópia de Contrato nas <span data-v="copia.abas"></span> abas, se o piloto passar no critério, e o ganho medido em contatos resolvidos e satisfeitos a mais.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">No dia a dia</div>
@@ -615,7 +615,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>As escolhas por trás do índice</h3>
             <ul>
-              <li><b>Meta:</b> a planilha não traz meta, então defini uma. É o nível que um em cada quatro motivos da mesma aba já atinge (percentil 75, ou P75), ou seja, algo que a operação já entrega.</li>
+              <li><b>Meta:</b> a planilha não traz meta, então defini uma. Para resolução e para CSAT, é o nível que um em cada quatro motivos da mesma aba já atinge (percentil 75, ou P75).</li>
               <li><b>Volume mínimo:</b> só motivos com 100 contatos ou mais definem a meta. Investimentos não tem nenhum e usa a meta da base inteira.</li>
               <li><b>Pesos:</b> resolução e satisfação valem o mesmo. Dá para mudar abaixo.</li>
               <li><b>Fora do índice:</b> a dificuldade de implantar, que entra na escolha da jornada (etapa 2). Custo a base não traz.</li>
@@ -788,7 +788,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
         <button type="button" role="tab" data-aba="j-asis">Hoje (AS IS)</button>
         <button type="button" role="tab" data-aba="j-tobe">Proposto (TO BE)</button>
         <button type="button" role="tab" data-aba="j-ganho">Ganho e implantação</button>
-        <button type="button" role="tab" data-aba="j-proximas">Próximas jornadas</button>
+        <button type="button" role="tab" data-aba="j-proximas">Outras frentes</button>
       </div>
 
       <!-- a escolha -->
@@ -807,8 +807,8 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
             <h3>E as outras linhas do topo</h3>
             <p>Andam ao mesmo tempo, com soluções mais simples. Esta é a que redesenhei por inteiro.</p>
             <ul>
-              <li><b>Solicitação de Empréstimo:</b> a medição é conferida na 1ª semana, antes de qualquer mudança.</li>
-              <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra. Entra antes pelo apoio ao atendente, que não mexe nessas regras.</li>
+              <li><b>Solicitação de Empréstimo:</b> está fora do ranking. A medição é conferida na 1ª semana, antes de qualquer mudança.</li>
+              <li><b>Conta Bloqueada:</b> é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra. Entra até o dia 30 pelo apoio ao atendente, que não mexe nessas regras. O aviso e os documentos pelo app vêm de 31 a 60, com a área de fraude.</li>
               <li><b>Erro App e Pix:</b> na 1ª semana, a IA separa os contatos em submotivos. A ação vem logo depois, até o dia 30.</li>
             </ul>
           </div>
@@ -880,11 +880,11 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>Piloto antes de ampliar</h3>
             <ol>
-              <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos).</li>
+              <li>Começar por Crédito Pessoal, o maior volume do motivo (<span data-v="ex.v"></span> contatos), com o piloto no ar até o dia 20.</li>
               <li>Só contratos já digitalizados. O resto vai para o pedido automático.</li>
               <li>Clientes sorteados: metade no fluxo novo, metade no atual. Durante o piloto, só correções de defeito, para não mudar o que está sendo medido.</li>
               <li>A mesma medida nos dois grupos, toda semana: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Também conto quantos resolvem sem atendente.</li>
-              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Se 3 semanas não bastarem, o piloto continua até juntar esse número.</li>
+              <li>Critério para ampliar, combinado antes: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de <span data-v="piloto.pp"></span> p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos <span data-v="ex.fcr"></span> de hoje. Com 3 semanas de piloto e a janela de 7 dias, a decisão sai por volta do dia 50. Se 3 semanas não bastarem, o piloto continua até juntar esse número, e a ampliação passa para os dias 61 a 90.</li>
             </ol>
           </div>
           <div class="cartao c6">
@@ -898,7 +898,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="j-proximas" role="tabpanel" hidden>
         <figure class="viz">
           <div class="viz-titulo">As outras frentes do plano</div>
-          <div class="viz-sub">A mesma lógica aplicada às linhas seguintes do ranking. Todas entram no plano de 90 dias, que está na <a href="#etapa-5">etapa 5</a>.</div>
+          <div class="viz-sub">A mesma lógica aplicada às outras 9 linhas do top 10, mais a conferência de "Solicitação de Empréstimo". Todas entram no plano de 90 dias, que está na <a href="#etapa-5">etapa 5</a>.</div>
           <div class="rolagem"><div id="tabela-proximas"></div></div>
         </figure>
       </div>
@@ -968,7 +968,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <div class="cartao c6">
             <h3>Por que a base inteira vai no prompt</h3>
             <p>A base tratada cabe inteira no prompt. Com as regras, o método, o resumo e as decisões do case, são <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções somou <b data-v="k.tokensReais"></b>, a unidade que a API cobra. Como esse bloco se repete igual em toda chamada, a API guarda uma cópia (cache) e cobra menos por ele.</p>
-            <p>O case pede "RAG simples ou equivalente". RAG é buscar a parte certa da base e entregar ao modelo junto com a pergunta. Aqui a base inteira já vai no contexto, e a busca fica com as funções, que trazem as linhas exatas. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador.</p>
+            <p>O case pede "RAG simples ou equivalente". RAG é buscar a parte certa da base e entregar ao modelo junto com a pergunta. Aqui a base inteira já vai no contexto, e esse é o equivalente. Para ler um valor, o modelo olha a tabela. Para filtrar, somar, ordenar ou simular, chama uma função que roda no navegador e devolve as linhas exatas.</p>
             <p>Não usei busca por similaridade (embeddings). Numa pergunta de número, ela pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.</p>
           </div>
           <figure class="viz c6">
@@ -1097,7 +1097,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <div class="aba-painel" id="i-cenarios" role="tabpanel">
         <div class="kpis" id="kpis-cenarios"></div>
         <div class="cartao barra-cenarios sem-impressao">
-          <p>Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API, com custo perto de US$&nbsp;0,70.</p>
+          <p>Os <span data-v="cen.n"></span> cenários da etapa 3 rodam um por vez, e cada resposta passa pelas verificações. São de 20 a 30 chamadas à API, com custo perto de US$&nbsp;0,75.</p>
           <div class="testes-barra">
             <button class="botao" type="button" id="btn-rodar" data-rodar-cenarios>Rodar os cenários agora</button>
             <button class="botao sec" type="button" id="btn-parar-testes" hidden>Parar</button>
@@ -1200,16 +1200,16 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     <p class="nota">A página é HTML, CSS e JavaScript padrão. Roda em qualquer servidor estático (GitHub Pages, Codeberg Pages, nginx, Caddy) e até direto do computador. Só o servidor da chave fica no Cloudflare Workers, cujo motor de execução (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
-    <p class="intro">Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas, a revisão começa no 1º dia e cada solução entra no ar assim que fica pronta, com medição desde o primeiro dia.</p>
+    <p class="intro">Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas e a revisão começa no 1º dia. Cada solução entra no ar assim que fica pronta e é medida desde a estreia. O plano supõe acesso de leitura ao histórico de contatos, às gravações e à pesquisa de satisfação, pedido antes do dia 1.</p>
     <div class="grade esticar">
       <div class="cartao fase c3">
         <div class="dias">Semana 1</div>
         <h3>Conferir e medir</h3>
         <ul>
-          <li>Conferir a medição de "Solicitação de Empréstimo".</li>
-          <li>Medir, pelo histórico, quantos voltam a ligar em 7 dias nas 10 primeiras linhas.</li>
-          <li>Ouvir contatos. A IA separa Erro App e Pix em submotivos, com conferência de uma pessoa.</li>
-          <li>Pedir acesso aos sistemas e abrir a revisão de segurança e LGPD.</li>
+          <li>Conferir a medição de "Solicitação de Empréstimo" e decidir o próximo passo.</li>
+          <li>Medir, pelo histórico, quantos voltam a ligar pelo mesmo motivo em 7 dias nas 10 primeiras linhas.</li>
+          <li>Ouvir 50 contatos de Cópia de Contrato para confirmar o AS IS. A IA separa Conta Bloqueada, Erro App e Pix em submotivos, com conferência de uma pessoa.</li>
+          <li>Abrir a revisão de segurança e LGPD e pedir os acessos de integração.</li>
         </ul>
         <div class="marco">Marco: medição conferida e ponto de partida de cada frente.</div>
       </div>
@@ -1217,7 +1217,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
         <div class="dias">Dias 8 a 30</div>
         <h3>Pôr no ar as 4 primeiras</h3>
         <ul>
-          <li>Cópia de Contrato: construir e começar o piloto com grupo de controle em Crédito Pessoal.</li>
+          <li>Cópia de Contrato: construir e pôr o piloto no ar até o dia 20, em Crédito Pessoal, com grupo de controle.</li>
           <li>Conta Bloqueada: apoio ao atendente, sem mexer nas regras antifraude.</li>
           <li>Erro App: relatos agrupados por erro e aviso ao cliente durante a queda.</li>
           <li>Pix: resposta pronta para as dúvidas e encaminhamento dos problemas.</li>
@@ -1226,24 +1226,24 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 31 a 60</div>
-        <h3>Ampliar o que funcionou</h3>
+        <h3>Decidir o piloto e pôr mais 3 no ar</h3>
         <ul>
-          <li>Decidir o piloto e levar Cópia de Contrato às outras <span data-v="copia.outrasAbas"></span> abas.</li>
-          <li>O mesmo assistente para Extrato e Valores debitados.</li>
-          <li>Conta Bloqueada: aviso na hora do bloqueio e documentos pelo app, com a área de fraude.</li>
+          <li>Decidir o piloto por volta do dia 50. Se ele passar no critério, levar Cópia de Contrato às outras <span data-v="copia.outrasAbas"></span> abas.</li>
+          <li>Extrato e Valores debitados com o mesmo assistente, num fluxo separado do piloto.</li>
+          <li>Conta Bloqueada: aviso na hora do bloqueio e documentos pelo app, aprovados pela área de fraude e testados com grupo de controle.</li>
           <li>Contestação de Compras: triagem com IA e coleta guiada.</li>
         </ul>
-        <div class="marco">Marco: 7 das 10 primeiras linhas com solução no ar.</div>
+        <div class="marco">Marco: piloto decidido e 7 das 10 primeiras linhas com solução no ar.</div>
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 61 a 90</div>
         <h3>Completar e medir</h3>
         <ul>
           <li>Encerramento de Conta, Como solicitar um cartão e Acordo.</li>
-          <li>Ganho de cada frente em contatos resolvidos e satisfeitos a mais, comparado com o ponto de partida ou com o grupo de controle.</li>
+          <li>Medir as frentes que entraram até o dia 60 pelo recontato em 7 dias e pelo CSAT, com grupo de controle onde houver e comparando com o ponto de partida nas outras. Das três últimas, sai a primeira leitura.</li>
           <li>Relatório à diretoria e backlog das 20 linhas seguintes.</li>
         </ul>
-        <div class="marco">Marco: as 10 primeiras linhas atacadas, com <span data-v="top10.pct"></span> da oportunidade, e o ganho medido.</div>
+        <div class="marco">Marco: as 10 primeiras linhas, com <span data-v="top10.pct"></span> da oportunidade, com solução no ar.</div>
       </div>
     </div>
 
@@ -1258,13 +1258,13 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       <div class="viz-sub" id="texto-kanban"></div>
       <div class="rolagem">
         <table class="dados texto">
-          <thead><tr><th>Frente</th><th>Cartões</th><th>Critério de pronto</th></tr></thead>
+          <thead><tr><th>Fase</th><th>Cartões</th><th>Critério de pronto</th></tr></thead>
           <tbody>
             <tr><td class="forte">Case</td><td>Tratar a base · Definir o critério · Testar o ranking · Desenhar AS IS e TO BE · Desenhar o assistente · Integrar a API · Publicar a página · Publicar o servidor · Rodar os cenários · Revisão final · Enviar a entrega</td><td>Etapa visível no artefato, com teste automatizado quando há cálculo.</td></tr>
             <tr><td class="forte">Semana 1</td><td>Conferir a medição · Medir o ponto de partida · Ouvir contatos e separar submotivos · Acessos e revisão de segurança</td><td>Hipótese confirmada ou descartada e ponto de partida medido, por escrito.</td></tr>
-            <tr><td class="forte">Dias 8 a 30</td><td>Cópia de Contrato: construir e pilotar · Conta Bloqueada: apoio ao atendente · Erro App: relatos por erro e aviso · Pix: respostas e encaminhamento</td><td>Solução no ar e medida desde o primeiro dia.</td></tr>
-            <tr><td class="forte">Dias 31 a 60</td><td>Cópia de Contrato nas 5 abas · Extrato e Valores debitados · Conta Bloqueada: aviso e documentos pelo app · Contestação de Compras</td><td>Indicador comparado com o ponto de partida ou com o grupo de controle.</td></tr>
-            <tr><td class="forte">Dias 61 a 90</td><td>Encerramento de Conta, cartão e Acordo · Ganho medido e relatório à diretoria</td><td>Decisão registrada.</td></tr>
+            <tr><td class="forte">Dias 8 a 30</td><td>Cópia de Contrato: construir e pilotar · Conta Bloqueada: apoio ao atendente · Erro App: relatos por erro e aviso · Pix: respostas e encaminhamento</td><td>Solução no ar e medida desde a estreia.</td></tr>
+            <tr><td class="forte">Dias 31 a 60</td><td>Decidir o piloto e, se passar, ampliar às 5 abas · Extrato e Valores debitados · Conta Bloqueada: aviso e documentos pelo app · Contestação de Compras</td><td>Indicador comparado com o ponto de partida ou com o grupo de controle.</td></tr>
+            <tr><td class="forte">Dias 61 a 90</td><td>Encerramento de Conta, cartão e Acordo · Ganho medido e relatório à diretoria</td><td>Solução no ar e comparada com o ponto de partida. Relatório entregue e próxima rodada decidida.</td></tr>
           </tbody>
         </table>
       </div>
@@ -3124,12 +3124,12 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       '',
       '- Primeira ação, em 1 semana: conferir como "Solicitação de Empréstimo" é registrada. A checagem é barata e pode mudar os números das 3 BUs de crédito. Depois dela: se a demanda se confirmar, vira uma jornada de venda, medida por conversão; se o CSAT perto de zero for real, vira a maior prioridade de satisfação da base.',
       '- Jornada escolhida para redesenho e piloto: ' + ex.motivo + '. É a 1ª linha do ranking na meta padrão (' + ex.aba + ', índice ' + d2(ex.indice) + '; entre as 3 primeiras em ' + (ctx.est3.frequencia[ex.id] || 0) + ' e entre as 10 primeiras em ' + (ctx.estabilidade.frequencia[ex.id] || 0) + ' das ' + ctx.estabilidade.cenarios + ' combinações). Aparece em ' + copia.abas + ' abas, com ' + int(copia.v) + ' contatos, e a mesma solução serve para todas. É pedido de documento, que não depende de política nem de regra de crédito. Pode servir de base para os outros pedidos de informação e documento (' + int(inf.v - copia.v) + ' contatos).',
-      '- As outras linhas do topo andam ao mesmo tempo, com soluções mais simples; só ' + ex.motivo + ' foi redesenhada por inteiro (AS IS e TO BE). Conta Bloqueada é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra: entra até o dia 30 pelo apoio ao atendente, que não mexe nessas regras, e de 31 a 60 com aviso na hora do bloqueio e envio de documentos pelo app, junto com a área de fraude. Erro App e Pix: na 1ª semana a IA separa os contatos em submotivos (qual erro aparece no app, o que está por trás dos contatos de Pix), e a ação entra até o dia 30.',
+      '- As outras linhas do topo andam ao mesmo tempo, com soluções mais simples; só ' + ex.motivo + ' foi redesenhada por inteiro (AS IS e TO BE). Conta Bloqueada é ainda mais estável no ranking, mas o fluxo do cliente depende de regras antifraude que a base não mostra: entra até o dia 30 pelo apoio ao atendente, que não mexe nessas regras, e de 31 a 60 com aviso na hora do bloqueio e envio de documentos pelo app, aprovados pela área de fraude e testados com grupo de controle. Na 1ª semana, a IA separa em submotivos os contatos de Conta Bloqueada (tipo de bloqueio), Erro App (qual erro aparece no app) e Pix (o que está por trás dos contatos), e a ação de Erro App e Pix entra até o dia 30.',
       '- Estimativa de ganho de ' + ex.motivo + ' nas ' + copia.abas + ' abas, no período da base, com duas premissas do autor: a parte da distância até a meta que o projeto fecha e a parte dos pedidos resolvidos sem atendente. ' +
         cen('Conservador', 0.3, 0.2, gfC, gsC, copia.v) + '. ' + cen('Base', 0.5, 0.4, gfC, gsC, copia.v) + '. ' + cen('Otimista', 1, 0.6, gfC, gsC, copia.v) + '. ' +
         cen('Só ' + ex.aba + ', cenário base', 0.5, 0.4, gfE, gsE, ex.v) + '. Recontatos evitados supõem um recontato para cada contato não resolvido. A base não traz custo; a etapa 2 da página tem um campo para informar o custo por contato.',
-      '- Piloto: ' + ex.aba + ', só contratos já digitalizados, clientes sorteados (metade no fluxo novo, metade no atual). Medida principal, igual nos dois grupos: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Para ampliar: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de ' + int(100 * (ex.metaFcr - ex.fcr) / 2) + ' p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos ' + pct(ex.fcr) + ' de hoje; se 3 semanas não bastarem, o piloto continua até juntar esse número.',
-      '- Plano de 90 dias, com as frentes em paralelo (construir com IA é rápido; o que segura o ritmo é acesso aos sistemas, revisão de segurança e o tempo de medir). Semana 1: conferir a medição de "Solicitação de Empréstimo", medir pelo histórico quantos voltam a ligar em 7 dias nas 10 primeiras linhas, separar Erro App e Pix em submotivos e abrir a revisão de segurança e LGPD. Dias 8 a 30: as 4 primeiras linhas do ranking com solução no ar (piloto de ' + ex.motivo + ' em ' + ex.aba + ', apoio ao atendente em Conta Bloqueada, relatos de Erro App agrupados por erro com aviso durante a queda, respostas e encaminhamento em Pix). Dias 31 a 60: decidir o piloto e levar ' + ex.motivo + ' às ' + copia.abas + ' abas; o mesmo assistente para Extrato e Valores debitados; Conta Bloqueada com aviso e documentos pelo app; triagem de Contestação de Compras (7 das 10 primeiras linhas no ar). Dias 61 a 90: Encerramento de Conta, Como solicitar um cartão e Acordo, ganho de cada frente comparado com o ponto de partida ou com o grupo de controle, e relatório à diretoria (as 10 primeiras linhas atacadas).'
+      '- Piloto: ' + ex.aba + ', no ar até o dia 20, só contratos já digitalizados, clientes sorteados (metade no fluxo novo, metade no atual). Durante o piloto, só correções de defeito. Medida principal, igual nos dois grupos: a parte dos pedidos que não volta a ligar pelo mesmo motivo em 7 dias. Para ampliar: essa parte pelo menos 3 p.p. maior que no grupo de controle, com intervalo de confiança de 95% acima de zero, e CSAT sem queda maior que 2 p.p. Para ver um ganho de ' + int(100 * (ex.metaFcr - ex.fcr) / 2) + ' p.p., como no cenário base, são cerca de 1.200 pedidos por grupo, supondo um ponto de partida perto dos ' + pct(ex.fcr) + ' de hoje. Com 3 semanas de piloto e a janela de 7 dias, a decisão sai por volta do dia 50; se 3 semanas não bastarem, o piloto continua até juntar esse número, e a ampliação passa para os dias 61 a 90.',
+      '- Plano de 90 dias, com as frentes em paralelo (construir com IA é rápido; o que segura o ritmo é acesso aos sistemas, revisão de segurança e o tempo de medir). Supõe acesso de leitura ao histórico de contatos, às gravações e à pesquisa, pedido antes do dia 1. Semana 1: conferir a medição de "Solicitação de Empréstimo" e decidir o próximo passo, medir pelo histórico quantos voltam a ligar pelo mesmo motivo em 7 dias nas 10 primeiras linhas, ouvir 50 contatos de ' + ex.motivo + ' para confirmar o AS IS, separar Conta Bloqueada, Erro App e Pix em submotivos, abrir a revisão de segurança e LGPD e pedir os acessos de integração. Dias 8 a 30: as 4 primeiras linhas do ranking com solução no ar (piloto de ' + ex.motivo + ' em ' + ex.aba + ' no ar até o dia 20, apoio ao atendente em Conta Bloqueada, relatos de Erro App agrupados por erro com aviso durante a queda, respostas e encaminhamento em Pix). Dias 31 a 60: decidir o piloto por volta do dia 50 e, se ele passar no critério, levar ' + ex.motivo + ' às outras ' + (copia.abas - 1) + ' abas; Extrato e Valores debitados com o mesmo assistente, num fluxo separado do piloto; Conta Bloqueada com aviso e documentos pelo app; triagem de Contestação de Compras (7 das 10 primeiras linhas com solução no ar). Dias 61 a 90: Encerramento de Conta, Como solicitar um cartão e Acordo; medir as frentes que entraram até o dia 60 pelo recontato em 7 dias e pelo CSAT, com grupo de controle onde houver e comparando com o ponto de partida nas outras (das três últimas, só a primeira leitura); relatório à diretoria. No dia 90, as 10 primeiras linhas, com ' + d1(A.soma(c.linhas.slice(0, 10), function (x) { return x.indice; })) + '% da oportunidade, têm solução no ar.'
     ].join('\n');
   }
 
@@ -5527,11 +5527,11 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
 
     // as outras 9 das 10 primeiras linhas do ranking, na ordem do plano de 90 dias (etapa 5)
     var prox = [
-      [bloq, 'Até o dia 30', 'A IA explica ao atendente o tipo de bloqueio e o próximo passo. Depois, com a área de fraude, aviso ao cliente na hora do bloqueio e envio dos documentos pelo app.'],
+      [bloq, 'Até o dia 30 e de 31 a 60', 'Até o dia 30, a IA explica ao atendente o tipo de bloqueio e o próximo passo. De 31 a 60, com a área de fraude, aviso ao cliente na hora do bloqueio e envio dos documentos pelo app, testados com grupo de controle.'],
       [erroApp, 'Até o dia 30', 'A IA agrupa os relatos pela mensagem de erro e associa cada um ao incidente em andamento. Aviso aos clientes durante a queda.'],
       [pix, 'Até o dia 30', 'Na 1ª semana, a IA classifica as conversas em submotivos, com conferência de uma pessoa. Em seguida, resposta pronta para as dúvidas e encaminhamento dos problemas.'],
       [achar('BU Conta Digital', 'Extrato'), 'Dias 31 a 60', 'O mesmo assistente de Cópia de Contrato entrega o extrato na conversa.'],
-      [vd, 'Dias 31 a 60', 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação.'],
+      [achar('BU Crédito Pessoal', 'Valores debitados'), 'Dias 31 a 60', 'A IA explica o lançamento com os dados do contrato e separa dúvida de contestação, num fluxo separado do piloto. A mesma solução serve às outras ' + (vd.abas - 1) + ' abas com o motivo.'],
       [achar('APP Cartões', 'Contestação de Compras'), 'Dias 31 a 60', 'Triagem com IA e coleta guiada das evidências. Prazo visível para o cliente.'],
       [achar('BU Conta Digital', 'Encerramento de Conta'), 'Dias 61 a 90', 'A IA pergunta o motivo e, quando há solução, oferece antes de encerrar. Quem quer sair encerra sem atrito.'],
       [achar('APP Cartões', 'Como solicitar um cartão'), 'Dias 61 a 90', 'O assistente explica as condições e já abre o pedido na conversa.'],
@@ -5551,7 +5551,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
       { titulo: 'Resolvidos a mais', dir: true, celula: function (d) { return d.gf === null ? 'a medir' : F.int(d.gf); } },
       { titulo: 'Satisfeitos a mais', dir: true, celula: function (d) { return d.gs === null ? 'a medir' : F.int(d.gs); } },
       { titulo: 'O que fazer e onde a IA entra (hipótese)', celula: function (d) { return d.ia; }, classe: 'largo' }
-    ], dados, { classe: 'texto', legenda: 'Próximas jornadas' }));
+    ], dados, { classe: 'texto', legenda: 'Outras frentes do plano' }));
 
     var captura = $('ctl-captura'), adocao = $('ctl-adocao'), custo = $('ctl-custo');
     var copiaGF = A.arredondar(copia.ganhoFcr, 0), copiaGS = A.arredondar(copia.ganhoCsat, 0);

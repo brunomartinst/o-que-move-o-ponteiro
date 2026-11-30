@@ -16,7 +16,7 @@ A planilha tem 818.430 contatos. São 549 linhas, que viram 546 depois de juntar
 2. Volume não basta para priorizar. Para cada linha, calculei o ganho até a meta: o volume vezes a distância até ela, em resolução e em satisfação. O índice é a parte de cada linha nesse ganho total, com peso igual para os dois. A meta é o nível que um em cada quatro motivos da própria aba já atinge (percentil 75). As 10 primeiras linhas concentram 34,5% da oportunidade. A primeira é Cópia de Contrato em Crédito Pessoal. A Conta Digital tem 22% do volume de serviço e 28% da oportunidade.
 3. O tipo de demanda indica o que fazer. Metade dos contatos de serviço é pedido de informação, de documento ou transação simples, casos em que o autoatendimento com IA pode entrar. As falhas (erro de aplicativo, bloqueio, Pix, débito indevido) são 19% do volume e 32% da oportunidade, e pedem correção da causa. Pix mistura dúvida e problema; sem ele, as falhas seriam 16% e 28%.
 
-Recalculei o ranking em 60 combinações, mudando os pesos, a meta e a forma de calcular a meta. Conta Bloqueada ficou entre as 10 primeiras nas 60, e Cópia de Contrato e Erro App, em 58. O 1º lugar muda: Cópia de Contrato é a 1ª em 31 combinações, Pix em 18 e Conta Bloqueada em 11. Com a meta P75 calculada sobre a base inteira, e não por aba, Conta Bloqueada passa à frente (índice 6,13 contra 5,17).
+Recalculei o ranking em 60 combinações, mudando os pesos, a meta e a forma de calcular a meta. Conta Bloqueada ficou entre as 10 primeiras nas 60, e Cópia de Contrato e Erro App, em 58. O 1º lugar muda: Cópia de Contrato é a 1ª em 31 combinações, Pix em 18 e Conta Bloqueada em 11. Com a meta P75 calculada sobre a base inteira (em vez de por aba), Conta Bloqueada passa à frente (índice 6,13 contra 5,17).
 
 ## Onde está cada etapa
 
@@ -36,7 +36,7 @@ O artefato abre em um resumo e tem uma tela para cada etapa do case.
 
 Se eu ordenasse por volume, o topo teria motivos que já funcionam bem. Pela pior taxa, subiriam motivos com um contato e 0% de resolução. O índice junta as duas coisas: quanto contato existe e quanto falta para chegar a uma meta possível.
 
-A planilha não traz meta, então defini uma. É o percentil 75 da própria aba, porque é um nível que a mesma operação já entrega em outros motivos. Motivos com menos de 100 contatos não entram no cálculo da meta. Resolução e satisfação pesam metade cada uma, e o artefato deixa mudar esses pesos.
+A planilha não traz meta, então defini uma. É o percentil 75 das taxas dos motivos da própria aba, em resolução e em CSAT, porque é um nível que a mesma operação já entrega em outros motivos. Motivos com menos de 100 contatos não entram no cálculo da meta. Resolução e satisfação pesam metade cada uma, e o artefato deixa mudar esses pesos.
 
 ### Jornada escolhida
 
@@ -48,14 +48,14 @@ O piloto começa em Crédito Pessoal, com os clientes sorteados entre o fluxo no
 
 ### Plano de 90 dias
 
-Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas, e cada solução entra no ar assim que fica pronta.
+Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas, e cada solução entra no ar assim que fica pronta. O plano supõe acesso de leitura ao histórico de contatos, às gravações e à pesquisa de satisfação, pedido antes do dia 1.
 
 | Quando | O que entra |
 |---|---|
-| Semana 1 | Conferir a medição de "Solicitação de Empréstimo", medir pelo histórico quantos voltam a ligar em 7 dias, separar Erro App e Pix em submotivos e abrir a revisão de segurança |
-| Dias 8 a 30 | As 4 primeiras linhas do ranking no ar: piloto de Cópia de Contrato, apoio ao atendente em Conta Bloqueada, Erro App e Pix |
-| Dias 31 a 60 | Cópia de Contrato nas 5 abas, Extrato, Valores debitados, Contestação de Compras e o fluxo do cliente em Conta Bloqueada |
-| Dias 61 a 90 | Encerramento de Conta, Como solicitar um cartão e Acordo, com o ganho de cada frente medido e o relatório à diretoria |
+| Semana 1 | Conferir a medição de "Solicitação de Empréstimo", medir pelo histórico quantos voltam a ligar em 7 dias, ouvir contatos, separar Conta Bloqueada, Erro App e Pix em submotivos e abrir a revisão de segurança |
+| Dias 8 a 30 | As 4 primeiras linhas do ranking no ar: piloto de Cópia de Contrato (no ar até o dia 20), apoio ao atendente em Conta Bloqueada, Erro App e Pix |
+| Dias 31 a 60 | Decisão do piloto por volta do dia 50 e, se ele passar no critério, Cópia de Contrato nas 5 abas. Extrato, Valores debitados, Contestação de Compras e o fluxo do cliente em Conta Bloqueada |
+| Dias 61 a 90 | Encerramento de Conta, Como solicitar um cartão e Acordo, o ganho medido das frentes que entraram até o dia 60 e o relatório à diretoria |
 
 No dia 90, as 10 primeiras linhas do ranking, com 34,5% da oportunidade, têm solução no ar.
 
@@ -65,7 +65,7 @@ O case aceita um assistente que atende um motivo ou um que ajuda a priorizar. Fi
 
 ### Como a base vira conhecimento
 
-A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.576 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. O case pede "RAG simples ou equivalente", e este é o equivalente: em vez de buscar trechos parecidos com a pergunta, o modelo busca linhas exatas pelas funções. Não usei busca por similaridade porque a base cabe no contexto, e numa pergunta de número a busca aproximada pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.
+A base tratada vai inteira no prompt de sistema, com cache. Numa chamada real, o prompt com as funções ocupou 39.576 tokens. Para somar, ordenar, comparar e simular, o modelo chama duas funções (`consultar_base` e `simular_melhoria`) que rodam no navegador sobre os mesmos dados da página. O case pede "RAG simples ou equivalente". Aqui o equivalente é a base inteira no contexto, com duas funções para filtrar, somar, ordenar e simular sobre as linhas exatas. Não usei busca por similaridade porque a base cabe no contexto, e numa pergunta de número a busca aproximada pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.
 
 ### Onde fica a chave da API
 

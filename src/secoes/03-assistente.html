@@ -62,7 +62,7 @@
           <div class="cartao c6">
             <h3>Por que a base inteira vai no prompt</h3>
             <p>A base tratada cabe inteira no prompt. Com as regras, o método, o resumo e as decisões do case, são <b data-v="k.caracteres"></b> caracteres. Numa chamada real, o prompt com as duas funções somou <b data-v="k.tokensReais"></b>, a unidade que a API cobra. Como esse bloco se repete igual em toda chamada, a API guarda uma cópia (cache) e cobra menos por ele.</p>
-            <p>O case pede "RAG simples ou equivalente". RAG é buscar a parte certa da base e entregar ao modelo junto com a pergunta. Aqui a base inteira já vai no contexto, e a busca fica com as funções, que trazem as linhas exatas. Para ler um valor, o modelo olha a tabela. Para somar, ordenar ou simular, chama uma função que roda no navegador.</p>
+            <p>O case pede "RAG simples ou equivalente". RAG é buscar a parte certa da base e entregar ao modelo junto com a pergunta. Aqui a base inteira já vai no contexto, e esse é o equivalente. Para ler um valor, o modelo olha a tabela. Para filtrar, somar, ordenar ou simular, chama uma função que roda no navegador e devolve as linhas exatas.</p>
             <p>Não usei busca por similaridade (embeddings). Numa pergunta de número, ela pode trazer o motivo errado ou deixar uma linha fora de uma soma. Ela passa a valer quando entrar texto que não cabe no contexto, como transcrições de atendimento e normas internas.</p>
           </div>
           <figure class="viz c6">
