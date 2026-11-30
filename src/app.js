@@ -59,6 +59,9 @@
     'ref.csatMin': F.pct(menorCsat.csat) + ' (' + menorCsat.motivo + ', ' + F.abaCurta(menorCsat.aba) + ')',
     'inv.v': F.int(inv.v), 'calc.n': F.int(calc.linhas.length),
     'top10.pct': F.dec(somaIndice(10), 1) + '%', 'top30.pct': F.dec(somaIndice(30), 1) + '%',
+    // o plano põe no ar as 4, depois as 7 e por fim as 10 primeiras linhas do ranking, nessa ordem.
+    // Sem casa decimal: a soma exata das 4 (21,15) e a dos índices mostrados (21,14) arredondam diferente.
+    'top4.pct': F.dec(somaIndice(4), 0) + '%', 'top7.pct': F.dec(somaIndice(7), 0) + '%',
     'top10.cd': String(topIndice.filter(function (x) { return x.aba === 'BU Conta Digital'; }).length),
     'anomRank.pct': F.dec(indiceAnom, 0) + '%',
     'anom.csatFaixa': 'entre ' + F.pct(csatAnomMin, csatAnomMin === 0 ? 0 : 1) + ' e ' + F.pct(csatAnomMax),

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: só o script e o estilo deste arquivo executam, e a página só se conecta ao servidor do assistente e à API da Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SWIeH/vrl0BRLKSjNyaxYIs7Zo5wsbHS+ZfOLRAaS00='; style-src 'sha256-z9WYs9deJbdaChogvW2raD4I9ppbZFmYuMNKtU+DpmY='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0ub8GgzdHh74SY7rNyOUDLWCnfuaiD7SckG2V/LWU2Q='; style-src 'sha256-z9WYs9deJbdaChogvW2raD4I9ppbZFmYuMNKtU+DpmY='; img-src data:; connect-src https://api.anthropic.com https://ponteiro.brunomartinst.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="Case técnico: diagnóstico de uma base de atendimento, jornada AS IS × TO BE e assistente de IA com a API da Anthropic.">
@@ -499,11 +499,11 @@ ul.verif li { margin: 5px 0; }
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em 30 dias</div>
-        <p>As 4 primeiras linhas do ranking com solução no ar: o autoatendimento com IA para Cópia de Contrato, em piloto (desenho na <a href="#etapa-2">etapa 2</a>), e Conta Bloqueada, Erro App e Pix, na Conta Digital.</p>
+        <p>As 4 primeiras linhas do ranking no ar, com <span data-v="top4.pct"></span> da oportunidade: o autoatendimento com IA para Cópia de Contrato, em piloto (desenho na <a href="#etapa-2">etapa 2</a>), e Conta Bloqueada, Erro App e Pix, na Conta Digital.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">Em 90 dias</div>
-        <p>As 10 primeiras linhas, com <span data-v="top10.pct"></span> da oportunidade, com solução no ar. Cópia de Contrato nas <span data-v="copia.abas"></span> abas, se o piloto passar no critério, e o ganho medido em contatos resolvidos e satisfeitos a mais.</p>
+        <p>As 10 primeiras linhas no ar, com <span data-v="top10.pct"></span> da oportunidade (7 delas até o dia 60). Cópia de Contrato nas <span data-v="copia.abas"></span> abas, se o piloto passar no critério, e o ganho medido em contatos resolvidos e satisfeitos a mais.</p>
       </div>
       <div class="cartao passo-plano c3">
         <div class="quando">No dia a dia</div>
@@ -1200,7 +1200,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     <p class="nota">A página é HTML, CSS e JavaScript padrão. Roda em qualquer servidor estático (GitHub Pages, Codeberg Pages, nginx, Caddy) e até direto do computador. Só o servidor da chave fica no Cloudflare Workers, cujo motor de execução (workerd) é de código aberto.</p>
 
     <h2 class="titulo-bloco">Plano de implantação em 90 dias</h2>
-    <p class="intro">Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a revisão de segurança e o tempo de medir. Por isso as frentes andam juntas e a revisão começa no 1º dia. Cada solução entra no ar assim que fica pronta e é medida desde a estreia. O plano supõe acesso de leitura ao histórico de contatos, às gravações e à pesquisa de satisfação, pedido antes do dia 1.</p>
+    <p class="intro">Com IA, construir uma solução leva dias. Por isso as frentes andam juntas, e cada uma entra no ar assim que fica pronta, já medida. O ritmo vem do que não depende de código: acesso aos sistemas, revisão de segurança e tempo de medir. A revisão começa no 1º dia, e o acesso de leitura ao histórico de contatos, às gravações e à pesquisa de satisfação é pedido antes dele.</p>
     <div class="grade esticar">
       <div class="cartao fase c3">
         <div class="dias">Semana 1</div>
@@ -1222,7 +1222,7 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <li>Erro App: relatos agrupados por erro e aviso ao cliente durante a queda.</li>
           <li>Pix: resposta pronta para as dúvidas e encaminhamento dos problemas.</li>
         </ul>
-        <div class="marco">Marco: as 4 primeiras linhas do ranking com solução no ar.</div>
+        <div class="marco">Marco: as 4 primeiras linhas do ranking no ar, com <span data-v="top4.pct"></span> da oportunidade.</div>
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 31 a 60</div>
@@ -1233,17 +1233,17 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
           <li>Conta Bloqueada: aviso na hora do bloqueio e documentos pelo app, aprovados pela área de fraude e testados com grupo de controle.</li>
           <li>Contestação de Compras: triagem com IA e coleta guiada.</li>
         </ul>
-        <div class="marco">Marco: piloto decidido e 7 das 10 primeiras linhas com solução no ar.</div>
+        <div class="marco">Marco: piloto decidido e as 7 primeiras linhas no ar, com <span data-v="top7.pct"></span> da oportunidade.</div>
       </div>
       <div class="cartao fase c3">
         <div class="dias">Dias 61 a 90</div>
         <h3>Completar e medir</h3>
         <ul>
           <li>Encerramento de Conta, Como solicitar um cartão e Acordo.</li>
-          <li>Medir as frentes que entraram até o dia 60 pelo recontato em 7 dias e pelo CSAT, com grupo de controle onde houver e comparando com o ponto de partida nas outras. Das três últimas, sai a primeira leitura.</li>
+          <li>Medir o ganho das 7 frentes que entraram até o dia 60, pelo recontato em 7 dias e pelo CSAT. Das três últimas, sai a primeira leitura.</li>
           <li>Relatório à diretoria e backlog das 20 linhas seguintes.</li>
         </ul>
-        <div class="marco">Marco: as 10 primeiras linhas, com <span data-v="top10.pct"></span> da oportunidade, com solução no ar.</div>
+        <div class="marco">Marco: as 10 primeiras linhas no ar, com <span data-v="top10.pct"></span> da oportunidade.</div>
       </div>
     </div>
 
@@ -5143,6 +5143,9 @@ satisfeitos a mais = contatos × (meta de CSAT − CSAT)
     'ref.csatMin': F.pct(menorCsat.csat) + ' (' + menorCsat.motivo + ', ' + F.abaCurta(menorCsat.aba) + ')',
     'inv.v': F.int(inv.v), 'calc.n': F.int(calc.linhas.length),
     'top10.pct': F.dec(somaIndice(10), 1) + '%', 'top30.pct': F.dec(somaIndice(30), 1) + '%',
+    // o plano põe no ar as 4, depois as 7 e por fim as 10 primeiras linhas do ranking, nessa ordem.
+    // Sem casa decimal: a soma exata das 4 (21,15) e a dos índices mostrados (21,14) arredondam diferente.
+    'top4.pct': F.dec(somaIndice(4), 0) + '%', 'top7.pct': F.dec(somaIndice(7), 0) + '%',
     'top10.cd': String(topIndice.filter(function (x) { return x.aba === 'BU Conta Digital'; }).length),
     'anomRank.pct': F.dec(indiceAnom, 0) + '%',
     'anom.csatFaixa': 'entre ' + F.pct(csatAnomMin, csatAnomMin === 0 ? 0 : 1) + ' e ' + F.pct(csatAnomMax),

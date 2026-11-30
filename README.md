@@ -57,7 +57,7 @@ Com IA, construir é rápido. O que segura o ritmo é o acesso aos sistemas, a r
 | Dias 31 a 60 | Decisão do piloto por volta do dia 50 e, se ele passar no critério, Cópia de Contrato nas 5 abas. Extrato, Valores debitados, Contestação de Compras e o fluxo do cliente em Conta Bloqueada |
 | Dias 61 a 90 | Encerramento de Conta, Como solicitar um cartão e Acordo, o ganho medido das frentes que entraram até o dia 60 e o relatório à diretoria |
 
-No dia 90, as 10 primeiras linhas do ranking, com 34,5% da oportunidade, têm solução no ar.
+As linhas entram no ar na ordem do ranking: as 4 primeiras até o dia 30, com 21% da oportunidade, as 7 primeiras até o dia 60, com 28%, e as 10 primeiras até o dia 90, com 34,5%.
 
 ### Assistente de priorização
 
