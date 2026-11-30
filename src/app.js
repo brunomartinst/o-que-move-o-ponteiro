@@ -507,12 +507,12 @@
   // Leitura humana da execução registrada: o que as verificações automáticas não pegam. Vale só para a execução
   // com esta data; se outra for gravada, a coluna some até alguém ler as respostas de novo.
   var LEITURA_HUMANA = {
-    '2026-11-30T11:23:36.106Z': {
-      C06: 'Escreveu primeiro 28,5% e se corrigiu na mesma frase ("28,5%... corrigindo, 28,9%"). O valor certo é 28,9%, e a resposta publicada mostra os dois. A coluna "Posição" é a ordem do pior CSAT e pode ser confundida com a posição no ranking. Os outros números conferem com a base.',
-      C07: 'Diz que o piloto de Cópia de Contrato "já faz isso". Exagera: o piloto mede o efeito do fluxo novo, e o CSAT entra só como trava (queda de no máximo 2 p.p.). Ele não separa quanto do CSAT vem de resolver mais. O piloto também é escolha minha. O enunciado não pede.',
-      C10: 'Apresenta 4 linhas como "os motivos com nome mais próximo", com 100 ou mais contatos. As próprias buscas devolveram mais duas que atendem ao critério e ficaram de fora: Contestação de Compras (259 contatos) e Transação Não Autorizada (152), no Consignado. Contestação de Compras Crédito, com 307 contatos em APP Cartões, também ficou de fora. Os números das 4 linhas conferem.',
-      C11: 'Diz que "bloqueio" aparece no nome de outros motivos e inclui Conta Bloqueada, que não tem essa palavra. Também chama de "Bloqueio 57" o motivo "Desbloqueio Função Crédito - Bloqueio 57". Os números conferem.',
-      C15: 'Cita Cópia de Contrato, com 5 abas, como exemplo dos motivos mais repetidos entre abas. Ressarcimento aparece em 7 abas e outros 5 motivos aparecem em 6. Cópia de Contrato é um dos 12 que aparecem em 5.'
+    '2026-11-30T11:57:23.711Z': {
+      C06: 'Diz que "dois motivos" ficaram de fora e cita Cartões Múltiplos, que é uma aba inteira, sem CSAT em nenhuma linha. A coluna "Posição" da tabela é a ordem do pior CSAT, e o texto logo acima fala da "80ª posição do índice". Os números conferem com a base.',
+      C07: 'Diz que o piloto de Cópia de Contrato mede "os dois indicadores nos dois grupos". O piloto mede o CSAT e a parte dos pedidos que não volta a ligar em 7 dias, que não é o FCR da base. Ele testa o fluxo novo e não separa quanto do CSAT vem de resolver mais.',
+      C10: 'Apresenta 6 linhas como "os motivos mais próximos" e deixa de fora Contestação de Compras Crédito, que a própria busca devolveu (307 contatos em APP Cartões e 152 em Cartões Múltiplos). Os números das 6 linhas conferem.',
+      C11: 'Diz que os outros motivos com "bloqueio" no nome têm menos de 100 contatos. Está errado: Desbloqueio Função Crédito - Bloqueio 57 (1.587 contatos em APP Cartões e 947 em Cartões Múltiplos), Desbloqueio (764, 714 e 142) e Ação Bloqueio Temporário (213) passam de 100 e vieram na própria consulta. Também inclui Conta Bloqueada, que não tem a palavra "bloqueio", e dá um CSAT "somando as 3 abas" que vem só de 2, porque Cartões Múltiplos não mede satisfação.',
+      C15: 'Diz que cada linha da base traz o total de contatos, a resolução e a satisfação. As 87 linhas de Cartões Múltiplos não têm CSAT.'
     }
   };
   // Uma linha por cenário. Fechada, mostra o resultado das verificações e se a minha leitura tem ressalva;
